@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מכ"ם גשם חי – ישראל | גשר למורה</title>
+<meta name="description" content="מכם גשם מונפש מעל ישראל: שעתיים אחרונות, מתעדכן אוטומטית.">
+<link rel="stylesheet" href="/rain-radar/maplibre-gl.css">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Heebo','Segoe UI',Arial,sans-serif; background:#f2f5f9; color:#1c2733; direction:rtl; }
+  header { background:#0d3b66; color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; }
+  header .brand { font-weight:800; font-size:1.15rem; }
+  main { max-width:980px; margin:18px auto; padding:0 12px 24px; }
+  h1 { font-size:1.45rem; margin:0 0 4px; font-weight:800; }
+  .sub { color:#5a6b7d; font-size:.92rem; margin-bottom:12px; }
+  #map { width:100%; height:68vh; min-height:360px; border-radius:14px; box-shadow:0 6px 24px rgba(13,59,102,.18); background:#dfe7ef; direction:ltr; }
+  .ctl { display:flex; align-items:center; gap:10px; margin-top:12px; background:#fff; border-radius:12px; padding:10px 12px; box-shadow:0 2px 10px rgba(13,59,102,.1); }
+  .ctl button { background:#0d3b66; color:#fff; border:0; border-radius:9px; font:inherit; font-weight:700; padding:9px 16px; cursor:pointer; min-width:84px; }
+  .ctl input[type=range] { flex:1; direction:ltr; min-width:0; }
+  #tm { font-weight:800; min-width:128px; text-align:center; font-variant-numeric:tabular-nums; }
+  #tm small { display:block; font-weight:500; color:#5a6b7d; font-size:.75rem; }
+  .note { margin-top:12px; font-size:.82rem; color:#5a6b7d; line-height:1.6; }
+  .back { display:inline-block; margin-top:14px; background:#0d3b66; color:#fff; padding:9px 18px; border-radius:9px; text-decoration:none; font-weight:600; }
+  #err { display:none; margin-top:10px; background:#fff3cd; border:1px solid #ecd58a; border-radius:10px; padding:10px 12px; font-size:.9rem; }
+  .how { margin-top:16px; background:#fff; border-radius:12px; padding:14px 16px; box-shadow:0 2px 10px rgba(13,59,102,.1); }
+  .how h2 { font-size:1.05rem; margin:0 0 8px; font-weight:800; color:#0d3b66; }
+  .how h3 { font-size:.95rem; margin:12px 0 4px; font-weight:700; }
+  .how p { margin:0 0 6px; font-size:.88rem; line-height:1.7; }
+  .how .src { margin-top:10px; font-size:.8rem; color:#5a6b7d; }
+  @media (max-width:520px){ #tm{min-width:96px;font-size:.9rem} .ctl{gap:6px;padding:8px} .ctl button{min-width:64px;padding:8px 10px} }
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header><div class="brand">גשר למורה</div></header>
+<main>
+  <h1>🌧️ מכ"ם גשם חי – ישראל</h1>
+  <div class="sub">אנימציה של השעתיים האחרונות. מתעדכן אוטומטית כל כמה דקות.</div>
+  <div id="map" aria-label="מפת מכ&quot;ם גשם של ישראל"></div>
+  <div class="ctl">
+    <button id="pp" type="button">⏸ עצור</button>
+    <input id="sl" type="range" min="0" max="0" value="0" aria-label="בחירת זמן">
+    <div id="tm">טוען…<small></small></div>
+  </div>
+  <div id="err">לא הצלחנו לטעון את נתוני המכ"ם כרגע. אפשר לרענן את העמוד בעוד כמה דקות.</div>
+  <div class="note">אזורים צבעוניים על המפה הם משקעים שהמכ"ם זיהה. אין כאן תחזית, רק מה שכבר קרה בשעתיים האחרונות; הנתונים מתעכבים בדרך כלל כ-10 עד 15 דקות. הזמנים בשעון ישראל. לא מיועד להחלטות בטיחות; להתרעות רשמיות יש להשתמש בשירות המטאורולוגי הישראלי.</div>
+  <section class="how" aria-label="איך קוראים את המפה">
+    <h2>איך קוראים את המפה?</h2>
+    <h3>מה זה מכ"ם גשם?</h3>
+    <p>מכ"ם (קיצור של "מערכת כיוון ומדידת מרחק", באנגלית רדאר) שולח גלי רדיו לשמיים. הגלים פוגעים בטיפות מים ובגבישי קרח שבעננים וחוזרים אל המכ"ם — וכך המחשב יודע איפה יורד גשם, וכמה הוא חזק.</p>
+    <h3>איך קוראים את הצבעים?</h3>
+    <p>האזורים הכחולים על המפה הם מקומות שבהם המכ"ם זיהה משקעים. ככל שהכחול עמוק וכהה יותר — הגשם חזק יותר: כחול בהיר מאוד הוא טפטוף או גשם קל, כחול בינוני הוא גשם סביר, וכחול כהה-סגלגל הוא גשם חזק או סופה.</p>
+    <h3>מה הגבלות המידע?</h3>
+    <p>זו לא תחזית: המפה מראה רק מה שכבר קרה בשעתיים האחרונות. הנתונים מגיעים באיחור של כ-10 עד 15 דקות. לפעמים המכ"ם מפספס גשם קל מאוד, או מזהה אותות שאינם גשם בכלל, ובאזורים הרחוקים מעמדות המכ"ם הדיוק יורד.</p>
+    <p class="src">מקורות: נתוני המכ"ם — <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>, מבוסס על תחנות מכ"ם מסביב לעולם. מפת הרקע — OpenFreeMap על בסיס OpenStreetMap.</p>
+  </section>
+  <a class="back" href="/">חזרה לדף הבית</a>
+</main>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Frain-radar%2Findex.html#rq">דווחו על טעות</a></div>
+<script src="/rain-radar/maplibre-gl.js"></script>
+<script src="/rain-radar/radar.js"></script>
+</body>
+</html>

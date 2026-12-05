@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he" translate="no"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="notranslate" name="google"/>
+<title>משחקים במדעים – כיתה ה' – מדעים</title><meta content="משחקים במדעים – כיתה ה'" property="og:title"/><meta content="משחקי מדע אונליין לכיתה ה' – התאמה, זיכרון, חידון, נכון/לא נכון, מיון וחפש מילה – וחבילת משחקים להדפסה" name="description"/><meta content="משחקי מדע אונליין לכיתה ה' – התאמה, זיכרון, חידון, נכון/לא נכון, מיון וחפש מילה – וחבילת משחקים להדפסה" property="og:description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&amp;display=swap" rel="stylesheet"/><link href="https://gesher-lamore-assets.surge.sh/siteassets/madaim.sites.tab.bot/style.css?v=3" rel="stylesheet"/>
+<link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🔬&lt;/text&gt;&lt;/svg&gt;" rel="icon"/><style>/*games*/
+.gm-hub-lead{margin:18px 2px 6px;color:var(--mut)}
+.gm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
+.gm-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(20,40,80,.07);border-right:7px solid var(--a);min-height:84px;transition:transform .12s}
+.gm-card:nth-child(2n){border-right-color:var(--b)}.gm-card:nth-child(3n){border-right-color:#c026d3}
+.gm-card:active{transform:scale(.98)}.gm-card .gi{font-size:40px;line-height:1}.gm-card b{display:block;font-size:20px}.gm-card small{color:var(--mut);font-size:15px;line-height:1.35;display:block}
+.gm-meta{font-size:14px;color:var(--mut);margin:4px 2px 14px}
+.gm-print{margin:18px 0 26px}.gm-print .dlrow{background:#fff7ed;border-color:#fed7aa}
+.gm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 6px}.gm-top h2{margin:0;font-size:24px}
+.gm-back{font-weight:700;text-decoration:none;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:8px 14px;font-size:15px}
+.gm-units{display:flex;gap:8px;overflow-x:auto;padding:6px 0 8px;-webkit-overflow-scrolling:touch}
+.gm-u{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px;color:var(--ink)}
+.gm-u.on{border-color:var(--a);background:#e6f5f3;font-weight:700}
+.gm-hud{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;position:sticky;top:0;z-index:5}
+#gm-extra{color:var(--mut);font-size:15px}
+.gm-body{position:relative;min-height:320px;margin:12px 0 30px}
+.gm-help{color:var(--mut);font-size:15px;margin:6px 2px 10px}
+.gm-btn{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;min-height:52px;cursor:pointer;color:var(--ink);font-size:18px}
+.gm-pri{background:var(--a);color:#fff;border-color:var(--a)}
+.g{color:var(--ok)}.r{color:#b91c1c}
+@keyframes gmsh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bad{animation:gmsh .35s;background:#fee2e2!important;border-color:#f87171!important}
+.ok{background:#dcfce7!important;border-color:#22c55e!important}
+/* match */
+.mt{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.mt-col{display:flex;flex-direction:column;gap:8px}
+.mt-i{font:inherit;text-align:right;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px;cursor:pointer;color:var(--ink);line-height:1.3}
+.mt-t .mt-i{font-weight:800;font-size:18px;background:#f0fdfa}.mt-d .mt-i{font-size:15px}
+.mt-i.sel{border-color:var(--b);box-shadow:0 0 0 3px #c7d2fe}.mt-i.ok{opacity:.75}
+/* memory */
+.mm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(min-width:640px){.mm{grid-template-columns:repeat(4,1fr)}}
+.mm-c{position:relative;font:inherit;border:0;border-radius:14px;min-height:112px;padding:8px;cursor:pointer;background:linear-gradient(135deg,#0f766e,#4338ca);color:#fff;box-shadow:0 4px 12px rgba(20,40,80,.15)}
+.mm-c .mm-f{display:none}.mm-c .mm-b{font-size:34px}
+.mm-c.up{background:#fff;color:var(--ink);border:2px solid var(--line)}.mm-c.up .mm-f{display:block}.mm-c.up .mm-b{display:none}
+.mm-t.up{background:#f0fdfa}.mm-t b{font-size:18px}.mm-d .mm-f{font-size:14px;line-height:1.3}
+.mm-c.ok{opacity:.8}
+/* quiz + tf */
+.qz-n{color:var(--mut);font-size:15px}.qz-bar{height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:6px 0 10px}.qz-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#14b8a6);transition:width .1s linear}
+.qz-q{font-size:21px;margin:8px 0 12px;line-height:1.4}.qz-o{display:grid;gap:10px}@media(min-width:640px){.qz-o{grid-template-columns:1fr 1fr}}
+.qz-b{font:inherit;font-size:18px;text-align:right;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer;color:var(--ink)}
+.qz-fb{margin:14px 2px;font-size:17px;line-height:1.5}.qz-fb .gm-btn{margin-top:10px}
+.tf-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 18px;font-size:22px;line-height:1.45;margin:8px 0 14px;box-shadow:0 6px 18px rgba(20,40,80,.07);border-top:7px solid var(--b)}
+.tf-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tf-b .gm-btn{min-height:68px;font-size:21px}
+/* sort */
+.so-h{margin:6px 0 2px;font-size:21px}
+.so-card{touch-action:none;user-select:none;-webkit-user-select:none;margin:10px auto 16px;max-width:340px;text-align:center;background:#fff;border:3px dashed var(--b2);border-radius:18px;padding:20px 14px;font-size:24px;font-weight:800;cursor:grab;box-shadow:0 8px 22px rgba(20,40,80,.12);position:relative;z-index:3}
+.so-card.drag{cursor:grabbing;box-shadow:0 14px 30px rgba(20,40,80,.25)}
+.so-bins{display:grid;gap:10px}.so-bin{font:inherit;background:#f8fafc;border:2px solid var(--line);border-radius:16px;padding:12px 8px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.so-bin b{font-size:18px}.so-in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.so-chip{background:#e0e7ff;border-radius:999px;padding:2px 8px;font-size:13px}.so-chip.was{background:#fee2e2}
+/* word search */
+.ws-wrap{display:grid;gap:14px}@media(min-width:760px){.ws-wrap{grid-template-columns:1.2fr 1fr;align-items:start}}
+.ws{display:grid;gap:3px;direction:rtl;touch-action:none;user-select:none;-webkit-user-select:none;max-width:480px;width:100%}
+.ws-c{font:inherit;font-weight:800;font-size:clamp(15px,4.6vw,24px);aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:7px;padding:0;cursor:pointer;color:var(--ink);min-width:0}
+.ws-c.sel{background:#fde68a;border-color:#f59e0b}
+.ws-c.fnd{color:#fff}.f0{background:#0f766e!important}.f1{background:#4338ca!important}.f2{background:#c026d3!important}.f3{background:#b45309!important}.f4{background:#0369a1!important}
+.ws-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ws-l li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.ws-l b{display:block}.ws-l small{color:var(--mut);font-size:14px;line-height:1.3;display:block}.ws-l li.done{opacity:.55}.ws-l li.done b{text-decoration:line-through}
+/* end */
+.gm-over{position:absolute;inset:-6px;background:rgba(244,247,251,.94);display:flex;align-items:flex-start;justify-content:center;z-index:9;padding-top:20px}
+.gm-end{background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 14px 40px rgba(20,40,80,.2);text-align:center;max-width:420px;width:94%;border-top:8px solid var(--a)}
+.gm-end h2{margin:4px 0}.gm-stars{font-size:42px;letter-spacing:4px}.gm-dim{opacity:.2}.gm-big{font-size:26px;font-weight:800;margin:4px 0}.gm-best{color:var(--mut);font-size:15px}
+.gm-endb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:420px){.mt{grid-template-columns:1fr 1.3fr}.mt-t .mt-i{font-size:16px}.mt-d .mt-i{font-size:14px;padding:8px}.qz-q{font-size:19px}.tf-card{font-size:20px}}
+/*/games*/</style><!--nav--><!-- side navigation: keep this block; regenerate with nav_build.py (see NAV-README.md beside the site folder) --><link href="https://gesher-lamore-assets.surge.sh/siteassets/madaim.sites.tab.bot/nav.css?v=8137d8a0" rel="stylesheet"/><script defer="" src="https://gesher-lamore-f6.surge.sh/dlassets/madaim-assets-b/f/d7347243e7181176-nav.js"></script><script defer="" src="https://tsuga-mukdemet.sites.tab.bot/p.js"></script><!--/nav--><script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head><body class="notranslate"><header class="hero"><div class="wrap"><div class="crumbs"><a href="https://gesherlamorebackup-gif.github.io/madaim/">מדעים</a> › <a href="https://gesherlamorebackup-gif.github.io/madaim/yesodi/">יסודי</a> › <a href="https://gesherlamorebackup-gif.github.io/madaim/g5/">כיתה ה'</a> ›</div><h1>🎲 משחקים במדעים – כיתה ה'</h1><p>6 משחקים אונליין לפי נושאי הלימוד, וחבילת משחקי כיתה להדפסה</p></div></header><main class="wrap"><section aria-label="משחקים" class="gmhub" id="gm-hub"><p class="gm-hub-lead">בחרו משחק. בכל משחק אפשר לבחור נושא (או "הכול"), לצבור נקודות ולשחק שוב – בכל פעם עם שאלות אחרות. מתאים לטלפון, לטאבלט וללוח החכם.</p><div class="gm-cards"><a class="gm-card" href="#match"><span class="gi">🔗</span><span><b>מושגים והגדרות</b><small>התאימו כל מושג להגדרה שלו</small></span></a><a class="gm-card" href="#memory"><span class="gi">🧠</span><span><b>משחק זיכרון</b><small>הפכו קלפים ומצאו זוגות: מושג + הגדרה</small></span></a><a class="gm-card" href="#quiz"><span class="gi">⏱️</span><span><b>חידון בזמן</b><small>שאלות רב-ברירה עם טיימר ובונוס מהירות</small></span></a><a class="gm-card" href="#tf"><span class="gi">✅</span><span><b>נכון או לא נכון?</b><small>החליטו – ולמדו את הנוסח הנכון</small></span></a><a class="gm-card" href="#sort"><span class="gi">🗂️</span><span><b>מיון לקבוצות</b><small>גררו או הקישו – לאיזו קבוצה זה שייך?</small></span></a><a class="gm-card" href="#search"><span class="gi">🔍</span><span><b>חפש מילה</b><small>מצאו את המושגים המסתתרים בתפזורת</small></span></a></div><p class="gm-meta">הנושאים: ⛰️ משאבי טבע מן הארץ · 🏭 טכנולוגיה במחשבה תחילה · 🪐 היקום ומערכת השמש · 🫁 מבט אל תוך הגוף<br/>במאגר: 56 מושגים · 40 שאלות חידון · 40 משפטי נכון/לא נכון · 76 פריטי מיון</p><div class="gm-print"><div class="dlrow"><b>🖨️ משחקי כיתה להדפסה – כיתה ה'</b><small>17 עמ' בצבע · קלפי זיכרון והתאמה, בינגו מושגים, תשבצים, כרטיסי מיון ופתרונות</small><div class="btns"><a class="btn pdf" href="https://gesher-lamore-f9.surge.sh/dlassets/madaim-dl-games/madaim_games_g5.pdf" rel="noopener" target="_blank">PDF · 77 KB</a><a class="btn doc" href="https://gesher-lamore-f9.surge.sh/dlassets/madaim-dl-games/madaim_games_g5.docx">Word · 56 KB</a></div></div></div></section><section class="gm-stage" hidden="" id="gm-stage"></section></main><footer>מדעים · משחקים · כיתה ה'</footer><script src="https://gesher-lamore-f6.surge.sh/dlassets/madaim-assets-a/js/4d53d00bf0f3878a.js"></script><script src="https://gesher-lamore-f6.surge.sh/dlassets/madaim-assets-b/js/faf84721f6f3919d.js"></script><script id="tab-vc">(function(){try{if(window.__mone||!/\.sites\.tab\.bot$/.test(location.hostname))return;var s=document.createElement('script');s.src='https://mone-mevakrim.sites.tab.bot/c.js';s.async=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Fg5%2Fgames%2Findex.html#rq">דווחו על טעות</a></div></body></html>

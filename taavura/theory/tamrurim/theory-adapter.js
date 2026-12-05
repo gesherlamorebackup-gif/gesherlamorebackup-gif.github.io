@@ -1,0 +1,1 @@
+window.OB={ch:LESSONS.map(l=>l.title),q:QS.map(q=>({id:q.id,ch:LESSONS.findIndex(l=>l.id===q.les)+1,q:q.stem,o:q.options,a:'אבגד'.indexOf(q.key),answerText:q.ans,media:q.media,mediaCaption:q.media_caption,sourceCaveat:q.source_caveat}))};

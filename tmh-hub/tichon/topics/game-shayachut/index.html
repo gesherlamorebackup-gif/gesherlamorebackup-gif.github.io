@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משחק תנ"ך: שייכות וזרות | תנ"ך בחינוך הממלכתי</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://gesher-lamore-assets.surge.sh/siteassets/tmh-hub.sites.tab.bot/style.css">
+<style>
+.gwrap{max-width:640px;margin:0 auto;padding:0 16px 60px}
+.notice{background:#fff3cd;border:2px solid #8f5c00;border-radius:12px;padding:12px 18px;margin-bottom:14px;font-weight:700}
+.stars-total{color:#c58b2b;font-weight:800;margin:8px 0 14px}
+.station-card{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #e8dcc3;border-radius:14px;padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:border-color .15s}
+.station-card:hover{border-color:#c58b2b}
+.station-num{flex:0 0 46px;height:46px;border-radius:50%;background:#1f2a44;color:#fbf6ea;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1em}
+.station-card.done .station-num{background:#c58b2b}
+.station-name{font-weight:800;color:#1f2a44;font-size:1.05em}
+.station-ref{color:#7a6f55;font-size:.9em}
+.station-stars{color:#c58b2b;letter-spacing:2px}
+.station-head{background:#fff;border:2px solid #e8dcc3;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.station-head h2{margin:0 0 4px;color:#1f2a44;font-family:"Frank Ruhl Libre",serif}
+.station-head .ref{color:#7a6f55}
+.station-head .desc{margin-top:8px;color:#4a4436}
+.qmeta{color:#7a6f55;margin-bottom:10px;font-weight:600}
+.verse{background:#fdf8ee;border-right:4px solid #c58b2b;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-family:"Frank Ruhl Libre",serif;font-size:1.08em}
+.verse .vsrc{display:block;color:#7a6f55;font-size:.85em;margin-top:6px;font-family:Heebo,sans-serif}
+.qq{font-weight:800;color:#1f2a44;font-size:1.12em;margin-bottom:14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:2px solid #e8dcc3;border-radius:12px;padding:13px 16px;margin-bottom:10px;font-family:Heebo,sans-serif;font-size:1em;cursor:pointer;line-height:1.5}
+.opt:hover{border-color:#c58b2b}
+.opt.correct{border-color:#2e7d32;background:#eef7ee}
+.opt.wrong{border-color:#b3261e;background:#fbeeed}
+.opt:disabled{cursor:default;color:#1f2a44;opacity:1}.opt.correct:disabled{color:#1b5e20;border-color:#1b5e20}.opt.wrong:disabled{color:#8f1d17;border-color:#8f1d17}
+.exp{background:#eef3fb;border:2px solid #1f2a44;border-radius:12px;padding:14px 16px;margin:12px 0;line-height:1.7;display:none}
+.exp.show{display:block}
+.exp b{color:#1f2a44}
+.btnrow{display:flex;gap:10px;margin-top:10px}
+.gbtn{background:#1f2a44;color:#fbf6ea;border:none;border-radius:10px;padding:12px 22px;font-family:Heebo,sans-serif;font-weight:700;font-size:1em;cursor:pointer}
+.gbtn.ghost{background:#e8dcc3;color:#1f2a44}
+.back-btn{background:none;border:none;color:#1f2a44;font-weight:700;cursor:pointer;font-family:Heebo,sans-serif;font-size:.95em;margin-bottom:12px;padding:0}
+.result-box{background:#fff;border:2px solid #e8dcc3;border-radius:14px;padding:22px;text-align:center}
+.result-box .big{font-size:2.2em;color:#c58b2b;font-weight:900}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body data-root="../../../">
+<a class="skip" href="#main">דלגו לתוכן הראשי</a>
+<header role="banner" class="s">
+<div class="orn" aria-hidden="true">✦ ✦ ✦</div>
+<h1>משחק תנ"ך: שייכות וזרות</h1>
+<p>מסע בשבע תחנות בעקבות דמויות בין שייכות לזרות</p>
+</header>
+<nav class="bc" aria-label="פירורי לחם"><a href="/tmh-hub/">ראשי</a> › <a href="/tmh-hub/">תיכון ממלכתי</a> › <a href="/tmh-hub/tichon/topics/">נושאים נוספים</a> › משחק תנ"ך: שייכות וזרות</nav>
+<main id="main" tabindex="-1">
+<div class="gwrap">
+<div class="notice" role="note">שימו לב: הניקוד והתוצאות במשחק הם להרגול בלבד, ולא ציון רשמי.</div>
+<div id="app" aria-live="polite"></div>
+</div>
+</main>
+<footer><a href="/tmh-hub/accessibility.html">הצהרת נגישות</a> | בהצלחה בלימוד</footer>
+<script src="https://gesher-lamore-assets.surge.sh/siteassets/tmh-hub.sites.tab.bot/a11y.js"></script>
+<link rel="stylesheet" href="https://gesher-lamore-assets.surge.sh/siteassets/tmh-hub.sites.tab.bot/sidebar.css">
+<script src="https://gesher-lamore-assets.surge.sh/siteassets/tmh-hub.sites.tab.bot/sidebar.js"></script>
+<script>
+var STATIONS = [{"name": "רחב", "ref": "יהושע, פרק ב׳", "desc": "המרגלים ביריחו, רחב מסתירה אותם - והזרה בוחרת לקשור גורלה בעם ישראל.", "tasks": [{"verse": "וַיֵּלְכוּ וַיָּבֹאוּ בֵּית אִשָּׁה זוֹנָה וּשְׁמָהּ רָחָב וַיִּשְׁכְּבוּ שָׁמָּה", "vsrc": "יהושע ב, א", "q": "מדוע התבררה הבחירה של המרגלים לבוא דווקא אל ביתה של רחב כמוצלחת?", "opts": ["ביתה היה מחוץ לחומת העיר - וכך נמלטו בלי שאיש ראה אותם", "בית מרחבת אנשים באים והולכים בלי לעורר חשד, וביתה בקיר החומה אפשר את הבריחה", "רחב הייתה מכרת של המלך - ויכלה להזמין את המרגלים לארמון בבטחה", "המרגלים הכירו את רחב מימיהם במצרים - וידעו שתסכים להסתירם"], "correct": 1, "exp": "\"כִּי בֵיתָהּ בְּקִיר הַחוֹמָה וּבַחוֹמָה הִיא יוֹשָׁבֶת\" (ב, טו) - לכן הורידה אותם בחבל דרך החלון (ב, טו). בית שאנשים זרים נכנסים אליו לא מעורר תשומת לב."}, {"q": "מה ביקשה רחב מהמרגלים בתמורה להצלתם, ומה היה האות שניתן לה?", "opts": ["זהב וכסף מהשלל - והאות היה חותם על ידה", "שתמלוך על יריחו לאחר הכיבוש - והאות היה דגל על גגה", "חסד תמורת חסד: שבועה להחיות את בית אביה - והאות חוט השני בחלון", "מקלט לעצמה במדבר - והאות היה טבעת שנתנה למרגלים"], "correct": 2, "exp": "\"וְעָשִׂיתֶם חֶסֶד עִם בֵּית אָבִי... וְהַחֵיִתֶם אֶת אָבִי וְאֶת אִמִּי\" (ב, יב-יג). האות: \"אֶת תִּקְוַת חוּט הַשָּׁנִי הַזֶּה תִּקְשְׁרִי בַּחַלּוֹן\" (ב, יח)."}, {"verse": "יְהוָה אֱלֹהֵיכֶם הוּא אֱלֹהִים בַּשָּׁמַיִם מִמַּעַל וְעַל הָאָרֶץ מִתָּחַת", "vsrc": "יהושע ב, יא", "q": "מה מלמדת הכרזתה של רחב על אלוהי ישראל על מהפך הזהות שעברה?", "opts": ["היא האמינה שאלוהי ישראל חזק רק בארץ ישראל - ולכן ביקשה לצאת מהעיר", "הכרזתה הייתה תחבולה בלבד - כדי לרכוש את אמון המרגלים ולהינצל", "היא ביקשה להתאלמן מאיש ישראל - ולכן קילסה את אלוהיו בפני המרגלים", "הזרה מכירה בה' כאלוהים בשמים ובארץ - בחירתה נובעת מהכרה ולא רק מפחד"], "correct": 3, "exp": "\"כִּי שָׁמַעְנוּ אֵת אֲשֶׁר הוֹבִישׁ יְהוָה אֶת מֵי יַם סוּף\" (ב, י) ואז ההכרזה (ב, יא) - רחב מצטרפת אל העם והאלוהים, ולא רק בורחת מעיר נידונה."}, {"q": "כיצד מתיישב סופה של רחב (יהושע ו, כה) עם נושא שייכות וזרות?", "opts": ["\"וַתֵּשֶׁב בְּקֶרֶב יִשְׂרָאֵל\" - הזרה שבחרה בעם שולבה בו לחלוטין", "היא גורשה עם כל תושבי יריחו - ולא נותר ממנה זכר בעם", "היא שולבה כשפחה בבית יהושע - בלי מעמד וזכויות בעם", "היא שבה למואב ארץ מולדתה - לאחר שקיבלה את שכרה"], "correct": 0, "exp": "\"וְאֶת רָחָב הַזּוֹנָה וְאֶת בֵּית אָבִיהָ... הֶחֱיָה יְהוֹשֻׁעַ, וַתֵּשֶׁב בְּקֶרֶב יִשְׂרָאֵל עַד הַיּוֹם הַזֶּה\" (יהושע ו, כה) - שייכות נרכשת בבחירה ובמעשה, לא רק בלידה."}]}, {"name": "תחבולת הגבעונים", "ref": "יהושע, פרק ט׳", "desc": "הגבעונים מתחפשים לשליחים מארץ רחוקה - וכורתים ברית עם ישראל בתחבולה.", "tasks": [{"q": "באילו אמצעים השתמשו הגבעונים כדי לשכנע שהם באים מארץ רחוקה?", "opts": ["שקים בלים, נאודות יין בלים ומקרעים, נעלים בלות ולחם יבש ונקודים", "מכתבים חתומים ממלך מצרים - ומתנות יקרות ליהושע ולנשיאים", "בגדי פלשתים ידועים - וסחורות ים שאין כמותן בארץ", "תרגומן שדיבר לשון זרה - ומפות מקומות רחוקים שהציגו"], "correct": 0, "exp": "\"שַׂקִּים בָּלִים... וְנֹאדוֹת יַיִן בָּלִים וּמְבֻקָּעִים וּמְצֹרָרִים... וְכָל לֶחֶם צֵידָם יָבֵשׁ הָיָה נִקֻּדִים\" (ט, ד-ה); \"מֵאֶרֶץ רְחוֹקָה מְאֹד בָּאנוּ\" (ט, ו)."}, {"verse": "וַיִּקְחוּ הָאֲנָשִׁים מִצֵּידָם וְאֶת פִּי יְהוָה לֹא שָׁאָלוּ", "vsrc": "יהושע ט, יד", "q": "מהי הטעות המרכזית של יהושע והנשיאים בעניין הגבעונים?", "opts": ["לא בדקו את אזרחותם במקלט העירוני - וסמכו על עדותם בלבד", "כרתו ברית בלי לבדוק ו'את פי ה' לא שאלו' - הסתמכות על החושים בלבד", "סירבו לקבל את מתנותיהם - וכך פגעו בכבודם של השליחים", "שכחו לכלול את בני ירושלים בברית - ונוצר בכך סכסוך שבטי"], "correct": 1, "exp": "המבחן החיצוני (צידה בלה) שכנע, אבל \"וְאֶת פִּי יְהוָה לֹא שָׁאָלוּ\" (ט, יד) - היעדר התייעצות עם ה' הוביל לברית עם שכנים זרים שאסור היה לכרות עמם ברית."}, {"q": "מדוע לא הורשו הנשיאים להכות את הגבעונים אחרי שהתחבולה נחשפה?", "opts": ["כי הגבעונים ברחו בלילה - לפני שהספיקו להענישם", "כי העם אהב אותם - ומנע מהנשיאים לפגוע בהם", "כי נשבעו להם בה' אלוהי ישראל - וחילול שבועה יביא קצף על העם", "כי יהושע נתן להם חסות מלכותית - שלא ניתן היה לבטלה"], "correct": 2, "exp": "\"נִשְׁבַּעְנוּ לָהֶם בַּיהוָה אֱלֹהֵי יִשְׂרָאֵל, וְעַתָּה לֹא נוּכַל לִנְגֹּעַ בָּהֶם... פֶּן יִהְיֶה עָלֵינוּ הַקֶּצֶף עַל הַשְּׁבֻעָה\" (ט, יט-כ)."}, {"q": "מה היו תפקידי הגבעונים בעם לאחר הברית, ומה המשמעות מבחינת שייכות וזרות?", "opts": ["חטאי עצים ושאבי מים לקהל ולמזבח ה' - שילוב במעמד נמוך", "כוהנים שניים במשכן - שירות מיוחד שניתן להם בגין תחבולתם", "שומרי שערי ירושלים - תפקיד צבאי שניתן לאומות כבושות", "משרתים בארמון יהושע - תפקיד אישי במעון המנהיג"], "correct": 0, "exp": "\"וַיִּתְּנֵם יְהוֹשֻׁעַ בַּיּוֹם הַהוּא חֹטְבֵי עֵצִים וְשֹׁאֲבֵי מַיִם לָעֵדָה וּלְמִזְבַּח יְהוָה עַד הַיּוֹם הַזֶּה\" (ט, כז) - זרים המחוברים לעם ולמקדש, אך בשולי החברה."}]}, {"name": "שמשון והפלשתיות", "ref": "שופטים, פרקים י״ד-ט״ז", "desc": "שמשון נמשך אחר נשים זרות - והשאלה אם ליבו עם עמו או עם תאוותו.", "tasks": [{"q": "מה מביע הדיאלוג \"קַחָה לִי, כִּי הִיא יָשְׁרָה בְעֵינָי\" (יד, ג) על יחסו של שמשון לגבול בין עמו לזרים?", "opts": ["הוא מבקש אישור דתי מהוריו - לפני נישואין תקינים כחוק", "הוא מתכוון להמיר את דתה - ולכן אין בעיה בבחירתו", "הוא פועל לפי ההיגיון הכלכלי - נישואי תועלת עם פלשתים עשירים", "הוא בוחר בזרה רק כי 'ישרה בעיניו' - חציית הגבול בלי שיקול עמי או אלוהי"], "correct": 3, "exp": "אביו שואל: \"הַאֵין בִּבְנוֹת אַחֶיךָ וּבְכָל עַמִּי אִשָּׁה?\" (יד, ג) - אך שמשון מתעקש. המספר מצין: \"וְאָבִיו וְאִמּוֹ לֹא יָדְעוּ כִּי מֵיְהוָה הִיא\" (יד, ד)."}, {"q": "כיצד גילו הפלשתים את פתרון חידת שמשון, ומה מלמד הדבר על נקודת התורפה שלו?", "opts": ["הפילו בגורל בין החכמים - עד שנמצא הפותר הראוי", "שלחו מרגלים לסוכת החתונה - שצפתה בדבורה בגווית האריה", "הפצירו באישתו שבעת הימים - והיא הטילה עליו דחק עד שגילה לה", "קנו את סודו בכסף - מפי אחד מאנשי חבורתו"], "correct": 2, "exp": "\"וַתִּבְךְּ עָלָיו שִׁבְעַת הַיָּמִים... וַתִּצְּקֵהוּ... וַיַּגֶּד לָהּ כִּי הֲסִקַתְהוּ\" (יד, טז-יז) - רגש שמשון בידי אישה זרה גובר על נאמנותו לסודו."}, {"verse": "וַיַּגֶּד לָהּ אֶת כָּל לִבּוֹ... נְזִיר אֱלֹהִים אֲנִי מִבֶּטֶן אִמִּי", "vsrc": "שופטים טז, יז", "q": "מהו מקור כוחו של שמשון על פי דבריו לדלילה, ומה חמור בגילוי ליבו לזרה?", "opts": ["תכשיט קדוש על זרועו - שניתן לו במקדש", "שיער ראשו כסמל חיצוני בלבד - ללא משמעות רוחנית", "נזירותו לה' מבטן אמו - גילוי הסוד הוא מסירת הזיקה לה'", "כוח פיזי מולד - שלא תלוי בכל תנאי"], "correct": 2, "exp": "\"נְזִיר אֱלֹהִים אֲנִי מִבֶּטֶן אִמִּי, אִם גֻּלַּחְתִּי וְסָר מִמֶּנִּי כֹחִי\" (טז, יז); \"וַיָּסַר יְהוָה מֵעָלָיו\" (טז, כ) - \"וְהוּא לֹא יָדַע\"."}, {"q": "כיצד מתקשר סופו של שמשון (טז, כח-ל) לשאלת שייכותו האמיתית?", "opts": ["הוא מת כפלשתי במקדש דגון - רחוק מעמו ומאלוהיו", "במותו שב אל ה' בתפילה ונפרע מאויבי עמו - שייכותו חוזרת ברגע האמת", "הוא נמלט מן המקדש - וחי שנים רבות כשליט פלשתי", "הוא ציווה לקוברו בבאר שבע - סמל לאמונת אבות"], "correct": 1, "exp": "\"זָכְרֵנִי נָא וְחַזְּקֵנִי נָא... תָּמוֹת נַפְשִׁי עִם פְּלִשְׁתִּים\" (טז, כח-ל); \"וַיִּהְיוּ הַמֵּתִים אֲשֶׁר הֵמִית בְּמוֹתוֹ רַבִּים מֵאֲשֶׁר הֵמִית בְּחַיָּיו\" (טז, ל)."}]}, {"name": "השומרונים", "ref": "מלכים ב, פרק י״ז", "desc": "גלות שומרון, יישוב גויים חדשים בשומרון - ותערובת של יראת ה' ועבודת אלילים.", "tasks": [{"q": "מיהם 'השומרונים' שנולדו לאחר גלות שומרון (מלכים ב יז)?", "opts": ["שארית ישראל שלא גלתה - ושמרה על טהרת הזרע", "יהודים ששבו מבבל - ויישבו את שומרון הרוסה", "כהנים ולויים שנותרו - וחידשו את עבודת המקדש בבית אל", "גויים שהושבו מבבל, כותה, עוה, חמת וספרוים על ידי מלך אשור"], "correct": 3, "exp": "\"וַיָּבֵא מֶלֶךְ אַשּׁוּר מִבָּבֶל וּמִכּוּתָה וּמֵעַוָּא וּמֵחֲמָת וּסְפַרְוַיִם, וַיֹּשֶׁב בְּעָרֵי שֹׁמְרוֹן תַּחַת בְּנֵי יִשְׂרָאֵל\" (יז, כד)."}, {"q": "מהי התופעה הדתית המיוחדת שהתפתחה אצל היושבים החדשים בשומרון?", "opts": ["ויתור מלא על האלילים - וקבלת תורת ישראל בשלמותה", "'את ה' יראים ואת אלהיהם עובדים' - שילוב יראת ה' ואלילים", "הרס כל בתי הבמות - ומרכוז הפולחן בירושלים בלבד", "מרד נגד מלך אשור - וכיבוש ירושלים"], "correct": 1, "exp": "\"אֶת יְהוָה הָיוּ יְרֵאִים, וְאֶת אֱלֹהֵיהֶם הָיוּ עֹבְדִים\" (יז, לב-לג) - לאחר שהאריות פגעו בהם למדו 'משפט אלהי הארץ' (יז, כו-כח) אך לא נפרדו מאליליהם."}, {"q": "מדוע דחו זרובבל וראשי האבות את הצעת 'אויבי יהודה ובנימין' להשתתף בבניית הבית (עזרא ד)?", "opts": ["כי הבניה הייתה חסויה מלכותית - ואין לשתף זרים במסתרים", "כי 'לא לכם ולנו לבנות בית לאלהינו' - גבול שייכות ברור מול הזרים", "כי לא היו ביניהם אומנים מיומנים - והדחייה הייתה מקצועית", "כי פחדו שיגנבו את כלי המקדש - בלילה"], "correct": 1, "exp": "\"לֹא לָכֶם וָלָנוּ לִבְנֹות בַּיִת לֵאלֹהֵינוּ, כִּי אֲנַחְנוּ יַחַד נִבְנֶה לַיהוָה\" (עזרא ד, ג) - הזרים מציעים 'כִּי כָכֶם נִדְרֹשׁ לֵאלֹהֵיכֶם' (ד, ב), אך העדה מגדירה גבול שייכות."}, {"q": "מה מלמד סיפור השומרונים על 'זרות חצי-פנימית' ביחס לנושא שייכות וזרות?", "opts": ["שזרות תמיד פוסלת - ואין דרך לזר להצטרף לעם", "שיישוב בארץ בלבד מספיק לשייכות - גם בלי אמונה", "קבוצה החיה בעם אך נשארת מחוצה לו - שייכות היא יותר ממגורים", "שעבודת אלילים היא דרך לגיטימית - לצד עבודת ה'"], "correct": 2, "exp": "השומרונים חיים בארץ ו'יראים' את ה', אך נותרים 'גויי הארץ' - המתח בין קרבה גוגרפית לזהות עמית הוא ליבת נושא שייכות וזרות."}]}, {"name": "אסתר - בין הסתר לגילוי", "ref": "מגילת אסתר", "desc": "יהודיה בשושן הבירה מסתירה את זהותה - עד שהשייכות לעמה מחייבת אותה לפעול.", "tasks": [{"q": "מדוע הסתירה אסתר את עמה ואת מולדתה בבית המלך (ב, י)?", "opts": ["כי בושה בעם ישראל - ורצתה להשתקע בפרס", "כי מרדכי ציווה עליה - הסתרת זהות כהגנה בבית זר", "כי המלך אסר בפקודה - להגיד מוצא יושבי ארמונו", "כי חששה מקנאת ושתי - ומעבודת הארמון"], "correct": 1, "exp": "\"אֵין אֶסְתֵּר מַגֶּדֶת מוֹלַדְתָּהּ וְאֶת עַמָּהּ, כַּאֲשֶׁר צִוָּה עָלֶיהָ מָרְדֳּכָי\" (ב, כ; וכן ב, י) - הסתרת הזהות כמדיניות הגנה בגלות."}, {"verse": "וּמִי יוֹדֵעַ אִם לְעֵת כָּזֹאת הִגַּעַתְּ לַמַּלְכוּת", "vsrc": "אסתר ד, יד", "q": "מה מבקש מרדכי לעורר באסתר במשפט 'ומי יודע אם לעת כזאת הגעת למלכות'?", "opts": ["פחד מפורענות ודאית - שתבוא עליה בקרוב", "תחושת שליחות - הגעתה למלכות אולי נועדה להצלת עמה", "קנאה במעמדה - שישמש אותו להתקדם בעיר", "זכרון חובת צדקה - לעניי שושן"], "correct": 1, "exp": "מרדכי מזכיר ש'רווח והצלה יעמוד ליהודים ממקום אחר' ו'את ובית אביך תאבדו' (ד, יד) - מסגרת הייעוד מעוררת את שייכותה לפעולה."}, {"q": "מה מסמל הכרוז 'וְכַאֲשֶׁר אָבַדְתִּי אָבָדְתִּי' (ד, טז) בתהליך שעברה אסתר?", "opts": ["ייאוש מוחלט - שאין אחריו תקווה", "ציות עיוור למרדכי - בלי שיקול דעת", "קבלת סיכון מודעת למען עמה - מעבר לשייכות פעילה", "בקשת פטור מהמלוכה - בבית המלך"], "correct": 2, "exp": "אסתר מצווה 'לכו כנוסו את כל היהודים... וצומו עלי' (ד, טז) - היא מגייסת את העם ופועלת כחלק ממנו, גם במחיר חייה."}, {"q": "באיזה ביטוי חוזרת אסתר על דביקותה בעמה אחרי ביטול גזירת המן (ח, ו)?", "opts": ["'עמי ומולדתי נגאלו' - שירת הלל למלך", "'אֵיכָכָה אוּכַל וְרָאִיתִי בָּרָעָה' - דביקות גלויה בגורל עמה", "'המלך נתן לי חצי המלכות' - בקשת פרס אישי", "'אשובה לבית אבי' - פרישה מהחיים הציבוריים"], "correct": 1, "exp": "\"כִּי אֵיכָכָה אוּכַל וְרָאִיתִי בָּרָעָה אֲשֶׁר יִמְצָא אֶת עַמִּי, וְאֵיכָכָה אוּכַל וְרָאִיתִי בְּאָבְדַן מוֹלַדְתִּי\" (ח, ו) - השייכות לעם גוברת על ביטחונה האישי בארמון."}]}, {"name": "רות - מזרות לשייכות", "ref": "מגילת רות", "desc": "המואבייה שדבקה בחמותה ובעמה - עד שנעשתה אם המלוכה בישראל.", "tasks": [{"verse": "כִּי אֶל אֲשֶׁר תֵּלְכִי אֵלֵךְ... עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי", "vsrc": "רות א, טז", "q": "מה כוללת הצהרת הדביקות של רות בנעמי (א, טז-יז)?", "opts": ["הבטחה לשלוח כסף ממואב - לקיום נעמי", "הצטרפות מלאה: מקום, עם, אלוהים ואף קבורה - מעבר זהותי שלם", "ליווי זמני עד בית לחם - ואז שיבה לאמה", "נדר נזירות משותף - לשתי הנשים"], "correct": 1, "exp": "\"בַּאֲשֶׁר תָּלִינִי אָלִין... בַּאֲשֶׁר תָּמוּתִי אָמוּת וְשָׁם אֶקָּבֵר\" (א, טז-יז) - רות מצטרפת לעם ולאלוהיו בכל מעגל חייה."}, {"q": "כיצד מתייחס המספר לזרותה של רות גם אחרי הצטרפותה, ולמה?", "opts": ["הוא מסתיר את מוצאה - כדי לא לפגוע בבועז", "הוא קורא לה שוב ושוב 'רות המואביה' - הזרות נושנה אך לא פוסלת", "הוא משנה את שמה לעברי - כדי למחוק את מואב", "הוא משווה אותה לאסתר - על דרך ההסתרה"], "correct": 1, "exp": "הכינוי 'רוּת הַמּוֹאֲבִיָּה' חוזר (א, כב; ב, ב; ב, כא; ד, ה; ד, י) - הזרות נזכרת דווקא כדי להדגיש את גודל הבחירה והחסד."}, {"q": "מהי תגובת בועז לרות בבואה אל הגרן, ומהו 'חסדך האחרון' (ג, י)?", "opts": ["בכעס גירש אותה - שלא בכבוד", "ביקש ממנה כסף - תמורת הגאולה", "ברך אותה: חסדה האחרון טוב מן הראשון", "ציווה עליה לשוב לחמותה - עד בוקר"], "correct": 2, "exp": "\"בָּרוּךְ אַתְּ לַיהוָה בִּתִּי, הֵיטַבְתְּ חַסְדֵּךְ הָאַחֲרוֹן מִן הָרִאשׁוֹן לְבִלְתִּי לֶכֶת אַחֲרֵי הַבַּחוּרִים\" (ג, י) - החסד מכוון למשפחה ולעם, לא לתאווה."}, {"q": "מה מביע סוף המגילה (ד, יג-כב) על מקומה של הזרה בישראל?", "opts": ["רות נותרה זרה בשולי העדה - עד יומה האחרון", "ילדיה נלקחו ממנה - וניתנו לנעמי בלבד", "היא חזרה למואב - עם ילדה עובד", "הזרה נעשית אם המלוכה - שרשרת היוחסין מגיעה ממנה עד דוד"], "correct": 3, "exp": "\"וַיִּקַּח בֹּעַז אֶת רוּת... וַתֵּלֶד בֵּן\" (ד, יג); היוחסין: \"עֹבֵד הוֹלִיד אֶת יִשָׁי, וְיִשַׁי הוֹלִיד אֶת דָּוִד\" (ד, כב) - הזרה בלב שרשרת המלוכה."}]}, {"name": "דניאל בבבל", "ref": "דניאל, פרק א׳", "desc": "יוצאי יהודה בבית המלך הבבלי - שומרים על זהותם בלי להתנתק מהשלטון הזר.", "tasks": [{"q": "מה ביקש דניאל משר החצר, ומדוע (דניאל א, ח)?", "opts": ["לשוב לירושלים מיד - שלא יטמא בבבל", "למנותו שר על המשרה - כדי לקדם את אחיו", "לא להתגאל בפתבג המלך ויין משתיו - שמירת כשרות בבית זר", "לקבל חדר נפרד - הרחק מבני הארץ"], "correct": 2, "exp": "\"וַיָּשֶׂם דָּנִיֵּאל עַל לִבּוֹ אֲשֶׁר לֹא יִתְגָּאָל בְּפַתְבַּג הַמֶּלֶךְ וּבְיֵין מִשְׁתָּיו\" (א, ח) - קו אדום ראשון: מזון לא כשר."}, {"q": "כיצד נפתרה המשוכה עם המלצר, ומה הייתה תוצאת הניסיון?", "opts": ["בריחה מבית המלך - והזנחת לימודיהם", "תלונה למלך - שהטיל קנס על המלצר", "ניסיון של עשרה ימים בזרעונים ומים - ומראיהם עלה יפה", "אכילת הפתבג בסתר - בחדריהם"], "correct": 2, "exp": "\"נַס נָא אֶת עֲבָדֶיךָ יָמִים עֲשָׂרָה... וְנֹאכְלָה זֵרֹעִים\" (א, יב-יג); \"מַרְאֵיהֶם טוֹב... מִכָּל הַיְלָדִים הָאֹכְלִים אֵת פַּתְבַּג הַמֶּלֶךְ\" (א, טו)."}, {"q": "מה משמעות החלפת השמות (דניאל-בלטשאצר, א, ז) מבחינת שייכות וזרות, וכיצד התמודדו עמה?", "opts": ["השמות ניתנו באהבה - והם שמרו עליהם בגאווה", "ניסיון השלטון לעצב זהות חדשה - והם שמרו על זהותם העברית", "השמות היו מענק מלכותי - וסימן קידום", "הם שכחו את שמותיהם העבריים - לחלוטין"], "correct": 1, "exp": "\"וַיָּשֶׂם לָהֶם שַׂר הַסָּרִיסִים שֵׁמוֹת... לְדָנִיֵּאל בֵּלְטְשַׁאצַּר\" (א, ז) - שם בבלי נועד לכרוך אותם באלילי בבל; המספר ממשיך לקרוא להם בשמם העברי - זהות נשמרת מבפנים."}, {"q": "מהי 'הדרך של דניאל' בנושא שייכות וזרות בגלות, על פי פרק א?", "opts": ["התנתקות מוחלטת מהשלטון - ומניעת כל שירות", "התבוללות מלאה - קבלת כל מנהגי בבל", "שילוב במערכת הזרה בצד שמירת זהות ומצוות", "מלחמה חשאית - נגד שרי בבל"], "correct": 2, "exp": "\"וַיִּתֵּן הָאֱלֹהִים לָהֶם... מַדָּע וְהַשְׂכֵּל... וְדָנִיֵּאל הֵבִין בְּכָל חָזוֹן וַחֲלֹמוֹת\" (א, יז) - הם מצליחים בבית המלך בלי לוותר על זהותם."}]}];
+var KEY = 'tanakh-game-shayachut';
+var state = {view:'map', stationIdx:0, taskIdx:0, correctCount:0, answered:false};
+var app = document.getElementById('app');
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(saveAll())); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function saveAll(){ var d={}; for(var i=0;i<STATIONS.length;i++){ var s=stationSave(i); if(s) d[i]=s; } return d; }
+function stationSave(i){ return load()['s'+i] || null; }
+function setStationSave(i, obj){ var d=load(); d['s'+i]=obj; try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function stationStars(i){ var s=stationSave(i); return (s && typeof s.correct==='number') ? s.correct : 0; }
+function isDone(i){ var s=stationSave(i); return !!(s && s.done); }
+function starStr(n){ var t=''; for(var i=0;i<5;i++) t += (i<n?'★':'☆'); return t; }
+function totalCorrect(){ var t=0; for(var i=0;i<STATIONS.length;i++) t+=stationStars(i); return t; }
+function totalTasks(){ var t=0; for(var i=0;i<STATIONS.length;i++) t+=STATIONS[i].tasks.length; return t; }
+function resetAll(){ try{ localStorage.removeItem(KEY); }catch(e){} renderMap(); }
+function renderMap(){
+  state.view='map';
+  var h='<div style="text-align:center;margin-bottom:18px"><div style="font-family:Frank Ruhl Libre,serif;font-size:1.6em;font-weight:900;color:#1f2a44">משחק תנ"ך: שייכות וזרות</div>';
+  h+='<div style="color:#7a6f55">רחב, הגבעונים, שמשון, השומרונים, אסתר, רות ודניאל - 28 שאלות עם פסוקים והסברים</div>';
+  h+='<div class="stars-total">★ '+totalCorrect()+' תשובות נכונות מתוך '+totalTasks()+'</div>';
+  h+='<button class="gbtn ghost" onclick="resetAll()">איפוס התקדמות</button></div>';
+  for (var i=0;i<STATIONS.length;i++){
+    var st=STATIONS[i], done=isDone(i);
+    h+='<div class="station-card'+(done?' done':'')+'" onclick="openStation('+i+')">';
+    h+='<div class="station-num">'+(done?'✓':(i+1))+'</div>';
+    h+='<div class="station-info"><div class="station-name">'+esc(st.name)+'</div><div class="station-ref">'+esc(st.ref)+'</div>';
+    h+='<div class="station-stars">'+starStr(stationStars(i))+' ('+stationStars(i)+'/'+st.tasks.length+')</div></div></div>';
+  }
+  app.innerHTML=h;
+}
+function openStation(i){ state.view='station'; state.stationIdx=i; var s=stationSave(i); state.taskIdx=0; state.correctCount=0; state.answered=false; renderTask(); }
+function backToMap(){ renderMap(); }
+function renderTask(){
+  var st=STATIONS[state.stationIdx], t=st.tasks[state.taskIdx];
+  var h='<button class="back-btn" onclick="backToMap()">→ חזרה למפה</button>';
+  h+='<div class="station-head"><h2>'+esc(st.name)+'</h2><div class="ref">'+esc(st.ref)+'</div><div class="desc">'+esc(st.desc)+'</div></div>';
+  h+='<div class="qmeta">שאלה '+(state.taskIdx+1)+' מתוך '+st.tasks.length+' · נכונות: '+state.correctCount+'</div>';
+  if(t.verse) h+='<div class="verse">'+esc(t.verse)+'<span class="vsrc">'+esc(t.vsrc||'')+'</span></div>';
+  h+='<div class="qq">'+esc(t.q)+'</div>';
+  for(var j=0;j<t.opts.length;j++) h+='<button class="opt" id="opt'+j+'" onclick="pick('+j+')">'+esc(t.opts[j])+'</button>';
+  h+='<div class="exp" id="exp"><b>הסבר:</b> '+esc(t.exp)+'</div>';
+  h+='<div class="btnrow"><button class="gbtn" id="nextbtn" style="display:none" onclick="nextTask()">שאלה הבאה ←</button></div>';
+  app.innerHTML=h;
+}
+function pick(j){
+  if(state.answered) return; state.answered=true;
+  var st=STATIONS[state.stationIdx], t=st.tasks[state.taskIdx];
+  for(var k=0;k<t.opts.length;k++){
+    var b=document.getElementById('opt'+k); b.disabled=true;
+    if(k===t.correct) b.classList.add('correct');
+    else if(k===j) b.classList.add('wrong');
+  }
+  if(j===t.correct) state.correctCount++;
+  document.getElementById('exp').classList.add('show');
+  var nb=document.getElementById('nextbtn'); nb.style.display='inline-block';
+  nb.textContent = (state.taskIdx+1<st.tasks.length) ? 'שאלה הבאה ←' : 'סיום התחנה ←';
+}
+function nextTask(){
+  var st=STATIONS[state.stationIdx];
+  if(state.taskIdx+1<st.tasks.length){ state.taskIdx++; state.answered=false; renderTask(); }
+  else {
+    var prev=stationSave(state.stationIdx), pc=(prev&&typeof prev.correct==='number')?prev.correct:0;
+    var best=Math.max(pc, state.correctCount);
+    setStationSave(state.stationIdx, {done:true, correct:best});
+    var h='<button class="back-btn" onclick="backToMap()">→ חזרה למפה</button>';
+    h+='<div class="result-box"><div class="big">'+starStr(state.correctCount)+'</div>';
+    h+='<p>סיימתם את תחנת <b>'+esc(st.name)+'</b></p>';
+    h+='<p>'+state.correctCount+' תשובות נכונות מתוך '+st.tasks.length+' (תרגול בלבד)</p>';
+    h+='<div class="btnrow" style="justify-content:center"><button class="gbtn" onclick="openStation('+state.stationIdx+')">שחקו שוב</button> <button class="gbtn ghost" onclick="backToMap()">למפה</button></div></div>';
+    app.innerHTML=h;
+  }
+}
+renderMap();
+</script>
+<script id="gs-load">(function(){try{if(window.__gsl)return;window.__gsl=1;var s=document.createElement('script');s.src='https://gesher-lamore-assets.surge.sh/siteassets/gesher-lamore.sites.tab.bot/g.js';s.async=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Ftmh-hub%2Ftichon%2Ftopics%2Fgame-shayachut%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בלש המיקרוסקופ · גשר למורה</title>
+<meta name="description" content="מיקרוסקופ וירטואלי: התבוננו בתאי צמח, תאי אדם וחיידקים, לחצו על האברונים וגלו מה כל אחד עושה — ואז משחק בלשים: איזה תא מסתתר בשקופית? מדע וטכנולוגיה לכיתות ז׳–ט׳.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--ink:#1d2433;--mut:#5b6475;--ac:#0F9D84}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:radial-gradient(circle at 85% 0,#2d5aa8 0,var(--n) 60%);color:#fff;padding:20px 16px 34px;text-align:center}
+.hero .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.hero .lg img{width:52px;height:52px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hero .lg b{font-size:21px;font-weight:800;letter-spacing:.3px}
+.hero h1{margin:0;font-size:32px;font-weight:800}
+.hero p{margin:6px auto 0;max-width:640px;font-size:15.5px;line-height:1.55;opacity:.95}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+main{max-width:1060px;margin:-20px auto 0;padding:0 12px 48px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--n);font-weight:800}
+.card .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+h3.sec{font-size:15.5px;color:var(--n);margin:14px 0 8px;font-weight:800}
+.lab{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:1fr}}
+.micro{background:#12203a;border-radius:16px;padding:14px;text-align:center}
+#scope{border-radius:50%;background:#dfe9c9;max-width:100%;cursor:crosshair}
+.scopeRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.slideBtn,.magBtn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:#eef1f6;color:var(--n)}
+.slideBtn.on{background:var(--ac);color:#fff}
+.magBtn.on{background:var(--k);color:#fff}
+.info{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:14px;padding:14px;min-height:150px}
+.info b.t{display:block;font-size:18px;color:var(--n);margin-bottom:4px}
+.info .fn{font-size:14.5px;line-height:1.7}
+.info .hint{color:var(--mut);font-size:13px;margin-top:8px}
+.fb{min-height:44px;margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.6;font-weight:600;display:none;text-align:right}
+.fb.ok{display:block;background:#e8f7f3;border:1px solid var(--s);color:#0b6e5c}
+.fb.bad{display:block;background:#fdeeea;border:1px solid var(--l);color:#a03c1e}
+.game{max-width:640px;margin:0 auto;text-align:center}
+.clues{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:14px;padding:12px 14px;text-align:right;font-size:14.5px;line-height:1.9;margin-bottom:12px}
+.clues b{color:var(--n)}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vs button{border:2.5px solid #dfe5f0;background:#f8fafd;border-radius:14px;padding:14px 6px;font:inherit;cursor:pointer;font-weight:800;font-size:15.5px;color:var(--n);transition:all .15s}
+.vs button:hover{border-color:var(--ac)}
+.vs button.ok{border-color:var(--s);background:#e8f7f3}
+.vs button.bad{border-color:var(--l);background:#fdeeea}
+@media (max-width:520px){.vs{grid-template-columns:1fr}}
+.pmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.progress{height:10px;background:#edf0f6;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.progress i{display:block;height:100%;background:var(--ac);border-radius:999px;width:0;transition:width .3s}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:#eef1f6;color:var(--n);transition:transform .05s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:#fff}
+.actions{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.end{display:none;background:#e6f4f1;border:1px solid #bfe3db;border-radius:16px;padding:20px;text-align:center;margin-top:10px}
+.end b{font-size:24px;color:var(--n);display:block;margin-bottom:6px}
+.end small{display:block;color:var(--mut);font-size:12.5px;margin-top:8px}
+.explain ul{margin:6px 0 0;padding:0 18px 0 0;line-height:1.75;font-size:15px}
+.explain li{margin-bottom:8px}
+.try div{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.try b{color:var(--l)}
+.try{display:grid;gap:8px}
+.quiz .q{border-top:1px solid #edf0f6;padding:12px 0}
+.quiz .q:first-of-type{border-top:0}
+.quiz p{margin:0 0 8px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:6px}
+.opt{border:1.5px solid #dfe5f0;background:#f8fafd;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;text-align:right;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--k)}
+.opt.ok{background:#e8f7f3;border-color:var(--s);font-weight:700}
+.opt.bad{background:#fdeeea;border-color:var(--l)}
+.opt:disabled{cursor:default;opacity:.85}
+.q .fb{display:none;margin:8px 0 0;font-size:13.5px;font-weight:600}
+.q .fb.on{display:block}
+.q .fb.ok{color:var(--s)}
+.q .fb.bad{color:var(--l)}
+#quizscore{display:none;margin-top:14px;background:var(--n);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:16px}
+#quizscore small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:4px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 12px 30px;line-height:1.8}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="lg"><img id="logo" src="data:image/png;base64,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" alt="סמל גשר למורה"><b>גשר למורה</b></div>
+  <h1>בלש המיקרוסקופ</h1>
+  <p>הציצו בעינית: תאי בצל, תאי לחך וחיידקים מחכים בשקופיות. לחצו על האברונים כדי לגלות מה כל אחד עושה, ואז הוכיחו שאתם בלשים במשחק הזיהוי.</p>
+  <div class="tags"><span>מדע וטכנולוגיה</span><span>כיתות ז׳–ט׳</span><span>הדמיה אינטראקטיבית</span></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="scopeh">
+    <h2 id="scopeh">עינית המיקרוסקופ</h2>
+    <p class="sub">בחרו שקופית והגדלה, ולחצו על אברון בתא כדי לזהות אותו. שימו לב מה משתנה כשעוברים מ־×100 ל־×400.</p>
+    <div class="lab">
+      <div class="micro">
+        <canvas id="scope" width="420" height="420" aria-label="מבט דרך עינית מיקרוסקופ"></canvas>
+        <div class="scopeRow">
+          <button class="slideBtn on" data-s="plant" type="button">קליפת בצל</button>
+          <button class="slideBtn" data-s="animal" type="button">לחך אנושית</button>
+          <button class="slideBtn" data-s="bacteria" type="button">חיידק</button>
+        </div>
+        <div class="scopeRow">
+          <button class="magBtn on" data-m="100" type="button">×100</button>
+          <button class="magBtn" data-m="400" type="button">×400</button>
+        </div>
+      </div>
+      <div>
+        <div class="info" id="info">
+          <b class="t">מה רואים כאן?</b>
+          <div class="fn" id="slideDesc"></div>
+          <div class="hint">לחצו על חלק בתא (העיגולים המקווקווים) כדי לזהות אברון.</div>
+        </div>
+        <div class="fb" id="fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="gameh">
+    <h2 id="gameh">משחק: בלש התאים</h2>
+    <p class="sub">מעבדת הבלשנות קיבלה שקופית בלי תווית. קראו את הרמזים וזהו: איזה סוג תא זה? שמונה תיקים.</p>
+    <div class="game">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="pmeta"><span id="round">תיק 1 מתוך 8</span><span id="score">נכון: 0</span></div>
+      <div id="play">
+        <div class="clues" id="clues"></div>
+        <div class="vs">
+          <button type="button" data-g="plant">תא צמח</button>
+          <button type="button" data-g="animal">תא חי</button>
+          <button type="button" data-g="bacteria">חיידק</button>
+        </div>
+        <div class="fb" id="gfb"></div>
+        <div class="actions"><button class="btn pri" id="next" style="display:none">התיק הבא</button></div>
+      </div>
+      <div class="end" id="end">
+        <b id="endScore"></b>
+        <span id="endMsg"></span>
+        <small>הציון הוא הערכה עצמית בלבד</small>
+        <div class="actions" style="margin-top:14px"><button class="btn pri" id="again">עוד סיבוב</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card explain" aria-labelledby="exh">
+    <h2 id="exh">מה גילינו?</h2>
+    <ul>
+      <li>כל התאים חולקים בסיס משותף: <b>קרום תא</b>, <b>ציטופלזמה</b> וחומר תורשתי (DNA).</li>
+      <li><b>תא צמח</b> ייחודי בדופן תא קשיחה, בקלורופלסטים (פוטוסינתזה) ובחללית גדולה.</li>
+      <li><b>תא חי</b> גמיש יותר — בלי דופן ובלי קלורופלסטים, אבל עם גרעין ומיטוכונדריה.</li>
+      <li><b>חיידק</b> הוא פרוקריוט: ה־DNA שלו צף חופשי בציטופלזמה — אין גרעין אמיתי.</li>
+      <li>צורת התא מתאימה לתפקידו — לכן תאי בצל מסודרים כמו לבנים ותאי לחך רכים ועגולים.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tryh">
+    <h2 id="tryh">נסו בעצמכם</h2>
+    <div class="try">
+      <div><b>משימה 1 ·</b> מצאו שלושה הבדלים בין שקופית הבצל לשקופית הלחך. רשמו אותם בטבלה.</div>
+      <div><b>משימה 2 ·</b> בחיידק — איפה ה־DNA? מדוע זו סיבה לקרוא לו פרוקריוט (״קדם־גרעין״)?</div>
+      <div><b>משימה 3 ·</b> תא שורש של עץ מחתרת: האם יהיו בו קלורופלסטים? נמקו בעזרת מה שראיתם.</div>
+    </div>
+  </section>
+
+  <section class="card quiz" aria-labelledby="qh">
+    <h2 id="qh">בוחן קצר</h2>
+    <p class="sub">חמש שאלות על מבנה התא.</p>
+    <div id="quiz"></div>
+    <div id="quizscore" role="status"></div>
+  </section>
+</main>
+<footer>
+  נבנה באהבה למורות ולמורים · גשר למורה · ציורי התאים סכמטיים — תא אמיתי מורכב בהרבה.
+</footer>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+var cv=$("scope"), ctx=cv.getContext("2d");
+var slide="plant", mag=100;
+var DESC={
+ plant:"שכבת קליפת בצל: תאי צמח מסודרים בטורים כמו לבנים. לכל תא דופן קשיחה, גרעין וחללית. בתאי עלה ירוק היו גם קלורופלסטים.",
+ animal:"תאי לחך (מקיר הפה): תאי אדם רכים ועגולים, עם קרום גמיש וגרעין בולט. אין להם דופן תא ואין קלורופלסטים.",
+ bacteria:"חיידקים: תאים פרוקריוטיים זעירים. ה־DNA צף חופשי, בלי גרעין. לחלקם שוטון לתנועה."
+};
+var HOTSPOTS={
+ plant:[
+  {x:210,y:210,r:34,t:"גרעין",fn:"מרכז הבקרה של התא: מאחסן את ה־DNA ומנהל את פעילות התא."},
+  {x:120,y:120,r:26,t:"דופן תא",fn:"קיר קשיח מחוצה לקרום, עשוי צלולוז. נותן לתא הצמח צורה קבועה ותמיכה — בגללו התאים נראים כמו לבנים."},
+  {x:305,y:150,r:26,t:"קלורופלסט",fn:"האברון הירוק שבו מתבצעת הפוטוסינתזה: אור שמש + מים + פחמן דו־חמצני ← סוכר + חמצן."},
+  {x:160,y:300,r:30,t:"חללית (וקואולה)",fn:"מכל גדול מלא מי תא. שומרת על לחץ פנימי (טורגור) שמותח את התא — בזכותה הצמח זקוף."}
+ ],
+ animal:[
+  {x:210,y:205,r:36,t:"גרעין",fn:"מרכז הבקרה של התא: מאחסן את ה־DNA ומנהל את פעילות התא."},
+  {x:100,y:130,r:26,t:"קרום תא",fn:"מעטפת גמישה וסלקטיבית: קובעת מה נכנס לתא ומה יוצא ממנו."},
+  {x:300,y:290,r:24,t:"מיטוכונדריה",fn:"תחנת הכוח של התא: מייצרת אנרגיה (ATP) מסוכר וחמצן בנשימה תאית."},
+  {x:310,y:120,r:22,t:"ציטופלזמה",fn:"הנוזל שממלא את התא; בו שטים האברונים ומתרחשות רוב התגובות הכימיות."}
+ ],
+ bacteria:[
+  {x:200,y:200,r:34,t:"DNA חופשי",fn:"בחיידק אין גרעין! ה־DNA צף חופשי בציטופלזמה — לכן הוא פרוקריוט (״קדם־גרעין״)."},
+  {x:330,y:140,r:24,t:"שוטון",fn:"זנב סיבי שמסתובב כמו מדחף ומניע את החיידק לעבר מזון."},
+  {x:110,y:290,r:24,t:"דופן תא",fn:"גם לחיידק יש דופן מגנה — אבל היא שונה בכימיה מדופן תא הצמח. על ההבדל הזה עובדים אנטיביוטיקות."}
+ ]
+};
+var found={};
+function drawScope(){
+  ctx.clearRect(0,0,420,420);
+  // bg
+  var g=ctx.createRadialGradient(210,210,40,210,210,210);
+  g.addColorStop(0,"#e9f2cf"); g.addColorStop(1,"#c9d9a6");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(210,210,206,0,7); ctx.fill();
+  var z=mag/100; // detail level
+  ctx.save(); ctx.beginPath(); ctx.arc(210,210,205,0,7); ctx.clip();
+  if(slide==="plant") drawPlant(z);
+  else if(slide==="animal") drawAnimal(z);
+  else drawBacteria(z);
+  ctx.restore();
+  // rim
+  ctx.strokeStyle="#0c1526"; ctx.lineWidth=14;
+  ctx.beginPath(); ctx.arc(210,210,203,0,7); ctx.stroke();
+  // hotspot rings
+  HOTSPOTS[slide].forEach(function(h,i){
+    var key=slide+i;
+    ctx.beginPath(); ctx.arc(h.x,h.y,h.r,0,7);
+    ctx.setLineDash([5,5]);
+    ctx.lineWidth=2.5;
+    ctx.strokeStyle=found[key]?"#0F9D84":"rgba(31,60,112,.75)";
+    ctx.stroke(); ctx.setLineDash([]);
+    if(found[key]){ ctx.fillStyle="#0F9D84"; ctx.font="bold 13px sans-serif"; ctx.textAlign="center"; ctx.fillText("✓",h.x,h.y+5); }
+  });
+}
+function cellRect(x,y,w,h){ ctx.beginPath(); ctx.rect(x,y,w,h); }
+function drawPlant(z){
+  var n = z>1?2:3, cw=420/n;
+  ctx.fillStyle="#b7d98f"; ctx.strokeStyle="#5c8a3c"; ctx.lineWidth=6;
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){ cellRect(c*cw,r*cw,cw,cw); ctx.fill(); ctx.stroke(); }
+  // nuclei
+  ctx.fillStyle="#7a5ba6";
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){ ctx.beginPath(); ctx.arc(c*cw+cw*.5, r*cw+cw*.45, cw*.09,0,7); ctx.fill(); }
+  // chloroplasts at high mag
+  if(z>1){ ctx.fillStyle="#3f8f2f";
+    for(var i=0;i<14;i++){ ctx.beginPath(); ctx.ellipse(40+ (i*61)%360, 40+(i*97)%360, 13,8, i,0,7); ctx.fill(); } }
+  // vacuoles
+  ctx.fillStyle="rgba(230,240,255,.55)";
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++){ ctx.beginPath(); ctx.ellipse(c*cw+cw*.72, r*cw+cw*.75, cw*.16, cw*.11, .4,0,7); ctx.fill(); }
+}
+function drawAnimal(z){
+  var cells = z>1? [[210,205,190,150]] : [[120,110,100,85],[300,110,95,90],[120,300,95,88],[300,300,100,86],[210,200,90,80]];
+  ctx.strokeStyle="#c26a86"; ctx.lineWidth=5; ctx.fillStyle="#f6d3dd";
+  cells.forEach(function(c){ ctx.beginPath(); ctx.ellipse(c[0],c[1],c[2],c[3],0,0,7); ctx.fill(); ctx.stroke(); });
+  ctx.fillStyle="#8a4b9e";
+  cells.forEach(function(c){ ctx.beginPath(); ctx.arc(c[0],c[1],c[2]*.22,0,7); ctx.fill(); });
+  if(z>1){ // mitochondria
+    ctx.fillStyle="#e8955a";
+    for(var i=0;i<8;i++){ ctx.beginPath(); ctx.ellipse(90+(i*83)%260, 90+(i*127)%260, 14,7,i,0,7); ctx.fill(); }
+  }
+}
+function drawBacteria(z){
+  ctx.strokeStyle="#4a7fbd"; ctx.lineWidth=4; ctx.fillStyle="#bcd7f2";
+  var bugs = z>1? [[210,200,150,70,0.3]] : [[120,120,90,42,.4],[300,150,80,40,-.3],[160,300,85,42,.9],[320,300,75,38,.1]];
+  bugs.forEach(function(b){
+    ctx.save(); ctx.translate(b[0],b[1]); ctx.rotate(b[4]);
+    ctx.beginPath(); ctx.ellipse(0,0,b[2],b[3],0,0,7); ctx.fill(); ctx.stroke();
+    // DNA squiggle
+    ctx.beginPath(); ctx.strokeStyle="#3a5f9e"; ctx.lineWidth=2.5;
+    for(var x=-b[2]*.6;x<b[2]*.6;x+=8){ ctx.lineTo(x, Math.sin(x/9)*b[3]*.4); }
+    ctx.stroke();
+    // flagellum
+    ctx.beginPath(); ctx.moveTo(b[2],0);
+    ctx.bezierCurveTo(b[2]+40,-30,b[2]+70,30,b[2]+100,0);
+    ctx.stroke();
+    ctx.restore();
+  });
+}
+function refreshInfo(){
+  $("slideDesc").textContent=DESC[slide];
+  $("fb").className="fb"; $("fb").textContent="";
+}
+document.querySelectorAll(".slideBtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".slideBtn").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); slide=b.dataset.s; drawScope(); refreshInfo();
+  });
+});
+document.querySelectorAll(".magBtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".magBtn").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on"); mag=+b.dataset.m; drawScope();
+  });
+});
+cv.addEventListener("click",function(ev){
+  var r=cv.getBoundingClientRect();
+  var mx=(ev.clientX-r.left)*(420/r.width), my=(ev.clientY-r.top)*(420/r.height);
+  var list=HOTSPOTS[slide], hit=null;
+  for(var i=0;i<list.length;i++){ var h=list[i]; if((mx-h.x)*(mx-h.x)+(my-h.y)*(my-h.y)<=h.r*h.r){ hit=h; found[slide+i]=true; break; } }
+  var fb=$("fb");
+  if(hit){ fb.className="fb ok"; fb.innerHTML="<b>"+hit.t+":</b> "+hit.fn; }
+  else { fb.className="fb bad"; fb.textContent="כאן אין אברון מסומן — חפשו את העיגולים המקווקווים."; }
+  drawScope();
+});
+drawScope(); refreshInfo();
+
+/* ---- detective game ---- */
+var CASES=[
+ {g:"plant",c:["נראית דופן תא קשיחה מסביב לתא","נראים גרגרים ירוקים — קלורופלסטים","חללית גדולה תופסת את רוב התא"]},
+ {g:"animal",c:["צורה עגולה וגמישה, בלי דופן","גרעין בולט במרכז","אין קלורופלסטים בכלל"]},
+ {g:"bacteria",c:["תא זעיר בצורת מקל","לא נמצא גרעין — ה־DNA צף חופשי","נראה שוטון ארוך לתנועה"]},
+ {g:"plant",c:["התאים מסודרים בטורים כמו לבנים","יש קרום וגם דופן מחוץ לו","נמצאו קלורופלסטים"]},
+ {g:"animal",c:["קרום גמיש בלבד, התא ״נמרח״","נראות מיטוכונדריות רבות","אין חללית גדולה ואין דופן"]},
+ {g:"bacteria",c:["אין גרעין ואין אברונים ממברנליים","נראה פלסמיד — טבעת DNA קטנה","גודלו כעשירית מתא אדם"]},
+ {g:"animal",c:["התא עגול, עם גרעין","שום גרגר ירוק לא נראה","התא משנה צורה בעדינות כשנוגעים בו"]},
+ {g:"plant",c:["צורה מלבנית קבועה","דופן עבה נראית בעין","גרעין דחוף לצד בגלל חללית ענקית"]}
+];
+var NAMES={plant:"תא צמח",animal:"תא חי",bacteria:"חיידק"};
+var WHY={
+ plant:"דופן תא וקלורופלסטים קיימים רק בצמח — וחללית גדולה היא כמעט חתימה בטוחה.",
+ animal:"קרום גמיש, גרעין מרכזי ואין קלורופלסטים — חתימתו של תא חי.",
+ bacteria:["בלי גרעין ובלי אברונים ממברנליים — פרוקריוט קלאסי, כלומר חיידק."]
+};
+var gi=0, gscore=0, glock=false, order=[];
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function startGame(){
+  order=shuffle(CASES.slice()); gi=0; gscore=0;
+  $("end").style.display="none"; $("play").style.display="";
+  renderRound();
+}
+function renderRound(){
+  glock=false;
+  var cs=order[gi];
+  $("clues").innerHTML="<b>ממצאי המעבדה:</b><br>"+cs.c.map(function(c){return "• "+c}).join("<br>");
+  document.querySelectorAll(".vs button").forEach(function(b){b.className=""});
+  $("gfb").className="fb"; $("gfb").textContent="";
+  $("next").style.display="none";
+  $("round").textContent="תיק "+(gi+1)+" מתוך "+CASES.length;
+  $("score").textContent="נכון: "+gscore;
+  $("bar").style.width=(gi/CASES.length*100)+"%";
+}
+document.querySelectorAll(".vs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(glock) return; glock=true;
+    var cs=order[gi], ok=b.dataset.g===cs.g;
+    document.querySelectorAll(".vs button").forEach(function(x){
+      if(x.dataset.g===cs.g) x.classList.add("ok");
+      else if(x===b) x.classList.add("bad");
+    });
+    if(ok) gscore++;
+    var fb=$("gfb");
+    fb.className=ok?"fb ok":"fb bad";
+    fb.textContent=(ok?"✔ זיהוי נכון! ":"✖ פספוס — ")+ "זה "+NAMES[cs.g]+". "+WHY[cs.g];
+    $("score").textContent="נכון: "+gscore;
+    $("bar").style.width=((gi+1)/CASES.length*100)+"%";
+    if(gi<CASES.length-1) $("next").style.display="";
+    else setTimeout(endGame,1000);
+  });
+});
+function endGame(){
+  $("play").style.display="none";
+  $("end").style.display="block";
+  $("endScore").textContent="צדקתם ב־"+gscore+" מתוך "+CASES.length;
+  $("endMsg").textContent= gscore===CASES.length ? "בלש על! שום תא לא יתחמק מכם." :
+    gscore>=6 ? "כמעט שם. שימו לב לחתימות: דופן, קלורופלסט, גרעין." :
+    "חזרו לעינית, לחצו על האברונים, ואז פתחו תיק חדש.";
+}
+$("next").addEventListener("click",function(){gi++;renderRound();});
+$("again").addEventListener("click",startGame);
+startGame();
+
+var QUIZ=[
+ {q:"מה משותף לכל סוגי התאים?",
+  o:["דופן תא","קלורופלסטים","קרום תא, ציטופלזמה ו־DNA","גרעין אמיתי"],
+  a:2, w:"הבסיס המשותף: קרום, ציטופלזמה וחומר תורשתי. חיידק, למשל, בלי גרעין."},
+ {q:"איזה אברון מצויין רק בתא צמח?",
+  o:["גרעין","מיטוכונדריה","קרום תא","קלורופלסט"],
+  a:3, w:"קלורופלסטים — אברוני הפוטוסינתזה הירוקים — ייחודיים לצמח ולאצות."},
+ {q:"למה חיידק נקרא פרוקריוט?",
+  o:["כי הוא קטן","כי אין לו גרעין אמיתי וה־DNA חופשי","כי יש לו שוטון","כי הוא מזיק"],
+  a:1, w:"פרוקריוט = ״קדם גרעין״: אין ממברנת גרעין, ה־DNA צף בציטופלזמה."},
+ {q:"מה תפקיד המיטוכונדריה?",
+  o:["אחסון מים","ייצור אנרגיה מסוכר וחמצן","בניית דופן","ביצוע פוטוסינתזה"],
+  a:1, w:"תחנת הכוח: נשימה תאית — סוכר + חמצן ← אנרגיה (ATP) + מים + פד״ח."},
+ {q:"תא שורש גדל מתחת לאדמה, בלי אור. מה לא יימצא בו?",
+  o:["גרעין","דופן תא","קלורופלסטים","חללית"],
+  a:2, w:"בלי אור אין טעם בקלורופלסטים — לכן לתאי שורש אין אברוני פוטוסינתזה, אבל כן דופן וגרעין."}
+];
+var answered=0, correct=0;
+function buildQuiz(){
+  var host=$("quiz");
+  QUIZ.forEach(function(item,qi){
+    var d=document.createElement("div"); d.className="q";
+    var p=document.createElement("p"); p.textContent=(qi+1)+". "+item.q; d.appendChild(p);
+    var opts=document.createElement("div"); opts.className="opts";
+    item.o.forEach(function(txt,oi){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.addEventListener("click",function(){
+        var done=opts.children, i;
+        for(i=0;i<done.length;i++) done[i].disabled=true;
+        var fb=d.querySelector(".fb");
+        if(oi===item.a){ b.classList.add("ok"); correct++; fb.className="fb on ok"; fb.textContent="✔ נכון! "+item.w; }
+        else { b.classList.add("bad"); done[item.a].classList.add("ok"); fb.className="fb on bad"; fb.textContent="✖ לא נכון. "+item.w; }
+        answered++;
+        if(answered===QUIZ.length){
+          var s=$("quizscore");
+          s.style.display="block";
+          s.innerHTML="עניתם נכון על "+correct+" מתוך "+QUIZ.length+" שאלות"+(correct===QUIZ.length?" — כל הכבוד! 🎉":"")+"<small>הציון הוא הערכה עצמית בלבד</small>";
+        }
+      });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement("p"); fb.className="fb"; d.appendChild(fb);
+    host.appendChild(d);
+  });
+}
+buildQuiz();
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fbalesh-mikroskop%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>התעלומה של וינה — מעבדה אינטראקטיבית | גשר למורה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--acc:#A63D40}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Hebrew',Arial,sans-serif;background:var(--bg);color:#23304d;line-height:1.7}
+.hero{background:radial-gradient(1200px 500px at 50% -10%,#2b4d8f,var(--n));color:#fff;text-align:center;padding:34px 20px 84px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 16px}
+.brand img{width:26px;height:26px}
+.hero h1{font-size:2.1rem;font-weight:800;margin:18px 0 10px}
+.hero p{max-width:760px;margin:0 auto;color:#dce6f7;font-size:1.02rem}
+.chips{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 13px;font-size:.82rem}
+.wrap{max-width:980px;margin:-56px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:26px 26px 30px;margin-bottom:26px}
+.card h2{font-size:1.3rem;font-weight:800;color:var(--n);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--acc)}
+.sub{color:#5a6a8a;font-size:.92rem;margin-bottom:14px}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.ctl .grp{display:flex;flex-direction:column;gap:6px;min-width:180px}
+.ctl label{font-weight:700;font-size:.9rem;color:var(--n)}
+.seg{display:flex;border:2px solid #dde5f2;border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:none;background:#fbfcfe;padding:8px 6px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;color:#5a6a8a}
+.seg button.on{background:var(--acc);color:#fff}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.btn{border:none;border-radius:12px;padding:10px 22px;font-family:inherit;font-weight:800;font-size:.98rem;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 4px 10px rgba(166,61,64,.35)}
+.btn.ghost{background:#eef1f8;color:var(--n);box-shadow:none}
+.stage{background:#0e1524;border-radius:14px;padding:10px}
+canvas{display:block;width:100%;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stat{background:#f4f6fb;border-radius:12px;padding:10px 8px;text-align:center}
+.stat .v{font-size:1.35rem;font-weight:800;color:var(--n)}
+.stat .t{font-size:.78rem;color:#5a6a8a}
+.stat.bad .v{color:var(--acc)}
+.stat.good .v{color:var(--s)}
+.insight{margin-top:14px;border-radius:12px;padding:11px 14px;font-weight:700;font-size:.94rem;background:#f2f5fb;color:#4a5b7d;text-align:center;min-height:46px}
+.insight.hot{background:#fdeee7;color:#b3421f}
+.insight.cool{background:#eafaf4;color:#0b6e5c}
+ul.learn{padding-inline-start:20px}ul.learn li{margin-bottom:7px}
+.try li{background:#eef3fb;border-radius:10px;padding:9px 13px;margin-bottom:8px;list-style:none;font-size:.94rem}
+.try b{color:var(--l)}
+.q{border:1px solid #e3e9f4;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.q p{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid #dde5f2;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:.92rem;background:#fbfcfe}
+.opt:hover{border-color:var(--acc)}
+.opt.correct{background:#eafaf4;border-color:var(--s);color:#0b6e5c;font-weight:700}
+.opt.wrong{background:#fdeee7;border-color:var(--l);color:#b3421f}
+.opt[disabled]{cursor:default}
+.explain{font-size:.85rem;color:#4a5b7d;background:#f2f5fb;border-radius:8px;padding:7px 11px;margin-top:8px;display:none}
+.score{text-align:center;font-weight:800;color:var(--n);margin-top:8px}
+footer{text-align:center;color:#8a97ad;font-size:.82rem;padding:24px 12px 34px}
+@media(max-width:640px){.hero h1{font-size:1.6rem}.stats{grid-template-columns:repeat(2,1fr)}.ctl .grp{min-width:140px;flex:1}}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="brand"><img id="logo" src="data:image/png;base64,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" alt="לוגו גשר למורה"> גשר למורה</div>
+  <h1>התעלומה של וינה</h1>
+  <p>וינה, 1846: בבית החולים הגדול באירופה אמהות מתות מ"קדחת הלידה" — ואיש לא יודע למה. רופא צעיר בשם איגנץ זמלווייס שם לב לרמז שכולם פספסו. במעבדה הזו אתם חוזרים אחורה בזמן, מנהלים את מחלקת היולדות ומגלים בעצמכם את התשובה שהצילה מיליוני חיים.</p>
+  <div class="chips"><span class="chip">ביולוגיה · חט"ב</span><span class="chip">כיתות ז׳–ט׳</span><span class="chip">חיידקים והיגיינה</span></div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>מחלקת היולדות שלכם</h2>
+    <div class="sub">כל "חודש" 100 אמהות יולדות במחלקה שלכם. אתם קובעים את מדיניות רחיצת הידיים של הצוות. הריצו חודשים ועקבו אחר שיעור התמותה בגרף — האם תגלו את מה שזמלווייס גילה?</div>
+    <div class="ctl">
+      <div class="grp">
+        <label>חומר רחיצה</label>
+        <div class="seg" id="agentSeg">
+          <button data-a="water">מים בלבד</button>
+          <button data-a="soap">סבון</button>
+          <button data-a="lime" class="on">סיד כלורי</button>
+        </div>
+      </div>
+      <div class="grp">
+        <label>אחוז הצוות שרוחץ: <span id="washLbl">0%</span></label>
+        <input type="range" id="wash" min="0" max="100" step="10" value="0">
+      </div>
+      <button class="btn" id="runBtn">הריצו חודש ▶</button>
+      <button class="btn ghost" id="resetBtn">איפוס</button>
+    </div>
+    <div class="stage"><canvas id="cv" width="860" height="430"></canvas></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stMonths">0</div><div class="t">חודשים שרצו</div></div>
+      <div class="stat"><div class="v" id="stBirths">0</div><div class="t">לידות סך הכול</div></div>
+      <div class="stat bad"><div class="v" id="stDeaths">0</div><div class="t">מקרי מוות</div></div>
+      <div class="stat good"><div class="v" id="stRate">—</div><div class="t">תמותה בחודש האחרון</div></div>
+    </div>
+    <div class="insight" id="insight">רמז היסטורי: במחלקה של הרופאים (שהגיעו ישר מחדר הנתיחות) מתו 16% מהאמהות. במחלקה של המיילדות — רק 2%. מה ההבדל ביניהן?</div>
+  </section>
+  <section class="card">
+    <h2>מה גילינו?</h2>
+    <ul class="learn">
+      <li><b>התעלומה:</b> שתי מחלקות יולדות זהות בבית חולים אחד — אבל במחלקת הרופאים מתה כל אמא שישית, ובמחלקת המיילדות כמעט ולא מתו. זמלווייס אסף נתונים במקום לנחש.</li>
+      <li><b>הרמז המכריע:</b> חברו של זמלווייס מת ממחלה זהה לקדחת הלידה — אחרי שנדקר בסכין במהלך נתיחה. המשותף: הרופאים הגיעו מהנתיחות ישירות לחדר הלידה.</li>
+      <li><b>ההשערה:</b> "חלקיקי גויה" בלתי נראים (מה שנקרא היום חיידקים) עוברים על ידי הרופאים אל האמהות.</li>
+      <li><b>הניסוי:</b> במאי 1847 זמלווייס חייב רחיצת ידיים בתמיסת סיד כלורי. התמותה צנחה מ־16% לכ־2% — הוכחה ניסיונית, עשרות שנים לפני שפסטר וליסטר גילו את החיידקים עצמם.</li>
+      <li><b>הטוויסט העצוב:</b> הקהילה הרפואית דחתה את זמלווייס בבוז — ההיגיינה פגעה בכבוד הרופאים. רק אחרי מותו התקבלה תורת החיידקים, ורחיצת ידיים הפכה לסטנדרט שמציל מיליונים עד היום.</li>
+      <li><b>השיטה המדעית בפעולה:</b> שאלה ← נתונים ← השערה ← ניסוי ← מסקנה. גם כשהמסקנה לא נעימה.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>נסו בעצמכם</h2>
+    <ul class="try">
+      <li><b>משימה 1 ·</b> הריצו 6 חודשים בלי רחיצה בכלל. לאיזה שיעור תמותה מתייצבת המחלקה? כמה אמהות נפגעו?</li>
+      <li><b>משימה 2 ·</b> בדקו את שלושת חומרי הרחיצה עם 100% צוות. מים בלבד עוזרים? כמה טוב סבון לעומת סיד כלורי?</li>
+      <li><b>משימה 3 ·</b> מצאו את אחוז הצוות המינימלי שמוריד את התמותה מתחת ל־5% עם סיד כלורי. מה אתם לומדים מזה על היגיינה קבוצתית?</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>בוחן קצר</h2>
+    <div class="sub">חמש שאלות על התעלומה של וינה. הציון הוא הערכה עצמית בלבד.</div>
+    <div id="quiz"></div>
+    <div class="score" id="quizScore" style="display:none"></div>
+  </section>
+</main>
+<footer>גשר למורה · מעבדות מדע אינטראקטיביות לחט"ב · נבנה באהבה ללמידה</footer>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let agent='lime',months=[],totalB=0,totalD=0;
+const EFFECT={water:0.3,soap:0.6,lime:0.875};
+const AGENT_HE={water:'מים בלבד',soap:'סבון',lime:'סיד כלורי'};
+const BASE=0.16;
+document.querySelectorAll('#agentSeg button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#agentSeg button').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');agent=b.dataset.a;
+}));
+const washEl=document.getElementById('wash');
+washEl.addEventListener('input',()=>document.getElementById('washLbl').textContent=washEl.value+'%');
+function pDeath(){const f=washEl.value/100;return BASE*(1-f*EFFECT[agent]);}
+document.getElementById('runBtn').addEventListener('click',()=>{
+ const p=pDeath();let d=0;
+ for(let i=0;i<100;i++)if(Math.random()<p)d++;
+ months.push({d:d,agent:agent,wash:+washEl.value});totalB+=100;totalD+=d;
+ document.getElementById('stMonths').textContent=months.length;
+ document.getElementById('stBirths').textContent=totalB;
+ document.getElementById('stDeaths').textContent=totalD;
+ document.getElementById('stRate').textContent=d+'%';
+ const ins=document.getElementById('insight');
+ if(d>=12){ins.className='insight hot';ins.textContent='חודש קשה: '+d+' מקרי מוות מתוך 100. ככה נראתה המחלקה של הרופאים ב־1846. מה אפשר לשנות?';}
+ else if(d<=4){ins.className='insight cool';ins.textContent='מדהים! רק '+d+' מתוך 100 — זו בדיוק התוצאה שהשיג זמלווייס עם הסיד הכלורי. ההיגיינה מצילה חיים.';}
+ else{ins.className='insight';ins.textContent=d+' מקרי מוות החודש. שיפור — אבל אפשר טוב יותר. מה עוד אפשר להעלות?';}
+ draw();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ months=[];totalB=0;totalD=0;
+ document.getElementById('stMonths').textContent='0';
+ document.getElementById('stBirths').textContent='0';
+ document.getElementById('stDeaths').textContent='0';
+ document.getElementById('stRate').textContent='—';
+ const ins=document.getElementById('insight');ins.className='insight';
+ ins.textContent='רמז היסטורי: במחלקה של הרופאים (שהגיעו ישר מחדר הנתיחות) מתו 16% מהאמהות. במחלקה של המיילדות — רק 2%. מה ההבדל ביניהן?';
+ draw();
+});
+function draw(){
+ ctx.clearRect(0,0,860,430);
+ // left: ward with 100 patients
+ ctx.fillStyle='#1a2438';ctx.fillRect(0,0,360,430);
+ ctx.fillStyle='#dfe8f5';ctx.font='700 15px "Noto Sans Hebrew",sans-serif';ctx.textAlign='center';
+ ctx.fillText('מחלקת היולדות — החודש האחרון',180,26);
+ const last=months[months.length-1];
+ for(let i=0;i<100;i++){
+  const col=i%10,row=Math.floor(i/10);
+  const x=40+col*30,y=60+row*34;
+  let col1='#3a4a68';
+  if(last){col1=i<last.d?'#A63D40':'#0F9D84';}
+  ctx.fillStyle=col1;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
+ }
+ ctx.fillStyle='#8fa3c4';ctx.font='600 12px "Noto Sans Hebrew",sans-serif';
+ ctx.fillText(last?('אדום = נפטרו ('+last.d+') · ירוק = החלימו'):'הריצו חודש כדי לראות את המחלקה',180,416);
+ // right: chart
+ const ox=400,oy=40,ow=430,oh=330;
+ ctx.strokeStyle='#3a4a68';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox,oy+oh);ctx.lineTo(ox+ow,oy+oh);ctx.stroke();
+ ctx.fillStyle='#dfe8f5';ctx.font='700 15px "Noto Sans Hebrew",sans-serif';
+ ctx.fillText('שיעור תמותה חודשי (%)',ox+ow/2,26);
+ [0,5,10,15,20].forEach(v=>{
+  const y=oy+oh-(v/20)*oh;
+  ctx.strokeStyle='#2a3a58';ctx.beginPath();ctx.moveTo(ox,y);ctx.lineTo(ox+ow,y);ctx.stroke();
+  ctx.fillStyle='#8fa3c4';ctx.font='600 11px sans-serif';ctx.fillText(v+'%',ox+ow+24,y+4);
+ });
+ const n=Math.max(months.length,6);
+ months.forEach((m,i)=>{
+  const bw=Math.min(34,ow/n-6);
+  const x=ox+ow-((i+0.5)/n)*ow-bw/2;
+  const h=(m.d/20)*oh;
+  ctx.fillStyle=m.d<=4?'#0F9D84':(m.d>=12?'#A63D40':'#E8663D');
+  ctx.fillRect(x,oy+oh-h,bw,h);
+  ctx.fillStyle='#dfe8f5';ctx.font='700 11px sans-serif';
+  ctx.fillText(m.d,x+bw/2,oy+oh-h-5);
+ });
+ ctx.fillStyle='#8fa3c4';ctx.font='600 12px "Noto Sans Hebrew",sans-serif';
+ ctx.fillText('חודשים ←',ox+ow/2,oy+oh+30);
+}
+draw();
+/* quiz */
+const QUIZ=[
+ {q:'מה היה ההבדל העיקרי בין מחלקת הרופאים למחלקת המיילדות בוינה?',o:['הרופאים הגיעו ישירות מחדר הנתיחות','המיילדות היו מנוסות יותר בלידות','האמהות במחלקת המיילדות היו עשירות יותר','המחלקות היו בשני בתי חולים שונים'],a:0,e:'רופאים וסטודנטים עברו ישירות מנתיחת גופות לחדר הלידה — ונשאו על ידיהם "חלקיקי גויה" (חיידקים).'},
+ {q:'מה זמלווייס דרש מהצוות לעשות במאי 1847?',o:['לבשל את מי השתייה','לרחוץ ידיים בתמיסת סיד כלורי','להחביא את הנתונים','לסגור את מחלקת המיילדות'],a:1,e:'רחיצת ידיים בסיד כלורי הורידה את התמותה מ־16% לכ־2% תוך חודשים ספורים.'},
+ {q:'מה גרם לזמלווייס להבין את מקור המחלה?',o:['מיקרוסקופ חדש שהראה חיידקים','מותו של חברו ממחלה זהה אחרי פציעה בנתיחה','מכתב מפסטר','נסיעה למצרים'],a:1,e:'חברו קולר מת מדקר סכין בנתיחה — עם אותם תסמינים של קדחת הלידה. החיבור הדליק את הנורה.'},
+ {q:'מדוע הסברה "מים בלבד" פחות יעילה מסיד כלורי?',o:['מים הורסים את העור','מים לא הורסים חלק גדול מהחיידקים; סיד כלורי מחטא','סיד כלורי זול יותר','אין הבדל בכלל'],a:1,e:'מים שוטפים לכלוך נראה בלבד; חומר מחטא כמו סיד כלורי הורס חיידקים — לכן במעבדה הוא הוריד את התמותה בכ־88%.'},
+ {q:'מה הלקח הגדול מסיפורו של זמלווייס?',o:['רופאים תמיד צודקים','נתונים וניסויים מנצחים דעות קדומות — גם אם לוקח זמן','היגיינה לא חשובה באמת','כדאי להימנע מבתי חולים'],a:1,e:'זמלווייס נדחה בחייו, אבל הנתונים שלו ניצחו: תורת החיידקים התקבלה, ורחיצת ידיים מצילה מיליונים עד היום.'}
+];
+const qz=document.getElementById('quiz');let answered=0,right=0;
+QUIZ.forEach((it,qi)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML='<p>'+(qi+1)+'. '+it.q+'</p>';
+ const os=document.createElement('div');os.className='opts';
+ it.o.forEach((t,oi)=>{
+  const b=document.createElement('div');b.className='opt';b.textContent=t;
+  b.addEventListener('click',()=>{
+   if(b.hasAttribute('disabled'))return;
+   os.querySelectorAll('.opt').forEach(x=>x.setAttribute('disabled',''));
+   if(oi===it.a){b.classList.add('correct');right++}
+   else{b.classList.add('wrong');os.children[it.a].classList.add('correct')}
+   const ex=document.createElement('div');ex.className='explain';ex.style.display='block';ex.textContent=it.e;d.appendChild(ex);
+   answered++;
+   if(answered===QUIZ.length){const s=document.getElementById('quizScore');s.style.display='block';s.textContent='ציונכם: '+right+' / '+QUIZ.length+' — הציון הוא הערכה עצמית בלבד.'}
+  });
+  os.appendChild(b);
+ });
+ d.appendChild(os);qz.appendChild(d);
+});
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fvienna%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

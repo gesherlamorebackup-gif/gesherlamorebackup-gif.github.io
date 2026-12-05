@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת הצפיפות · גשר למורה</title>
+<meta name="description" content="מעבדה אינטראקטיבית לצפיפות: בוחרים חומר, משחררים למים ורואים מי צף ומי שוקע. מדע וטכנולוגיה לכיתות ז׳–ט׳.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--f:#D98E04;--ink:#1d2433;--mut:#5b6475}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:radial-gradient(circle at 85% 0,#2d5aa8 0,var(--n) 60%);color:#fff;padding:20px 16px 34px;text-align:center}
+.hero .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.hero .lg img{width:52px;height:52px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hero .lg b{font-size:21px;font-weight:800;letter-spacing:.3px}
+.hero h1{margin:0;font-size:32px;font-weight:800}
+.hero p{margin:6px auto 0;max-width:640px;font-size:15.5px;line-height:1.55;opacity:.95}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+main{max-width:1060px;margin:-20px auto 0;padding:0 12px 48px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--n);font-weight:800}
+.card .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:880px){.lab{grid-template-columns:1fr}}
+h3.sec{font-size:15.5px;color:var(--n);margin:14px 0 8px;font-weight:800}
+h3.sec:first-child{margin-top:0}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:480px){.mats{grid-template-columns:repeat(3,1fr)}}
+.mat{border:2px solid #e4e9f2;background:#f8fafd;border-radius:12px;padding:9px 6px 7px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:border-color .15s,background .15s}
+.mat i{width:26px;height:26px;border-radius:7px;display:block;border:1px solid rgba(0,0,0,.18)}
+.mat small{font-weight:400;color:var(--mut);font-size:11px}
+.mat[aria-pressed="true"]{border-color:var(--s);background:#e8f7f3;box-shadow:0 0 0 3px rgba(15,157,132,.15)}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+.ctl label output{font-weight:800;color:var(--k);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--k);height:28px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--n);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mut)}
+.formula{margin-top:10px;background:#fff8e6;border:1px solid #f3dfae;border-radius:12px;padding:10px 12px;font-size:14.5px;text-align:center}
+.formula b{color:var(--f)}
+.num{direction:ltr;unicode-bidi:embed;font-weight:800;font-variant-numeric:tabular-nums}
+.verdict{margin-top:10px;border-radius:12px;padding:10px 12px;font-weight:800;font-size:15px;text-align:center;display:none}
+.verdict.on{display:block}
+.verdict.float{background:#e8f7f3;border:1px solid #bfe6dc;color:#0b6e5c}
+.verdict.sink{background:#fdeeea;border:1px solid #f4cfc4;color:#a03c1e}
+.verdict.hover{background:#eef2fb;border:1px solid #ccd9f2;color:#27498f}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .05s}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--s);color:#fff}
+.btn.go:disabled{background:#9cc9bf;cursor:default}
+.btn.rs{background:#eef1f6;color:var(--n);flex:0 0 auto;padding:12px 18px}
+.btn:focus-visible,.mat:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.tankwrap{position:relative}
+svg.tank{width:100%;height:auto;display:block;background:linear-gradient(#fbfdff,#eef4fb);border:1px solid #e1e8f4;border-radius:14px}
+.explain ul{margin:8px 0 0;padding-right:20px;line-height:1.9;font-size:14.5px}
+.explain li::marker{color:var(--s)}
+.try{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.try{grid-template-columns:1fr}}
+.try div{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.try b{color:var(--k)}
+.q{border:1px solid #e4e9f2;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:7px}
+.opt{border:1.5px solid #dfe5f0;background:#f8fafd;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;text-align:right;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--k)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e8f7f3;border-color:var(--s);font-weight:700}
+.opt.bad{background:#fdeeea;border-color:var(--l)}
+.q .fb{margin:8px 0 0;font-size:13.5px;display:none;line-height:1.6}
+.q .fb.on{display:block}
+.q .fb.ok{color:#0b6e5c}.q .fb.bad{color:#a03c1e}
+#quizscore{display:none;margin-top:6px;text-align:center;background:#eef2fb;border:1px solid #ccd9f2;border-radius:12px;padding:12px;font-weight:800;font-size:16px;color:var(--n)}
+#quizscore small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;margin-top:4px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 12px 30px;line-height:1.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="lg"><img id="logo" src="data:image/png;base64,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" alt="סמל גשר למורה"><b>גשר למורה</b></div>
+  <h1>מעבדת הצפיפות</h1>
+  <p>בוחרים חומר, קובעים נפח, משחררים למים — ומגלים מי צף ומי שוקע, ולמה.</p>
+  <div class="tags"><span>מדע וטכנולוגיה</span><span>כיתות ז׳–ט׳</span><span>מעבדה אינטראקטיבית</span></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="labh">
+    <h2 id="labh">המעבדה</h2>
+    <p class="sub">כל המספרים אמיתיים: הצפיפויות הן של החומרים בחיים האמיתיים, ביחס למים (1 גרם/סמ״ק).</p>
+    <div class="lab">
+      <div>
+        <h3 class="sec">1 · בחרו חומר</h3>
+        <div class="mats" id="mats" role="group" aria-label="בחירת חומר"></div>
+        <h3 class="sec">2 · קבעו נפח</h3>
+        <div class="ctl">
+          <label for="vol">נפח הגוף <output id="volOut" for="vol">100 סמ״ק</output></label>
+          <input type="range" id="vol" min="50" max="500" step="10" value="100">
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="stM">55 גרם</b><span>מסה</span></div>
+          <div class="stat"><b id="stV">100 סמ״ק</b><span>נפח</span></div>
+          <div class="stat"><b id="stD">0.55 גרם/סמ״ק</b><span>צפיפות</span></div>
+        </div>
+        <div class="formula">צפיפות = מסה ÷ נפח &nbsp;→&nbsp; <span class="num" id="fNums">55 ÷ 100 = 0.55</span> <b>גרם/סמ״ק</b></div>
+        <div class="verdict" id="verdict" role="status"></div>
+        <div class="actions">
+          <button class="btn go" id="drop">שחררו לתוך המים</button>
+          <button class="btn rs" id="reset">איפוס</button>
+        </div>
+      </div>
+      <div class="tankwrap">
+        <p class="sub" style="margin:0 2px 8px">המיכל מכיל מים (צפיפות 1 גרם/סמ״ק)</p>
+        <svg class="tank" viewBox="0 0 400 380" role="img" aria-label="מיכל מים שאליו משליכים את הגוף">
+          <defs>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7ec3ef" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#3f8fd6" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <!-- tank walls -->
+          <path d="M60 40 L60 340 L340 340 L340 40" fill="none" stroke="#b9c6da" stroke-width="6" stroke-linecap="round"/>
+          <!-- water -->
+          <rect id="wbody" x="63" y="130" width="274" height="207" fill="url(#water)"/>
+          <rect x="63" y="130" width="274" height="7" fill="#bfe0f7" opacity=".9"/>
+          <!-- block -->
+          <g id="block" style="display:none">
+            <rect id="blockR" x="0" y="0" width="40" height="40" rx="6" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+            <text id="blockT" x="20" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="rgba(0,0,0,.55)"></text>
+          </g>
+          <!-- force arrows -->
+          <g id="forces" style="display:none">
+            <line id="ag" x1="0" y1="0" x2="0" y2="0" stroke="#E8663D" stroke-width="3.5" marker-end="url(#ahD)"/>
+            <line id="ab" x1="0" y1="0" x2="0" y2="0" stroke="#0F9D84" stroke-width="3.5" marker-end="url(#ahU)"/>
+            <text id="tg" font-size="12" font-weight="800" fill="#E8663D">כובד</text>
+            <text id="tb" font-size="12" font-weight="800" fill="#0F9D84">ציפה</text>
+          </g>
+          <defs>
+            <marker id="ahD" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M1 1 L4 7 L7 1" fill="none" stroke="#E8663D" stroke-width="1.8"/></marker>
+            <marker id="ahU" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto"><path d="M1 7 L4 1 L7 7" fill="none" stroke="#0F9D84" stroke-width="1.8"/></marker>
+          </defs>
+        </svg>
+        <p class="sub" id="tanknote" aria-live="polite" style="margin:8px 2px 0">הגוף ממתין מעל המים…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card explain" aria-labelledby="exh">
+    <h2 id="exh">מה גילינו?</h2>
+    <ul>
+      <li><b>צפיפות</b> היא המסה של חומר ביחידת נפח אחת: כמה גרמים "נארזים" בכל סמ״ק.</li>
+      <li>גוף <b>צף</b> כשהצפיפות שלו <b>קטנה</b> מצפיפות המים (1 גרם/סמ״ק), ו<b>שוקע</b> כשהיא גדולה ממנה.</li>
+      <li>הנפח לא משנה אם הגוף יצוף — בול עץ קטן ובול עץ ענק צפים בדיוק אותו דבר. מה שמשנה הוא החומר.</li>
+      <li>גוף צף שוקע במים בדיוק בחלק היחסי ששווה לצפיפות שלו: קרח (0.92) שוקע 92% מתחת למים — ולכן רואים רק "קצה הקרחון".</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tryh">
+    <h2 id="tryh">נסו בעצמכם</h2>
+    <div class="try">
+      <div><b>משימה 1 ·</b> מצאו חומר שצף וחומר ששוקע. כתבו את הצפיפות של כל אחד — מה המספר שמפריד ביניהם?</div>
+      <div><b>משימה 2 ·</b> בחרו עץ אורן ושנו את הנפח מ־50 ל־500 סמ״ק. האם משהו השתנה בציפה? הסבירו למה.</div>
+      <div><b>משימה 3 ·</b> השוו קרח לשעווה: שניהם צפים, אבל אחד כמעט כולו מתחת למים. מי מהם, ולמה?</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="qh">
+    <h2 id="qh">בוחן קצר</h2>
+    <p class="sub">חמש שאלות על מה שראיתם במעבדה.</p>
+    <div id="quiz"></div>
+    <div id="quizscore" role="status"></div>
+  </section>
+</main>
+<footer>
+  גשר למורה · מעבדות מדע · המעבדה פועלת בדפדפן, ללא צורך בהתקנה<br>
+  תוכן מקורי שנכתב עבור האתר · הציון בבוחן הוא הערכה עצמית בלבד
+</footer>
+<script>
+"use strict";
+var WATER=1.0, TANK={top:130,bottom:340,x1:63,x2:337};
+var MATS=[
+ {id:"cork", name:"פקק", rho:0.24, c1:"#e8cd9b", c2:"#c9a468"},
+ {id:"wood", name:"עץ אורן", rho:0.55, c1:"#c99b63", c2:"#a1763d"},
+ {id:"wax", name:"שעווה", rho:0.93, c1:"#f6e7bd", c2:"#e3c887"},
+ {id:"ice", name:"קרח", rho:0.92, c1:"#e3f2fb", c2:"#b7dcf2"},
+ {id:"alu", name:"אלומיניום", rho:2.7, c1:"#dfe3ea", c2:"#aeb6c2"},
+ {id:"iron", name:"ברזל", rho:7.9, c1:"#98a0ad", c2:"#646c78"},
+ {id:"lead", name:"עופרת", rho:11.3, c1:"#7a808d", c2:"#4b515c"},
+ {id:"gold", name:"זהב", rho:19.3, c1:"#f7d774", c2:"#d9a521"}
+];
+var state={mat:MATS[1], vol:100, dropped:false};
+var $=function(id){return document.getElementById(id)};
+
+function fmt(x){ var s=Math.round(x*100)/100; return (Math.abs(s-Math.round(s))<0.005)? String(Math.round(s)) : String(s); }
+function sidePx(){ return Math.round(34*Math.cbrt(state.vol/100)); }
+
+function buildMats(){
+  var host=$("mats");
+  MATS.forEach(function(m){
+    var b=document.createElement("button");
+    b.className="mat"; b.type="button"; b.setAttribute("aria-pressed", m.id===state.mat.id?"true":"false");
+    b.innerHTML='<i style="background:linear-gradient(135deg,'+m.c1+','+m.c2+')"></i>'+m.name+'<small>'+m.rho+' גרם/סמ״ק</small>';
+    b.addEventListener("click",function(){ state.mat=m; state.dropped=false; paintMats(); update(); undrop(); });
+    host.appendChild(b);
+  });
+}
+function paintMats(){
+  var bs=$("mats").children;
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", MATS[i].id===state.mat.id?"true":"false");
+}
+function mass(){ return state.mat.rho*state.vol; }
+
+function update(){
+  var m=mass(), v=state.vol, d=state.mat.rho;
+  $("volOut").textContent=v+" סמ״ק";
+  $("stM").textContent=fmt(m)+" גרם";
+  $("stV").textContent=v+" סמ״ק";
+  $("stD").textContent=fmt(d)+" גרם/סמ״ק";
+  $("fNums").textContent=fmt(m)+" ÷ "+v+" = "+fmt(d);
+  var s=sidePx(), r=$("blockR");
+  r.setAttribute("width",s); r.setAttribute("height",s);
+  r.setAttribute("fill",state.mat.c2);
+  r.setAttribute("style","fill:url(#bg-"+state.mat.id+")");
+  ensureGrad(state.mat);
+  var t=$("blockT");
+  t.setAttribute("x",s/2); t.setAttribute("y",s/2+4);
+  t.textContent=(state.mat.name.length*7.2 < s-8)?state.mat.name:"";
+  if(!state.dropped){ positionBlock(52-s); $("block").style.display="none"; }
+}
+function ensureGrad(m){
+  var svg=document.querySelector("svg.tank");
+  if(document.getElementById("bg-"+m.id)) return;
+  var defs=svg.querySelector("defs");
+  var g=document.createElementNS("http://www.w3.org/2000/svg","linearGradient");
+  g.setAttribute("id","bg-"+m.id); g.setAttribute("x1","0"); g.setAttribute("y1","0"); g.setAttribute("x2","1"); g.setAttribute("y2","1");
+  [["0",m.c1],["1",m.c2]].forEach(function(p){
+    var st=document.createElementNS("http://www.w3.org/2000/svg","stop");
+    st.setAttribute("offset",p[0]); st.setAttribute("stop-color",p[1]); g.appendChild(st);
+  });
+  defs.appendChild(g);
+}
+function positionBlock(topY){
+  var s=sidePx(), cx=(TANK.x1+TANK.x2)/2;
+  var g=$("block");
+  g.setAttribute("transform","translate("+(cx-s/2)+","+topY+")");
+}
+function finalTop(){
+  var s=sidePx(), d=state.mat.rho;
+  if(d<WATER-0.005){ var f=d/WATER; return TANK.top-(1-f)*s; }        // floats: fraction f submerged
+  if(d>WATER+0.005){ return TANK.bottom-6-s; }                          // sinks to the floor
+  return (TANK.top+TANK.bottom)/2 - s/2;                                // neutral: hovers mid-water
+}
+function showForces(){
+  var s=sidePx(), d=state.mat.rho, cx=(TANK.x1+TANK.x2)/2;
+  var top=finalTop(), cy=top+s/2;
+  var L=Math.min(34,16+6*Math.min(d,4),Math.max(14,TANK.bottom-4-(cy-6)));
+  var Lb=(d>=WATER)?Math.min(34,16+6*Math.min(WATER/d*2,4)):L;
+  var g=$("forces");
+  g.style.display="block";
+  var ax1=cx-s/2-26, ax2=cx+s/2+26;
+  var ag=$("ag"); ag.setAttribute("x1",ax1); ag.setAttribute("x2",ax1); ag.setAttribute("y1",cy-6); ag.setAttribute("y2",cy-6+L);
+  var ab=$("ab"); ab.setAttribute("x1",ax2); ab.setAttribute("x2",ax2); ab.setAttribute("y1",cy+6); ab.setAttribute("y2",cy+6-Lb);
+  var tg=$("tg"); tg.setAttribute("x",ax1-22); tg.setAttribute("y",cy-6+L+4); tg.setAttribute("text-anchor","middle");
+  var tb=$("tb"); tb.setAttribute("x",ax2+22); tb.setAttribute("y",cy+6-Lb+4); tb.setAttribute("text-anchor","middle");
+}
+function hideForces(){ $("forces").style.display="none"; }
+
+var anim=null;
+function undrop(){
+  if(anim){cancelAnimationFrame(anim);anim=null;}
+  state.dropped=false; hideForces();
+  $("block").style.display="none";
+  $("verdict").className="verdict"; $("verdict").textContent="";
+  $("tanknote").textContent="הגוף ממתין מעל המים…";
+  $("drop").disabled=false;
+}
+function drop(){
+  if(state.dropped) return;
+  state.dropped=true; $("drop").disabled=true; hideForces();
+  var s=sidePx(), start=52-s, end=finalTop();
+  positionBlock(start);
+  $("block").style.display="block";
+  var t0=null, dur=900;
+  $("tanknote").textContent="הגוף נופל לתוך המים…";
+  function step(ts){
+    if(!t0) t0=ts;
+    var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+    positionBlock(start+(end-start)*e);
+    if(p<1){ anim=requestAnimationFrame(step); }
+    else{ anim=null; settle(); }
+  }
+  anim=requestAnimationFrame(step);
+}
+function settle(){
+  var d=state.mat.rho, v=$("verdict");
+  if(d<WATER-0.005){
+    var f=Math.round(d/WATER*100);
+    v.className="verdict on float";
+    v.textContent="צף! הצפיפות ("+fmt(d)+") קטנה מצפיפות המים — "+f+"% מהגוף מתחת למים.";
+    $("tanknote").textContent="הגוף צף: החלק שמתחת למים שווה בדיוק ליחס הצפיפויות.";
+  } else if(d>WATER+0.005){
+    v.className="verdict on sink";
+    v.textContent="שוקע! הצפיפות ("+fmt(d)+") גדולה מצפיפות המים (1 גרם/סמ״ק).";
+    $("tanknote").textContent="הגוף שקע עד לקרקעית: כוח הכובד גדול מכוח הציפה.";
+  } else {
+    v.className="verdict on hover";
+    v.textContent="רחף! הצפיפות שווה לצפיפות המים — הגוף נשאר במקומו בתוך המים.";
+    $("tanknote").textContent="הגוף רחף: כוח הכובד וכוח הציפה שווים.";
+  }
+  showForces();
+}
+
+var QUIZ=[
+ {q:"גוף שצפיפותו 0.8 גרם/סמ״ק מושם במים. מה יקרה לו?",
+  o:["ישקע לקרקעית","יצוף, כש־80% ממנו מתחת למים","ירחף באמצע המים","יתפרק"],
+  a:1, w:"כל צפיפות קטנה מ־1 (צפיפות המים) צפה. החלק שמתחת למים שווה לצפיפות: 0.8 = 80%."},
+ {q:"לדני שני קוביות באותו נפח בדיוק: אחת מברזל ואחת מעץ. לאיזו קוביה מסה גדולה יותר?",
+  o:["לקוביית העץ","לשתיהן אותה מסה","לקוביית הברזל","אי אפשר לדעת בלי לשקול"],
+  a:2, w:"באותו נפח, החומר עם הצפיפות הגבוהה יותר (ברזל, 7.9) כבד יותר. מסה = צפיפות × נפח."},
+ {q:"מהי צפיפות המים?",
+  o:["0.5 גרם/סמ״ק","1 גרם/סמ״ק","10 גרם/סמ״ק","תלויה בטמפרטורה בלבד"],
+  a:1, w:"צפיפות המים היא 1 גרם/סמ״ק — זהו הגבול: מתחת ל־1 צף, מעל ל־1 שוקע."},
+ {q:"בלוק עץ בנפח 100 סמ״ק מסתו 55 גרם. מה צפיפות העץ?",
+  o:["55 גרם/סמ״ק","0.55 גרם/סמ״ק","1.8 גרם/סמ״ק","100 גרם/סמ״ק"],
+  a:1, w:"צפיפות = מסה ÷ נפח = 55 ÷ 100 = 0.55 גרם/סמ״ק. לכן עץ צף."},
+ {q:"קרחון ענק צף בים, אבל רואים מעל המים רק חלק קטן ממנו. למה?",
+  o:["הקרח נמס מלמטה","צפיפות הקרח 0.92, ולכן 92% ממנו מתחת למים","הגלים מכסים אותו","קרח כבד מדי כדי לצוף כולו"],
+  a:1, w:"גוף צף שוקע במים בחלק היחסי של צפיפותו. קרח: 0.92 — ולכן רק 8% נראים מעל המים."}
+];
+var answered=0, correct=0;
+function buildQuiz(){
+  var host=$("quiz");
+  QUIZ.forEach(function(item,qi){
+    var d=document.createElement("div"); d.className="q";
+    var p=document.createElement("p"); p.textContent=(qi+1)+". "+item.q; d.appendChild(p);
+    var opts=document.createElement("div"); opts.className="opts";
+    item.o.forEach(function(txt,oi){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.addEventListener("click",function(){
+        var done=opts.children, i;
+        for(i=0;i<done.length;i++) done[i].disabled=true;
+        var fb=d.querySelector(".fb");
+        if(oi===item.a){ b.classList.add("ok"); correct++; fb.className="fb on ok"; fb.textContent="✔ נכון! "+item.w; }
+        else { b.classList.add("bad"); done[item.a].classList.add("ok"); fb.className="fb on bad"; fb.textContent="✖ לא נכון. "+item.w; }
+        answered++;
+        if(answered===QUIZ.length){
+          var s=$("quizscore");
+          s.style.display="block";
+          s.innerHTML="עניתם נכון על "+correct+" מתוך "+QUIZ.length+" שאלות"+(correct===QUIZ.length?" — כל הכבוד! 🎉":"")+"<small>הציון הוא הערכה עצמית בלבד</small>";
+        }
+      });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement("p"); fb.className="fb"; d.appendChild(fb);
+    host.appendChild(d);
+  });
+}
+
+$("vol").addEventListener("input",function(){ state.vol=+this.value; if(!state.dropped) update(); else { update(); positionBlock(finalTop()); showForces(); } });
+$("drop").addEventListener("click",drop);
+$("reset").addEventListener("click",undrop);
+buildMats(); buildQuiz(); update();
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Ftzefifut%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

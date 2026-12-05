@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מנדל והאפונה — מעבדה אינטראקטיבית | גשר למורה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--acc:#8E44AD}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Hebrew',Arial,sans-serif;background:var(--bg);color:#23304d;line-height:1.7}
+.hero{background:radial-gradient(1200px 500px at 50% -10%,#2b4d8f,var(--n));color:#fff;text-align:center;padding:34px 20px 84px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 16px}
+.brand img{width:26px;height:26px}
+.hero h1{font-size:2.1rem;font-weight:800;margin:18px 0 10px}
+.hero p{max-width:760px;margin:0 auto;color:#dce6f7;font-size:1.02rem}
+.chips{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 13px;font-size:.82rem}
+.wrap{max-width:980px;margin:-56px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:26px 26px 30px;margin-bottom:26px}
+.card h2{font-size:1.3rem;font-weight:800;color:var(--n);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--acc)}
+.sub{color:#5a6a8a;font-size:.92rem;margin-bottom:14px}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin-bottom:16px}
+.ctl .grp{display:flex;flex-direction:column;gap:6px}
+.ctl label{font-weight:700;font-size:.9rem;color:var(--n);text-align:center}
+select{font-family:inherit;font-size:.92rem;padding:9px 12px;border-radius:10px;border:2px solid #dde5f2;background:#fbfcfe;color:#23304d;cursor:pointer}
+.xsym{font-size:1.6rem;font-weight:800;color:var(--acc);align-self:center}
+.btn{border:none;border-radius:12px;padding:10px 22px;font-family:inherit;font-weight:800;font-size:.98rem;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 4px 10px rgba(142,68,173,.35)}
+.btn.ghost{background:#eef1f8;color:var(--n);box-shadow:none}
+.punnett{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;max-width:460px;margin:14px auto;align-items:stretch}
+.punnett .hd{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;color:var(--n);background:#f2ebf7;border-radius:10px;padding:8px}
+.punnett .cellp{background:#faf6fd;border:2px solid #e3d5ee;border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:1.05rem;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.punnett .cellp .ph{font-size:.72rem;font-weight:600;color:#7b8aa8}
+.results{margin-top:16px}
+.rbar{display:flex;height:44px;border-radius:12px;overflow:hidden;max-width:560px;margin:8px auto;box-shadow:inset 0 0 0 2px #e3d5ee}
+.rbar div{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.9rem;min-width:0;transition:width .4s}
+.legend{display:flex;gap:16px;justify-content:center;font-size:.85rem;font-weight:700;margin-top:6px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-inline-end:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:560px;margin-inline:auto}
+.stat{background:#f4f6fb;border-radius:12px;padding:10px 8px;text-align:center}
+.stat .v{font-size:1.3rem;font-weight:800;color:var(--n)}
+.stat .t{font-size:.76rem;color:#5a6a8a}
+.fb{text-align:center;font-weight:700;min-height:30px;margin-top:12px;font-size:.95rem;color:#4a5b7d}
+.fb.ok{color:var(--s)}.fb.bad{color:var(--l)}
+ul.learn{padding-inline-start:20px}ul.learn li{margin-bottom:7px}
+.try li{background:#eef3fb;border-radius:10px;padding:9px 13px;margin-bottom:8px;list-style:none;font-size:.94rem}
+.try b{color:var(--l)}
+.q{border:1px solid #e3e9f4;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.q p{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid #dde5f2;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:.92rem;background:#fbfcfe}
+.opt:hover{border-color:var(--acc)}
+.opt.correct{background:#eafaf4;border-color:var(--s);color:#0b6e5c;font-weight:700}
+.opt.wrong{background:#fdeee7;border-color:var(--l);color:#b3421f}
+.opt[disabled]{cursor:default}
+.explain{font-size:.85rem;color:#4a5b7d;background:#f2f5fb;border-radius:8px;padding:7px 11px;margin-top:8px;display:none}
+.score{text-align:center;font-weight:800;color:var(--n);margin-top:8px}
+footer{text-align:center;color:#8a97ad;font-size:.82rem;padding:24px 12px 34px}
+@media(max-width:640px){.hero h1{font-size:1.6rem}.stats{grid-template-columns:1fr 1fr}}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="brand"><img id="logo" src="data:image/png;base64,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" alt="לוגו גשר למורה"> גשר למורה</div>
+  <h1>מנדל והאפונה</h1>
+  <p>מנזר שקט בברנו, 1856: נזיר בשם גרגור מנדל מכלאה 29,000 צמחי אפונה וסופר תוצאות בסבלנות שבע שנים. מה שהוא מצא — שתכונות עוברות ב"יחידות" נסתרות — הפך לחוקי התורשה ולבסיס הגנטיקה כולה. במעבדה הזו אתם מכלאים צמחים, ממלאים ריבוע פאנט ומגלים את חוקי מנדל מעצמכם.</p>
+  <div class="chips"><span class="chip">ביולוגיה · חט"ב</span><span class="chip">כיתות ז׳–ט׳</span><span class="chip">תורשה וגנטיקה</span></div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>חממת ההכלאות</h2>
+    <div class="sub">בחרו תכונה, בחרו את המטען התורשתי (הגנוטיפ) של כל הורה, והכלאו. ריבוע פאנט מראה את כל הצירופים האפשריים — ואז גדלים 100 צאצאים ורואים את היחס האמיתי.</div>
+    <div class="ctl">
+      <div class="grp">
+        <label>תכונה</label>
+        <select id="trait"></select>
+      </div>
+      <div class="grp">
+        <label>הורה א׳</label>
+        <select id="p1"></select>
+      </div>
+      <span class="xsym">×</span>
+      <div class="grp">
+        <label>הורה ב׳</label>
+        <select id="p2"></select>
+      </div>
+      <button class="btn" id="crossBtn">הכלאו ▶</button>
+    </div>
+    <div class="punnett" id="punnett" style="display:none"></div>
+    <div class="results" id="results" style="display:none">
+      <div class="rbar" id="rbar"></div>
+      <div class="legend" id="legend"></div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="stDom">—</div><div class="t" id="stDomT">דומיננטי</div></div>
+        <div class="stat"><div class="v" id="stRec">—</div><div class="t" id="stRecT">רצסיבי</div></div>
+        <div class="stat"><div class="v" id="stRatio">—</div><div class="t">יחס תיאורטי</div></div>
+      </div>
+    </div>
+    <div class="fb" id="fb">טיפ של מנדל: צאצא רצסיבי (כמו פרח לבן) יכול להופיע רק אם שני ההורים נושאים את האלל הרצסיבי — גם אם אי אפשר לראות את זה עליהם.</div>
+  </section>
+  <section class="card">
+    <h2>מה גילינו?</h2>
+    <ul class="learn">
+      <li>כל תכונה מוצפנת ב<b>גן</b>, ולכל גן שתי גרסאות — <b>אללים</b>: אחד מאמא ואחד מאבא.</li>
+      <li>אלל <b>דומיננטי</b> (סגול, S) מנצח בביטוי: מספיק עותק אחד כדי שהתכונה תופיע. אלל <b>רצסיבי</b> (לבן, s) מתבטא רק בשני עותקים (ss).</li>
+      <li><b>גנוטיפ</b> הוא הצירוף התורשתי (SS, Ss, ss); <b>פנוטיפ</b> הוא מה שרואים. צמח Ss נראה סגול אבל נושא את הלבן.</li>
+      <li><b>ריבוע פאנט</b> ממפה את כל צירופי התאים הזוויגיים: הכלאה Ss×Ss נותנת SS, Ss, Ss, ss — פנוטיפים ביחס 3:1.</li>
+      <li>יחס 3:1 הוא ממוצע על הרבה צאצאים — בדיוק כמו שמנדל ספר אלפי אפונים כדי שהתבנית תצא מהרעש.</li>
+      <li>מנדל פרסם ב־1866 ונדחה לגמרי. רק ב־1900 שלושה מדענים גילו מחדש את עבודתו — וכה החלה הגנטיקה.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>נסו בעצמכם</h2>
+    <ul class="try">
+      <li><b>משימה 1 ·</b> הכלאו Ss×Ss בכל שלוש התכונות. האם קיבלתם בערך 3:1? הריצו כמה פעמים — מה משתנה ומה נשמר?</li>
+      <li><b>משימה 2 ·</b> מצאו הכלאה שנותנת בדיוק 50:50 (רמז: הורה אחד הטרוזיגוט והשני הומוזיגוט רצסיבי). בדקו בריבוע פאנט.</li>
+      <li><b>משימה 3 ·</b> איזו הכלאה יכולה לתת צאצא לבן? מצאו את כל האפשרויות — זו הדרך שבה תכונה "קופצת" דור.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>בוחן קצר</h2>
+    <div class="sub">חמש שאלות על מנדל וחוקי התורשה. הציון הוא הערכה עצמית בלבד.</div>
+    <div id="quiz"></div>
+    <div class="score" id="quizScore" style="display:none"></div>
+  </section>
+</main>
+<footer>גשר למורה · מעבדות מדע אינטראקטיביות לחט"ב · נבנה באהבה ללמידה</footer>
+<script>
+const TRAITS={
+ flower:{name:'צבע פרח',D:'סגול',R:'לבן',dCol:'#8E44AD',rCol:'#b9c3d4',d:'סגול',r:'לבן'},
+ seed:{name:'צורת זרע',D:'חלק',R:'מקומט',dCol:'#6FA32C',rCol:'#c9b458',d:'חלק',r:'מקומט'},
+ stem:{name:'גובה גבעול',D:'גבוה',R:'נמוך',dCol:'#2B59C3',rCol:'#8fa3c4',d:'גבוה',r:'נמוך'}
+};
+const GENOS={SS:'SS — הומוזיגוט דומיננטי',Ss:'Ss — הטרוזיגוט',ss:'ss — הומוזיגוט רצסיבי'};
+const tSel=document.getElementById('trait'),p1=document.getElementById('p1'),p2=document.getElementById('p2');
+Object.keys(TRAITS).forEach(k=>{tSel.innerHTML+='<option value="'+k+'">'+TRAITS[k].name+'</option>'});
+Object.keys(GENOS).forEach(k=>{p1.innerHTML+='<option value="'+k+'">'+GENOS[k]+'</option>';p2.innerHTML+='<option value="'+k+'">'+GENOS[k]+'</option>'});
+p2.value='ss';
+function gametes(g){return g==='SS'?['S','S']:g==='ss'?['s','s']:['S','s'];}
+function ph(g,t){return g.indexOf('S')>=0?t.d:t.r;}
+document.getElementById('crossBtn').addEventListener('click',()=>{
+ const t=TRAITS[tSel.value],g1=p1.value,g2=p2.value;
+ const a=gametes(g1),b=gametes(g2);
+ const pn=document.getElementById('punnett');pn.style.display='grid';pn.innerHTML='<div></div>';
+ // RTL: first parent across top
+ b.forEach(x=>pn.innerHTML+='<div class="hd">'+x+'</div>');
+ const combos=[];
+ a.forEach(x=>{
+  pn.innerHTML+='<div class="hd">'+x+'</div>';
+  b.forEach(y=>{
+   const g=[x,y].sort().join('').replace('Ss','Ss'); // normalize
+   const gg=(x==='S'||y==='S')?(x==='s'||y==='s'?'Ss':'SS'):'ss';
+   combos.push(gg);
+   pn.innerHTML+='<div class="cellp">'+gg+'<span class="ph">'+ph(gg,t)+'</span></div>';
+  });
+ });
+ // expected
+ const eD=combos.filter(g=>g!=='ss').length,eR=4-eD;
+ // sample 100
+ let cD=0,cR=0;
+ for(let i=0;i<100;i++){const g=combos[Math.floor(Math.random()*4)];if(g!=='ss')cD++;else cR++;}
+ const res=document.getElementById('results');res.style.display='block';
+ const rb=document.getElementById('rbar');
+ rb.innerHTML='<div style="width:'+cD+'%;background:'+t.dCol+'">'+(cD>8?cD:'')+'</div><div style="width:'+cR+'%;background:'+t.rCol+'">'+(cR>8?cR:'')+'</div>';
+ document.getElementById('legend').innerHTML='<span><span class="dot" style="background:'+t.dCol+'"></span>'+t.d+' (דומיננטי)</span><span><span class="dot" style="background:'+t.rCol+'"></span>'+t.r+' (רצסיבי)</span>';
+ document.getElementById('stDom').textContent=cD+'%';
+ document.getElementById('stDomT').textContent=t.d;
+ document.getElementById('stRec').textContent=cR+'%';
+ document.getElementById('stRecT').textContent=t.r;
+ document.getElementById('stRatio').textContent=eD+':'+eR;
+ const fb=document.getElementById('fb');
+ if(g1==='Ss'&&g2==='Ss'){fb.textContent='ההכלאה של מנדל! שני ההורים מראים את התכונה הדומיננטית ('+t.d+') — ועם זאת כרבע מהצאצאים '+t.r+'. האלל הרצסיבי היה שם כל הזמן, נסתר.';fb.className='fb ok';}
+ else if(eR===0){fb.textContent='שימו לב: אף צאצא לא יכול להיות '+t.r+' — אף הורה לא מעביר שני אללים רצסיביים.';fb.className='fb';}
+ else if(eD===eR){fb.textContent='50:50 בדיוק — זו "הכלאת מבחן", הטריק שמנדל השתמש בו כדי לחשוף הטרוזיגוטים.';fb.className='fb ok';}
+ else{fb.textContent='ספרו את המשבצות בריבוע פאנט — הן מנבאות את היחס לפני שהצאצאים בכלל גדלו.';fb.className='fb';}
+});
+/* quiz */
+const QUIZ=[
+ {q:'צמח עם גנוטיפ Ss (סגול דומיננטי). איך ייראה הפרח?',o:['לבן','סגול','חצי סגול חצי לבן','סגול בהיר'],a:1,e:'האלל הדומיננטי S מנצח — מספיק עותק אחד כדי שהפרח יהיה סגול.'},
+ {q:'מה היחס שהתקבל אצל מנדל בהכלאת Ss×Ss?',o:['1:1','4:0','3:1 לטובת הדומיננטי','2:2'],a:2,e:'ריבוע פאנט: SS, Ss, Ss, ss — שלושה דומיננטיים מול רצסיבי אחד = 3:1.'},
+ {q:'פרח לבן (רצסיבי) נולד לשני הורים סגולים. איך?',o:['טעות של הטבע','שני ההורים הטרוזיגוטים (Ss) ונושאים אלל לבן נסתר','הלבן דומיננטי באותו דור','קרינת השמש שינתה את הפרח'],a:1,e:'זה בדיוק הסוד של מנדל: תכונה יכולה להיות נסתרת דור שלם ואז "לקפוץ" בדור הבא.'},
+ {q:'מה ההבדל בין גנוטיפ לפנוטיפ?',o:['אין הבדל','גנוטיפ = הצירוף התורשתי; פנוטיפ = מה שרואים','פנוטיפ = הגנים; גנוטיפ = הצבע','גנוטיפ רק בצמחים, פנוטיפ רק בבני אדם'],a:1,e:'צמח SS וצמח Ss נראים זהים (אותו פנוטיפ) אבל שונים בגנוטיפ.'},
+ {q:'מה מיוחד בהכלאת Ss×ss ("הכלאת מבחן")?',o:['היא אסורה במדע','היא נותנת 50:50 ומגלה אם צמח דומיננטי הוא הטרוזיגוט','היא תמיד נותנת רק לבן','היא לא עובדת באפונה'],a:1,e:'מול הורה רצסיבי, הטרוזיגוט מעביר את האלל הרצסיבי לחצי מהצאצאים — כך מנדל בדק גנוטיפים בלי מיקרוסקופ.'}
+];
+const qz=document.getElementById('quiz');let answered=0,right=0;
+QUIZ.forEach((it,qi)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML='<p>'+(qi+1)+'. '+it.q+'</p>';
+ const os=document.createElement('div');os.className='opts';
+ it.o.forEach((t,oi)=>{
+  const b=document.createElement('div');b.className='opt';b.textContent=t;
+  b.addEventListener('click',()=>{
+   if(b.hasAttribute('disabled'))return;
+   os.querySelectorAll('.opt').forEach(x=>x.setAttribute('disabled',''));
+   if(oi===it.a){b.classList.add('correct');right++}
+   else{b.classList.add('wrong');os.children[it.a].classList.add('correct')}
+   const ex=document.createElement('div');ex.className='explain';ex.style.display='block';ex.textContent=it.e;d.appendChild(ex);
+   answered++;
+   if(answered===QUIZ.length){const s=document.getElementById('quizScore');s.style.display='block';s.textContent='ציונכם: '+right+' / '+QUIZ.length+' — הציון הוא הערכה עצמית בלבד.'}
+  });
+  os.appendChild(b);
+ });
+ d.appendChild(os);qz.appendChild(d);
+});
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fmendel%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate">
+<title>מבוך המילה החריגה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,Arial,sans-serif;background:#eef3fb;color:#1d2433;direction:rtl;text-align:right}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+h1{margin:6px 0 2px;font-size:28px;color:#1F3C70;text-align:center}.sub{text-align:center;color:#5b6475;margin:0 0 14px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(31,60,112,.12);padding:16px;margin-bottom:12px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{font:800 18px Heebo;padding:14px 4px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:12px;cursor:pointer}
+.grades button:hover,.grades button:focus{background:#1d4ed8;color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.pill{background:#eef3ff;border-radius:20px;padding:4px 12px}
+#mazeBox{direction:ltr;display:flex;justify-content:center}
+#maze{display:grid;gap:0;border:4px solid #1F3C70;border-radius:10px;background:#fff;width:min(100%,520px);aspect-ratio:1;touch-action:none}
+.c{position:relative;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3.6vw,22px);border:0 solid #1F3C70}
+.c.p{background:#f7f9fe}.c.v{background:#e3edff}
+.pl{position:absolute;inset:8%;border-radius:50%;background:#f59e0b;border:3px solid #92400e;display:flex;align-items:center;justify-content:center;z-index:3;transition:none}
+.door{z-index:2}.dr{position:absolute;inset:14% 22%;background:#92400e;border:2px solid #5b2a07;border-radius:6px 6px 2px 2px}.dr:after{content:"";position:absolute;right:14%;top:50%;width:18%;aspect-ratio:1;border-radius:50%;background:#fbbf24}.ex{background:#bbf7d0}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin:12px auto 0;direction:ltr}
+.pad button{font-size:26px;border:0;border-radius:12px;background:#1d4ed8;color:#fff;cursor:pointer}.pad .u{grid-column:2}.pad .l{grid-row:2;grid-column:1}.pad .d{grid-row:2;grid-column:2}.pad .r{grid-row:2;grid-column:3}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#modal.on{display:flex}.box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:18px}
+.q{font-size:20px;font-weight:800;margin:0 0 12px;color:#1F3C70}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font:700 20px Heebo;padding:16px 6px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc;cursor:pointer;min-height:64px;color:#1d2433}
+.opts button.ok{background:#bbf7d0;border-color:#16a34a}.opts button.no{background:#fecaca;border-color:#dc2626;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:48px;margin-top:10px;font-size:17px}
+.go{font:800 18px Heebo;background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.small{font-size:14px;color:#5b6475}.stars{font-size:44px;text-align:center;color:#f59e0b;direction:ltr}
+.help{line-height:1.7}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style><script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head><body><div class="wrap">
+<h1>מבוך המילה החריגה</h1><p class="sub">חצו את המבוך. בכל דלת מחכה שאלה: איזו מילה לא שייכת?</p>
+<div id="start" class="card"><p class="help"><b>איך משחקים?</b> זזים עם החצים במקלדת (או WASD), בכפתורים שעל המסך או בהחלקה. בכל דלת יש ארבע מילים, שלוש מהן שייכות לאותה קבוצה ואחת חריגה. לוחצים על המילה שלא שייכת. תשובה נכונה פותחת את הדלת. אחרי תשובה לא נכונה אפשר לנסות שוב.</p>
+<p><b>בחרו כיתה:</b></p><div class="grades" id="grades"></div>
+<p class="small">הניקוד הוא הערכה עצמית ונועד לתרגול בלבד.</p></div>
+<div id="game" style="display:none"><div class="card"><div class="bar"><span class="pill" id="gl"></span><span class="pill" id="dl"></span><span class="pill" id="sc"></span><button class="go" id="again" style="padding:6px 14px;font-size:15px">מבוך חדש</button></div></div>
+<div class="card"><div id="mazeBox"><div id="maze"></div></div>
+<div class="pad"><button class="u" aria-label="למעלה">▲</button><button class="l" aria-label="שמאלה">◀</button><button class="d" aria-label="למטה">▼</button><button class="r" aria-label="ימינה">▶</button></div></div>
+<div class="card"><button class="go" id="home" style="background:#475569">חזרה לבחירת כיתה</button></div></div>
+<div id="end" class="card" style="display:none"><div class="stars" id="stars"></div><h2 style="text-align:center;color:#1F3C70" id="et"></h2><p id="es" style="text-align:center;font-size:18px"></p><p class="small" style="text-align:center">הניקוד הוא הערכה עצמית.</p><div style="text-align:center"><button class="go" id="e1">מבוך נוסף באותה כיתה</button> <button class="go" id="e2" style="background:#475569">בחירת כיתה</button></div></div>
+</div>
+<div id="modal"><div class="box"><p class="q">איזו מילה לא שייכת?</p><div class="opts" id="opts"></div><div class="fb" id="fb" role="status"></div></div></div>
+<script>
+var DATA={"א": [{"words": ["כלב", "חתול", "סוס"], "odd": "כיסא", "exp": "כלב, חתול וסוס הם חיות. כיסא הוא רהיט."}, {"words": ["תפוח", "בננה", "אגס"], "odd": "מחק", "exp": "תפוח, בננה ואגס הם פירות. מחק הוא כלי כתיבה."}, {"words": ["אדום", "כחול", "ירוק"], "odd": "שולחן", "exp": "אדום, כחול וירוק הם צבעים."}, {"words": ["ספר", "מחברת", "עיפרון"], "odd": "כדור", "exp": "ספר, מחברת ועיפרון הם כלי לימוד. כדור הוא צעצוע."}, {"words": ["ראש", "יד", "רגל"], "odd": "מכונית", "exp": "ראש, יד ורגל הם חלקי גוף."}, {"words": ["שמש", "ירח", "כוכב"], "odd": "מקרר", "exp": "שמש, ירח וכוכב נמצאים בשמיים."}, {"words": ["אמא", "אבא", "סבתא"], "odd": "גשם", "exp": "אמא, אבא וסבתא הם בני משפחה."}, {"words": ["שמש", "שולחן", "שעון"], "odd": "דלת", "exp": "שלוש המילים מתחילות באות ש. המילה דלת מתחילה באות ד."}, {"words": ["חורף", "קיץ", "סתיו"], "odd": "יום", "exp": "חורף, קיץ וסתיו הם עונות השנה."}, {"words": ["מורה", "תלמיד", "כיתה"], "odd": "פיל", "exp": "מורה, תלמיד וכיתה קשורים לבית הספר."}, {"words": ["גזר", "מלפפון", "עגבנייה"], "odd": "עוגה", "exp": "גזר, מלפפון ועגבנייה הם ירקות."}], "ב": [{"words": ["שולחן", "כיסא", "ארון"], "odd": "תפוז", "exp": "שולחן, כיסא וארון הם רהיטים. תפוז הוא פרי."}, {"words": ["רץ", "קופץ", "הולך"], "odd": "יפה", "exp": "רץ, קופץ והולך הם פעלים. יפה הוא שם תואר."}, {"words": ["גדול", "קטן", "ארוך"], "odd": "דלת", "exp": "גדול, קטן וארוך הם שמות תואר. דלת היא שם עצם."}, {"words": ["בוקר", "צהריים", "ערב"], "odd": "חמישי", "exp": "בוקר, צהריים וערב הם חלקים של היום. חמישי הוא יום בשבוע."}, {"words": ["אוטובוס", "רכבת", "מטוס"], "odd": "נעל", "exp": "אוטובוס, רכבת ומטוס הם כלי תחבורה."}, {"words": ["ספר", "ספרייה", "ספרן"], "odd": "חתול", "exp": "ספר, ספרייה וספרן הם מאותה משפחת מילים (שורש ס-פ-ר)."}, {"words": ["גן", "גנן", "גנים"], "odd": "גשם", "exp": "גן, גנן וגנים הם מאותה משפחת מילים (שורש ג-נ-ן)."}, {"words": ["ארנב", "פרה", "סוס"], "odd": "דג", "exp": "ארנב, פרה וסוס חיים על היבשה. דג חי במים."}, {"words": ["ילדה", "מורה", "חתולה"], "odd": "ילד", "exp": "ילדה, מורה וחתולה הן מילים בלשון נקבה. ילד הוא לשון זכר."}, {"words": ["כתב", "כותב", "כתבו"], "odd": "שמע", "exp": "כתב, כותב וכתבו הם מאותו שורש (כ-ת-ב)."}, {"words": ["ראשון", "שני", "שלישי"], "odd": "גדול", "exp": "ראשון, שני ושלישי הם מספרים סידוריים."}], "ג": [{"words": ["כתב", "כתיבה", "מכתב"], "odd": "קריאה", "exp": "כתב, כתיבה ומכתב הם מאותו שורש (כ-ת-ב). קריאה היא משורש ק-ר-א."}, {"words": ["שמח", "עצוב", "כועס"], "odd": "כיסא", "exp": "שמח, עצוב וכועס הם רגשות."}, {"words": ["גדול", "ענק", "עצום"], "odd": "זעיר", "exp": "גדול, ענק ועצום הם מילים נרדפות. זעיר הוא ההפך."}, {"words": ["ספרים", "ילדים", "שולחנות"], "odd": "מחברת", "exp": "ספרים, ילדים ושולחנות הם ברבים. מחברת היא ביחיד."}, {"words": ["הלכו", "אכלו", "כתבו"], "odd": "יאכלו", "exp": "הלכו, אכלו וכתבו הם בזמן עבר. יאכלו הוא בזמן עתיד."}, {"words": ["שולחן", "כיסא", "ספר"], "odd": "רץ", "exp": "שולחן, כיסא וספר הם שמות עצם. רץ הוא פועל."}, {"words": ["מי", "מה", "מתי"], "odd": "כי", "exp": "מי, מה ומתי הן מילות שאלה. כי היא מילת קישור."}, {"words": ["רץ", "קופץ", "שר"], "odd": "שמש", "exp": "רץ, קופץ ושר הם פעלים. שמש היא שם עצם."}, {"words": ["גשם", "סערה", "ברד"], "odd": "מעיל", "exp": "גשם, סערה וברד הם תופעות מזג אוויר. מעיל הוא בגד."}, {"words": ["אריה", "שולחן", "ספר"], "odd": "מחברת", "exp": "אריה, שולחן וספר הם בלשון זכר. מחברת היא בלשון נקבה."}, {"words": ["קרוא", "קורא", "קראו"], "odd": "כתבו", "exp": "קרוא, קורא וקראו הם מאותו שורש (ק-ר-א)."}], "ד": [{"words": ["משמר", "שומר", "שמירה"], "odd": "שמן", "exp": "משמר, שומר ושמירה הם משורש ש-מ-ר. שמן הוא משורש ש-מ-ן."}, {"words": ["שמח", "עליז", "מאושר"], "odd": "עצוב", "exp": "שמח, עליז ומאושר הם מילים נרדפות. עצוב הוא ההפך."}, {"words": ["אתמול", "היום", "מחר"], "odd": "שם", "exp": "אתמול, היום ומחר הם מילות זמן. שם היא מילת מקום."}, {"words": ["הלכתי", "אלך", "הולך"], "odd": "הליכה", "exp": "הלכתי, אלך והולך הם צורות של הפועל. הליכה היא שם עצם."}, {"words": ["על", "אל", "מן"], "odd": "ספר", "exp": "על, אל ומן הן מילות יחס."}, {"words": ["אבל", "אולם", "אך"], "odd": "לכן", "exp": "אבל, אולם ואך מביעות ניגוד. לכן מביעה תוצאה."}, {"words": ["יום", "יומי", "יומן"], "odd": "לילה", "exp": "יום, יומי ויומן הם מאותה משפחת מילים. לילה היא משפחה אחרת."}, {"words": ["ספרי", "ספרך", "ספרו"], "odd": "ספרים", "exp": "ספרי, ספרך וספרו הם עם כינוי קניין (של מי הספר). ספרים הוא ריבוי."}, {"words": ["גבוה", "נמוך", "צעיר"], "odd": "ילד", "exp": "גבוה, נמוך וצעיר הם שמות תואר. ילד הוא שם עצם."}, {"words": ["תפוחים", "מחברות", "שולחנות"], "odd": "שולחן", "exp": "שלוש המילים ברבים. שולחן הוא ביחיד."}], "ה": [{"words": ["למד", "לימוד", "מלמד"], "odd": "למעלה", "exp": "למד, לימוד ומלמד הם משורש ל-מ-ד. למעלה היא משורש אחר."}, {"words": ["חכם", "נבון", "פיקח"], "odd": "טיפש", "exp": "חכם, נבון ופיקח הם מילים נרדפות. טיפש הוא ההפך."}, {"words": ["כתב", "שמר", "פקד"], "odd": "התלבש", "exp": "כתב, שמר ופקד הם בבניין פעל. התלבש הוא בבניין התפעל."}, {"words": ["אכלתי", "אכלת", "אכלנו"], "odd": "אוכל", "exp": "אכלתי, אכלת ואכלנו הם בזמן עבר. אוכל הוא בזמן הווה (או שם עצם)."}, {"words": ["אהבה", "חופש", "שמחה"], "odd": "שולחן", "exp": "אהבה, חופש ושמחה הם שמות עצם מופשטים. שולחן הוא שם עצם מוחשי."}, {"words": ["טלפון", "טלוויזיה", "אוטובוס"], "odd": "חלון", "exp": "טלפון, טלוויזיה ואוטובוס הן מילים שבאו משפות אחרות. חלון היא מילה עברית."}, {"words": ["בית ספר", "שעון יד", "דלת הכיתה"], "odd": "הבית הגדול", "exp": "שלושת הצירופים הם סמיכות (שם + שם). הבית הגדול הוא שם עצם + שם תואר."}, {"words": ["מהיר", "זריז", "חפוז"], "odd": "איטי", "exp": "מהיר, זריז וחפוז הם מילים נרדפות. איטי הוא ההפך."}, {"words": ["רץ", "כותב", "קורא"], "odd": "קראנו", "exp": "רץ, כותב וקורא הם בזמן הווה. קראנו הוא בזמן עבר."}, {"words": ["פתח", "פתיחה", "מפתח"], "odd": "פתאום", "exp": "פתח, פתיחה ומפתח הם משורש פ-ת-ח. פתאום היא משורש אחר."}], "ו": [{"words": ["מהר", "לאט", "בשקט"], "odd": "שולחן", "exp": "מהר, לאט ובשקט מתארים איך עושים פעולה. שולחן הוא שם עצם."}, {"words": ["חשב", "מחשב", "חשבון"], "odd": "חשש", "exp": "חשב, מחשב וחשבון הם משורש ח-ש-ב. חשש הוא משורש ח-ש-ש."}, {"words": ["ענוותן", "צנוע", "עניו"], "odd": "יהיר", "exp": "ענוותן, צנוע ועניו הם מילים נרדפות. יהיר הוא ההפך."}, {"words": ["כתיבה", "קריאה", "שמירה"], "odd": "כותב", "exp": "כתיבה, קריאה ושמירה הם שמות פעולה. כותב הוא בינוני (פועל בהווה)."}, {"words": ["כי", "משום ש", "מפני ש"], "odd": "אולם", "exp": "כי, משום ש ומפני ש מביעות סיבה. אולם מביעה ניגוד."}, {"words": ["לפני", "אחרי", "בזמן"], "odd": "בגלל", "exp": "לפני, אחרי ובזמן הן מילות זמן. בגלל היא מילת סיבה."}, {"words": ["להקה", "עדר", "צוות"], "odd": "חתול", "exp": "להקה, עדר וצוות הם שמות קיבוציים. חתול הוא שם של פרט אחד."}, {"words": ["בנה", "קנה", "שתה"], "odd": "שמר", "exp": "בנה, קנה ושתה הם פעלים מגזרת ל\"י (שורשים שנגמרים ב-ה). שמר הוא מגזרה שלמה."}, {"words": ["נקודה", "פסיק", "סימן קריאה"], "odd": "פועל", "exp": "נקודה, פסיק וסימן קריאה הם סימני פיסוק."}, {"words": ["שולחן", "כיסא", "מיטה"], "odd": "שולחנות", "exp": "שולחן, כיסא ומיטה הם ביחיד. שולחנות הוא ברבים."}]};
+var N=9,DOORS=6,GR=["א","ב","ג","ד","ה","ו"];
+var $=function(i){return document.getElementById(i)};
+var st={};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+GR.forEach(function(g){var b=document.createElement("button");b.textContent="כיתה "+g+"׳";b.onclick=function(){start(g)};$("grades").appendChild(b)});
+function genMaze(){var W=[];for(var i=0;i<N*N;i++)W.push({n:1,e:1,s:1,w:1,v:0});
+ var D={n:[-1,0,"s"],s:[1,0,"n"],e:[0,1,"w"],w:[0,-1,"e"]};
+ var stack=[[0,0]];W[0].v=1;
+ while(stack.length){var c=stack[stack.length-1],r=c[0],q=c[1],ds=shuf(["n","s","e","w"]),moved=0;
+  for(var k=0;k<4;k++){var d=ds[k],nr=r+D[d][0],nq=q+D[d][1];if(nr<0||nq<0||nr>=N||nq>=N)continue;var nc=W[nr*N+nq];if(nc.v)continue;
+   W[r*N+q][d]=0;nc[D[d][2]]=0;nc.v=1;stack.push([nr,nq]);moved=1;break}
+  if(!moved)stack.pop()}
+ return W}
+function solve(W){var prev={},q=[0],seen={0:1},T=N*N-1;
+ while(q.length){var x=q.shift();if(x==T)break;var r=Math.floor(x/N),c=x%N;
+  [["n",-1,0],["s",1,0],["e",0,1],["w",0,-1]].forEach(function(d){if(W[x][d[0]])return;var y=(r+d[1])*N+c+d[2];if(!seen[y]){seen[y]=1;prev[y]=x;q.push(y)}})}
+ var p=[],x=T;while(x!=undefined){p.unshift(x);x=prev[x]}return p}
+function start(g){st.g=g;newMaze();$("start").style.display="none";$("end").style.display="none";$("game").style.display="block"}
+function newMaze(){
+ var pool=shuf(DATA[st.g]);st.qs=pool.slice(0,DOORS);st.W=genMaze();var path=solve(st.W);
+ st.pos=0;st.score=0;st.open=0;st.doors={};st.wrong=0;
+ var span=path.length-2;
+ for(var i=0;i<DOORS;i++){var idx=1+Math.floor((i+0.5)*span/DOORS);if(idx>=path.length-1)idx=path.length-2;st.doors[path[idx]]=i}
+ st.done=false;draw();upd()}
+function draw(){var m=$("maze");m.innerHTML="";m.style.gridTemplateColumns="repeat("+N+",1fr)";
+ for(var i=0;i<N*N;i++){var w=st.W[i],d=document.createElement("div");d.className="c"+(i==N*N-1?" ex":"");
+  d.style.borderWidth=(w.n?3:0)+"px "+(w.e?3:0)+"px "+(w.s?3:0)+"px "+(w.w?3:0)+"px";
+  if(i==N*N-1)d.textContent="יציאה";d.style.fontSize="clamp(9px,2.6vw,14px)";d.style.fontWeight="800";d.style.color="#166534";
+  if(st.doors[i]!==undefined&&!st.doors[i+"o"]){d.classList.add("door");var dd=document.createElement("div");dd.className="dr";d.appendChild(dd)}
+  if(i==st.pos){var p=document.createElement("div");p.className="pl";d.appendChild(p)}
+  m.appendChild(d)}}
+function upd(){$("gl").textContent="כיתה "+st.g+"׳";$("dl").textContent="דלתות: "+st.open+" מתוך "+DOORS;$("sc").textContent="ניקוד: "+st.score}
+function move(dir){if(st.done||$("modal").classList.contains("on"))return;var W=st.W[st.pos];if(W[dir])return;
+ var r=Math.floor(st.pos/N),c=st.pos%N;if(dir=="n")r--;if(dir=="s")r++;if(dir=="e")c++;if(dir=="w")c--;st.pos=r*N+c;draw();
+ var di=st.doors[st.pos];if(di!==undefined&&!st.doors[st.pos+"o"]){ask(di)}
+ else if(st.pos==N*N-1){finish()}}
+function ask(di){var it=st.qs[di],w=it.words.slice(),opts=shuf(w.concat([it.odd]));st.cur={di:di,it:it,tries:0};
+ var o=$("opts");o.innerHTML="";$("fb").innerHTML="";
+ opts.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)});
+ $("modal").classList.add("on")}
+function pick(b,t){var c=st.cur;if(b.disabled)return;
+ if(t==c.it.odd){b.className="ok";st.score+=c.tries==0?20:(c.tries==1?10:5);st.open++;st.doors[st.pos+"o"]=1;
+  Array.prototype.forEach.call($("opts").children,function(x){x.disabled=true});
+  $("fb").innerHTML="נכון! "+c.it.exp+" <br><button class='go' id='nx' style='margin-top:8px'>הדלת נפתחה, ממשיכים</button>";
+  $("nx").onclick=function(){$("modal").classList.remove("on");upd();draw();if(st.pos==N*N-1)finish()};$("nx").focus()}
+ else{b.className="no";b.disabled=true;c.tries++;st.wrong++;$("fb").textContent="לא בדיוק. חשבו מה משותף לשלוש המילים האחרות ונסו שוב."}}
+function finish(){if(st.open<DOORS){return}
+ st.done=true;var pct=Math.max(0,Math.min(1,st.score/(DOORS*20))),s=pct>.85?3:pct>.55?2:1;
+ $("game").style.display="none";$("end").style.display="block";$("stars").textContent=["","★☆☆","★★☆","★★★"][s];
+ $("et").textContent="יצאתם מהמבוך!";$("es").textContent="ניקוד: "+st.score+" מתוך "+(DOORS*20)+" · תשובות שגויות: "+st.wrong}
+document.addEventListener("keydown",function(e){var k={ArrowUp:"n",ArrowDown:"s",ArrowRight:"e",ArrowLeft:"w",w:"n",s:"s",d:"e",a:"w",W:"n",S:"s",D:"e",A:"w"}[e.key];if(k&&$("game").style.display=="block"){e.preventDefault();move(k)}});
+[["u","n"],["d","s"],["r","e"],["l","w"]].forEach(function(p){document.querySelector(".pad ."+p[0]).onclick=function(){move(p[1])}});
+var tx,ty;$("maze").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("maze").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?"e":"w");else move(dy>0?"s":"n")},{passive:true});
+$("again").onclick=newMaze;$("e1").onclick=function(){start(st.g)};$("e2").onclick=$("home").onclick=function(){$("game").style.display="none";$("end").style.display="none";$("start").style.display="block"};
+</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Flashon%2Fgames%2Fmavokh-hamila-hacharig%2Findex.html#rq">דווחו על טעות</a></div></body></html>

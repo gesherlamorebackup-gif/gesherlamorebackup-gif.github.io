@@ -1,0 +1,33 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>לומדת תמרורים</title><link rel="stylesheet" href="style.css"><script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head><body>
+<header><h1>לומדת תמרורים: 10 שיעורים, סרטונים ותרגול מכל שאלות התיאוריה</h1><a href="index.html">חזרה לעמוד תמרורים</a></header>
+<div class="wrap"><div class="card" id="lesson-nav"><div class="bar"><i id="pb" style="width:0"></i></div><div class="small" id="pt"></div><nav class="les" id="nav"></nav></div><div id="main"></div></div>
+<script src="qs.js"></script><script src="lessons.js"></script><script src="app.js"></script>
+<script>
+const ST=JSON.parse(localStorage.getItem('tamrurim_lomda')||'{}');
+function save(){localStorage.setItem('tamrurim_lomda',JSON.stringify(ST))}
+let cur=0;
+function nav(){const n=$('#nav');n.innerHTML='';LESSONS.forEach((l,i)=>{const done=ST[l.id]&&ST[l.id].done;const b=el('button',{class:(i===cur?'cur ':'')+(done?'done':'')},(i+1)+'. '+l.title+(done?' ✓':''));b.onclick=()=>{cur=i;show()};n.append(b)});
+ const d=LESSONS.filter(l=>ST[l.id]&&ST[l.id].done).length;$('#pb').style.width=(d/LESSONS.length*100)+'%';$('#pt').textContent='הושלמו '+d+' מתוך '+LESSONS.length+' שיעורים'}
+function show(){nav();const L=LESSONS[cur],M=$('#main');M.innerHTML='';
+ const c=el('div',{class:'card'});c.append(el('h2',{},'שיעור '+(cur+1)+': '+L.title));
+ L.intro.forEach(p=>c.append(el('p',{},p)));
+ if(L.table){c.append(el('table',{class:'t'},'<tr><th>קבוצה</th><th>צורה וצבע</th><th>מספר</th></tr>'+L.table.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')))}
+ if(L.tips){c.append(el('h3',{},'מה חשוב לזכור'));c.append(el('ul',{class:'tips'},L.tips.map(x=>'<li>'+x+'</li>').join('')))}
+ c.append(el('h3',{},'סרטון לשיעור'));c.append(vidBox(L.vid==='warn'?VID_WARN:VID_ALL));
+ if(L.src)c.append(el('p',{class:'small'},'מקורות: '+L.src));
+ M.append(c);
+ const qs=QS.filter(q=>q.les===L.id);
+ const start=el('button',{class:'btn',id:'start-practice'},'תחילת תרגול: '+qs.length+' שאלות');start.onclick=()=>practice(0);c.append(start);
+ const answers={};
+ function practice(i){document.body.classList.add('single-question');$('#lesson-nav').hidden=true;M.innerHTML='';
+ const pc=el('section',{class:'card practice-screen'});M.append(pc);const bar=el('div',{class:'practice-bar'});const back=el('button',{class:'btn alt'},'חזרה לשיעור');back.onclick=()=>{document.body.classList.remove('single-question');$('#lesson-nav').hidden=false;show();scrollTo(0,0)};bar.append(el('span',{class:'small'},'שיעור '+(cur+1)+': '+L.title),back);pc.append(bar,el('p',{class:'small',id:'question-progress'},'שאלה '+(i+1)+' מתוך '+qs.length));
+ const qb=el('div',{id:'question-screen'});pc.append(qb);const q=qs[i];renderQ(q,qb,{onAnswer:a=>{answers[q.id]=a;const sol=qb.querySelector('.sol');[...qb.children].forEach(x=>{if(x!==sol.parentElement)x.hidden=true});sol.parentElement.prepend(el('h2',{},'פתרון השאלה'));updateCount()}});
+ const controls=el('div',{class:'practice-controls'});const prev=el('button',{class:'btn alt',id:'previous-question'},'השאלה הקודמת');prev.disabled=i===0;prev.onclick=()=>practice(i-1);const next=el('button',{class:'btn',id:'next-question'},i<qs.length-1?'השאלה הבאה':'סיום השיעור');next.onclick=()=>{if(i<qs.length-1)practice(i+1);else finishLesson()};controls.append(prev,next);pc.append(controls);const count=el('p',{class:'small',id:'answered-count'});pc.append(count);
+ function updateCount(){count.textContent='נענו '+Object.keys(answers).length+' מתוך '+qs.length+' שאלות'}
+ if(answers[q.id])qb.querySelectorAll('.opts button')[LET.indexOf(answers[q.id])].click();updateCount();scrollTo(0,0)}
+ function finishLesson(){const score=qs.filter(q=>answers[q.id]===q.key).length,answered=Object.keys(answers).length;M.innerHTML='';const c=el('div',{class:'card'});M.append(c);c.append(el('h2',{},'סיכום התרגול'),el('p',{},'נכונות: '+score+' מתוך '+qs.length+'. נענו '+answered+' שאלות.'));
+ if(answered===qs.length){ST[L.id]={done:true,score,total:qs.length};save();nav()}else{c.append(el('p',{},'השיעור ייחשב כהושלם לאחר מענה לכל השאלות.'));const b=el('button',{class:'btn'},'המשך לשאלה שטרם נענתה');b.onclick=()=>practice(qs.findIndex(q=>!answers[q.id]));c.append(b)}
+ const back=el('button',{class:'btn alt'},'חזרה לשיעור');back.onclick=()=>{document.body.classList.remove('single-question');$('#lesson-nav').hidden=false;show();scrollTo(0,0)};c.append(back);scrollTo(0,0)}
+}
+show();
+</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Ftaavura%2Ftheory%2Ftamrurim%2Flomda.html#rq">דווחו על טעות</a></div></body></html>

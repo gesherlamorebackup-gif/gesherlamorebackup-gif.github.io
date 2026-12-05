@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת הנפח · גשר למורה</title>
+<meta name="description" content="מעבדה אינטראקטיבית למדידת נפח: סרגל לגוף רגולרי, מבחנת מדידה והדחק מים לגוף לא רגולרי — ומה עושים עם גוף שצף. מדע וטכנולוגיה לכיתות ז׳–ט׳.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--ink:#1d2433;--mut:#5b6475;--ac:#D98E04}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:radial-gradient(circle at 85% 0,#2d5aa8 0,var(--n) 60%);color:#fff;padding:20px 16px 34px;text-align:center}
+.hero .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.hero .lg img{width:52px;height:52px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hero .lg b{font-size:21px;font-weight:800;letter-spacing:.3px}
+.hero h1{margin:0;font-size:32px;font-weight:800}
+.hero p{margin:6px auto 0;max-width:640px;font-size:15.5px;line-height:1.55;opacity:.95}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+main{max-width:1060px;margin:-20px auto 0;padding:0 12px 48px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--n);font-weight:800}
+.card .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:880px){.lab{grid-template-columns:1fr}}
+h3.sec{font-size:15.5px;color:var(--n);margin:14px 0 8px;font-weight:800}
+h3.sec:first-child{margin-top:0}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+.ctl label output{font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:-2px;font-weight:700}
+.objrow{display:flex;gap:8px;margin:6px 0 4px}
+.objrow button{flex:1;border:2px solid #e4e9f2;background:#f8fafd;border-radius:12px;padding:10px 6px;font:inherit;font-size:14px;font-weight:800;color:var(--mut);cursor:pointer;transition:all .15s}
+.objrow button.sel{border-color:var(--ac);background:#fdf6e3;color:#8a5c02}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--n);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mut)}
+.note{margin-top:10px;background:#eef2fb;border:1px solid #ccd9f2;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;text-align:center;color:#27498f;font-weight:600}
+.note.gold{background:#fdf6e3;border-color:#edd9a0;color:#8a5c02}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:#eef1f6;color:var(--n);transition:transform .05s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+canvas.sim{width:100%;height:auto;border-radius:14px;background:linear-gradient(#eef4fb,#e3ecf7);display:block}
+.explain ul{margin:6px 0 0;padding:0 18px 0 0;line-height:1.75;font-size:15px}
+.explain li{margin-bottom:8px}
+.try div{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.try b{color:var(--l)}
+.try{display:grid;gap:8px}
+.quiz .q{border-top:1px solid #edf0f6;padding:12px 0}
+.quiz .q:first-of-type{border-top:0}
+.quiz p{margin:0 0 8px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:6px}
+.opt{border:1.5px solid #dfe5f0;background:#f8fafd;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;text-align:right;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--k)}
+.opt.ok{background:#e8f7f3;border-color:var(--s);font-weight:700}
+.opt.bad{background:#fdeeea;border-color:var(--l)}
+.opt:disabled{cursor:default;opacity:.85}
+.q .fb{display:none;margin:8px 0 0;font-size:13.5px;font-weight:600}
+.q .fb.on{display:block}
+.q .fb.ok{color:var(--s)}
+.q .fb.bad{color:var(--l)}
+#quizscore{display:none;margin-top:14px;background:var(--n);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:16px}
+#quizscore small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:4px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 12px 30px;line-height:1.8}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="lg"><img id="logo" src="data:image/png;base64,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" alt="סמל גשר למורה"><b>גשר למורה</b></div>
+  <h1>מעבדת הנפח</h1>
+  <p>איך מודדים נפח של גוף? עם סרגל אם הוא רגולרי — ועם מבחנת מדידה והדחק מים אם הוא לא. ומה עושים עם גוף שצף?</p>
+  <div class="tags"><span>מדע וטכנולוגיה</span><span>כיתות ז׳–ט׳</span><span>מעבדה אינטראקטיבית</span></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="labh">
+    <h2 id="labh">המעבדה</h2>
+    <p class="sub">בחרו גוף, מדדו אותו והכניסו למבחנת המדידה. המים שעולים מספרים לנו מה נפח הגוף — 1 סמ״ק = 1 מ״ל בדיוק.</p>
+    <div class="lab">
+      <div>
+        <h3 class="sec">1 · בחרו גוף</h3>
+        <div class="objrow" id="objrow">
+          <button type="button" data-obj="cube" class="sel">קובייה</button>
+          <button type="button" data-obj="stone">אבן</button>
+          <button type="button" data-obj="cork">קורק</button>
+        </div>
+        <div class="ctl" id="sideCtl">
+          <label for="side">אורך צלע הקובייה (מודדים בסרגל) <output id="sideOut">3 ס״מ</output></label>
+          <input type="range" id="side" min="2" max="4" step="1" value="3" dir="ltr">
+          <div class="scale"><span>4 ס״מ</span><span>3 ס״מ</span><span>2 ס״מ</span></div>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="stObj">קובייה</b><span>הגוף</span></div>
+          <div class="stat"><b id="stVol">27 סמ״ק</b><span>נפח הגוף</span></div>
+          <div class="stat"><b id="stHow">סרגל: a³</b><span>איך מדדנו</span></div>
+        </div>
+        <h3 class="sec">2 · הכניסו למבחנה</h3>
+        <div class="stats">
+          <div class="stat"><b id="stBefore">60 מ״ל</b><span>מפלס לפני</span></div>
+          <div class="stat"><b id="stAfter">60 מ״ל</b><span>מפלס אחרי</span></div>
+          <div class="stat"><b id="stDiff">0 מ״ל</b><span>הדחק (עליית המים)</span></div>
+        </div>
+        <div class="note" id="note">המבחנה מתחילה ב־60 מ״ל. הכניסו גוף וראו בכמה המים עולים.</div>
+        <div class="actions">
+          <button class="btn pri" id="drop">הכניסו למבחנה</button>
+          <button class="btn" id="push" style="display:none">דחפו את הקורק מתחת למים</button>
+          <button class="btn" id="reset">איפוס</button>
+        </div>
+      </div>
+      <div>
+        <p class="sub" style="margin:0 2px 8px">מבחנת מדידה, 0–150 מ״ל. קוראים את המפלס בתחתית ה״קערה״ של פני המים.</p>
+        <canvas class="sim" id="cv" width="420" height="420" role="img" aria-label="מבחנת מדידה עם מים וגוף"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="card explain" aria-labelledby="exh">
+    <h2 id="exh">מה גילינו?</h2>
+    <ul>
+      <li><b>נפח</b> הוא כמה מקום הגוף תופס. יחידות נפח נפוצות: סמ״ק (סנטימטר מעוקב) ומ״ל (מיליליטר) — והן שוות: 1 סמ״ק = 1 מ״ל.</li>
+      <li><b>גוף רגולרי</b> כמו קובייה: מודדים צלע בסרגל ומחשבים a×a×a. קובייה של 3 ס״מ → 27 סמ״ק.</li>
+      <li><b>גוף לא רגולרי</b> כמו אבן: אי אפשר למדוד בסרגל. מכניסים למים ומודדים את ההדחק — עליית המים שווה לנפח הגוף (שיטת ארכימדס).</li>
+      <li><b>גוף שצף</b> מדחיק מים רק בנפח החלק שמתחת למים. כדי למדוד את כל הנפח דוחפים אותו מתחת לפני המים עם מוט דק.</li>
+      <li>המים עולים באותה כמות לא משנה מאיזה חומר הגוף — ההדחק תלוי בנפח, לא במסה.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tryh">
+    <h2 id="tryh">נסו בעצמכם</h2>
+    <div class="try">
+      <div><b>משימה 1 ·</b> בחרו קובייה של 4 ס״מ. חשבו לבד: מה הנפח? הכניסו למבחנה ובדקו אם צדקתם (רמז: 4×4×4).</div>
+      <div><b>משימה 2 ·</b> הכניסו את האבן. כתבו את המפלס לפני ואחרי, וחשבו את ההדחק. למה אי אפשר היה למדוד את האבן בסרגל?</div>
+      <div><b>משימה 3 ·</b> הכניסו את הקורק. בכמה עלו המים? עכשיו דחפו אותו מתחת למים ובדקו שוב. הסבירו את ההבדל.</div>
+    </div>
+  </section>
+
+  <section class="card quiz" aria-labelledby="qh">
+    <h2 id="qh">בוחן קצר</h2>
+    <p class="sub">חמש שאלות על מה שראיתם במעבדה.</p>
+    <div id="quiz"></div>
+    <div id="quizscore" role="status"></div>
+  </section>
+</main>
+<footer>
+  נבנה באהבה למורות ולמורים · גשר למורה · ההדמיה לצורכי למידה — הערכות הנפח במבחנה הן להמחשה.
+</footer>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+var cv=$("cv"), ctx=cv.getContext("2d");
+var W=cv.width, H=cv.height;
+
+// Cylinder geometry: 0..150 mL mapped to pixel heights
+var CYL={x:150, w:120, top:36, bottom:390, max:150};
+function mlToY(ml){ return CYL.bottom - (ml/CYL.max)*(CYL.bottom-CYL.top); }
+
+var state={
+  obj:"cube",       // cube | stone | cork
+  side:3,           // cube side cm
+  inWater:false,
+  pushed:false,     // cork pushed under
+  level:60,         // animated current water level (mL)
+  target:60,        // target water level
+  objY:null,        // animated object y (null = not in cylinder)
+  simT:0
+};
+var BASE=60;
+
+var OBJS={
+  cube:{name:"קובייה", vol:function(){return state.side*state.side*state.side}, how:function(){return "סרגל: "+state.side+"³"}, floats:false},
+  stone:{name:"אבן", vol:function(){return 23}, how:function(){return "הדחק בלבד"}, floats:false},
+  cork:{name:"קורק", vol:function(){return 30}, how:function(){return "הדחק + דחיפה"}, floats:true, rho:0.4}
+};
+function displaced(){
+  if(!state.inWater) return 0;
+  var o=OBJS[state.obj], v=o.vol();
+  if(o.floats && !state.pushed) return v*o.rho; // floating: only submerged part
+  return v;
+}
+function targetLevel(){ return BASE + displaced(); }
+
+function update(){
+  var o=OBJS[state.obj];
+  $("stObj").textContent=o.name;
+  $("stVol").textContent=o.vol()+" סמ״ק";
+  $("stHow").textContent=o.how();
+  $("sideCtl").style.display = state.obj==="cube" ? "" : "none";
+  $("stBefore").textContent=BASE+" מ״ל";
+  var after=Math.round(targetLevel());
+  $("stAfter").textContent=(state.inWater?after:BASE)+" מ״ל";
+  $("stDiff").textContent=Math.round(displaced())+" מ״ל";
+  $("drop").textContent=state.inWater?"הוציאו מהמבחנה":"הכניסו למבחנה";
+  $("push").style.display=(state.obj==="cork"&&state.inWater)?"":"none";
+  $("push").textContent=state.pushed?"שחררו את המוט":"דחפו את הקורק מתחת למים";
+  var note=$("note");
+  if(!state.inWater){
+    note.className="note";
+    note.textContent="המבחנה מתחילה ב־"+BASE+" מ״ל. הכניסו גוף וראו בכמה המים עולים.";
+  } else if(state.obj==="cork" && !state.pushed){
+    note.className="note gold";
+    note.textContent="הקורק צף! המים עלו רק ב־"+Math.round(displaced())+" מ״ל — נפח החלק שמתחת למים. דחפו אותו עם המוט כדי למדוד את כל נפחו.";
+  } else {
+    note.className="note gold";
+    note.textContent="המים עלו ב־"+Math.round(displaced())+" מ״ל = נפח הגוף: "+o.vol()+" סמ״ק. כי 1 סמ״ק = 1 מ״ל!";
+  }
+}
+
+$("objrow").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var kids=$("objrow").children;
+  for(var i=0;i<kids.length;i++) kids[i].classList.toggle("sel",kids[i]===b);
+  state.obj=b.getAttribute("data-obj");
+  if(state.inWater){ state.target=targetLevel(); }
+  update(); draw();
+});
+$("side").addEventListener("input",function(){
+  state.side=+this.value;
+  $("sideOut").textContent=state.side+" ס״מ";
+  if(state.inWater) state.target=targetLevel();
+  update(); draw();
+});
+$("drop").addEventListener("click",function(){
+  state.inWater=!state.inWater;
+  if(state.inWater){ state.objY=CYL.top-30; } else { state.pushed=false; state.objY=null; }
+  state.target=targetLevel();
+  update(); draw();
+});
+$("push").addEventListener("click",function(){
+  state.pushed=!state.pushed;
+  state.target=targetLevel();
+  update(); draw();
+});
+$("reset").addEventListener("click",function(){
+  state.inWater=false; state.pushed=false; state.objY=null;
+  state.target=BASE;
+  update(); draw();
+});
+
+function step(dt){
+  state.simT+=dt;
+  // water level ease toward target
+  var d=state.target-state.level;
+  state.level+=d*Math.min(1,dt*4);
+  if(Math.abs(d)<0.05) state.level=state.target;
+  // object falling
+  if(state.inWater && state.objY!=null){
+    var o=OBJS[state.obj], floorY;
+    var wLvl=state.level;
+    if(state.obj==="cube"){ var sz=cubePx(); floorY=Math.min(mlToY(wLvl), CYL.bottom-sz-4); if(!o.floats) floorY=CYL.bottom-sz-4; }
+    else if(state.obj==="stone"){ floorY=CYL.bottom-52; }
+    else { floorY= state.pushed ? CYL.bottom-58 : mlToY(wLvl)-18; }
+    var dy=floorY-state.objY;
+    state.objY+=dy*Math.min(1,dt*5);
+    if(Math.abs(dy)<0.4) state.objY=floorY;
+  }
+}
+function cubePx(){ return 14+state.side*8; } // 2cm->30px, 3->38, 4->46 (visual only)
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // water
+  var wy=mlToY(state.level);
+  // cylinder back
+  ctx.fillStyle="rgba(255,255,255,.55)";
+  ctx.fillRect(CYL.x,CYL.top,CYL.w,CYL.bottom-CYL.top);
+  // water body
+  var grd=ctx.createLinearGradient(0,wy,0,CYL.bottom);
+  grd.addColorStop(0,"rgba(96,165,250,.55)"); grd.addColorStop(1,"rgba(37,99,235,.65)");
+  ctx.fillStyle=grd;
+  ctx.fillRect(CYL.x+3,wy,CYL.w-6,CYL.bottom-wy);
+  // meniscus
+  ctx.fillStyle="rgba(37,99,235,.75)";
+  ctx.beginPath();
+  ctx.moveTo(CYL.x+3,wy);
+  ctx.quadraticCurveTo(CYL.x+CYL.w/2,wy+9,CYL.x+CYL.w-3,wy);
+  ctx.lineTo(CYL.x+CYL.w-3,wy-3);
+  ctx.quadraticCurveTo(CYL.x+CYL.w/2,wy+6,CYL.x+3,wy-3);
+  ctx.closePath(); ctx.fill();
+  // object
+  if(state.inWater && state.objY!=null) drawObject(state.objY);
+  // cylinder walls
+  ctx.strokeStyle="#7d8aa3"; ctx.lineWidth=4; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(CYL.x,CYL.top-6); ctx.lineTo(CYL.x,CYL.bottom);
+  ctx.lineTo(CYL.x+CYL.w,CYL.bottom); ctx.lineTo(CYL.x+CYL.w,CYL.top-6);
+  ctx.stroke();
+  // scale ticks (every 10 mL, labels every 50) on the right wall
+  ctx.strokeStyle="#5b6475"; ctx.fillStyle="#42506b";
+  ctx.font="700 12px 'Noto Sans Hebrew',sans-serif"; ctx.textAlign="left"; ctx.textBaseline="middle";
+  for(var ml=0;ml<=CYL.max;ml+=10){
+    var y=mlToY(ml), len=(ml%50===0)?14:7;
+    ctx.lineWidth=(ml%50===0)?2:1;
+    ctx.beginPath(); ctx.moveTo(CYL.x+CYL.w,y); ctx.lineTo(CYL.x+CYL.w+len,y); ctx.stroke();
+    if(ml%50===0){ ctx.fillText(ml+"",CYL.x+CYL.w+len+4,y); }
+  }
+  ctx.textAlign="center";
+  ctx.fillText("מ״ל",CYL.x+CYL.w+24,CYL.top-16);
+  // current level marker
+  ctx.strokeStyle="#D98E04"; ctx.lineWidth=2; ctx.setLineDash([5,4]);
+  ctx.beginPath(); ctx.moveTo(CYL.x-46,wy); ctx.lineTo(CYL.x-4,wy); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle="#8a5c02"; ctx.font="800 13px 'Noto Sans Hebrew',sans-serif"; ctx.textAlign="right";
+  ctx.fillText(Math.round(state.level)+" מ״ל",CYL.x-50,wy);
+  // sinker stick when pushed
+  if(state.obj==="cork"&&state.inWater&&state.pushed){
+    ctx.strokeStyle="#9aa7bd"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(CYL.x+CYL.w/2,CYL.top-14); ctx.lineTo(CYL.x+CYL.w/2,state.objY-8); ctx.stroke();
+  }
+}
+function drawObject(oy){
+  var cx=CYL.x+CYL.w/2;
+  if(state.obj==="cube"){
+    var s=cubePx(), x=cx-s/2;
+    ctx.fillStyle="#c9803a"; ctx.fillRect(x,oy,s,s);
+    ctx.fillStyle="rgba(255,255,255,.25)"; ctx.fillRect(x,oy,s,6);
+    ctx.strokeStyle="#8a5c02"; ctx.lineWidth=2.5; ctx.strokeRect(x,oy,s,s);
+  } else if(state.obj==="stone"){
+    ctx.fillStyle="#8d99ae";
+    ctx.beginPath();
+    ctx.moveTo(cx-34,oy+48);
+    ctx.quadraticCurveTo(cx-42,oy+16,cx-18,oy+8);
+    ctx.quadraticCurveTo(cx-6,oy-4,cx+12,oy+6);
+    ctx.quadraticCurveTo(cx+40,oy+12,cx+34,oy+34);
+    ctx.quadraticCurveTo(cx+30,oy+50,cx+8,oy+50);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="#5f6b7d"; ctx.lineWidth=2.5; ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.22)";
+    ctx.beginPath(); ctx.ellipse(cx-12,oy+16,9,5,-0.5,0,Math.PI*2); ctx.fill();
+  } else {
+    // cork: small tan cylinder
+    var w=44,h=34,x=cx-w/2;
+    ctx.fillStyle="#d9a45b"; ctx.fillRect(x,oy,w,h);
+    ctx.fillStyle="#c98f45";
+    ctx.fillRect(x,oy+8,w,4); ctx.fillRect(x,oy+20,w,4);
+    ctx.fillStyle="#e9c48a"; ctx.beginPath(); ctx.ellipse(cx,oy,w/2,7,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#a06f2c"; ctx.lineWidth=2; ctx.strokeRect(x,oy,w,h);
+  }
+}
+
+var last=null;
+function loop(ts){
+  if(last==null)last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  step(dt); draw();
+  requestAnimationFrame(loop);
+}
+update(); draw();
+requestAnimationFrame(loop);
+
+var QUIZ=[
+ {q:"קובייה שאורך צלעה 2 ס״מ. מה נפחה?",
+  o:["2 סמ״ק","4 סמ״ק","6 סמ״ק","8 סמ״ק"],
+  a:3, w:"נפח קובייה = צלע×צלע×צלע = 2×2×2 = 8 סמ״ק."},
+ {q:"הכנסנו אבן למבחנה והמים עלו מ־60 מ״ל ל־83 מ״ל. מה נפח האבן?",
+  o:["83 סמ״ק","23 סמ״ק","60 סמ״ק","143 סמ״ק"],
+  a:1, w:"ההדחק = 83 פחות 60 = 23 מ״ל = 23 סמ״ק. עליית המים שווה לנפח הגוף."},
+ {q:"למה אי אפשר למדוד נפח של אבן בסרגל?",
+  o:["כי אבן כבדה מדי","כי לסרגל אין יחידות של נפח","כי לאבן צורה לא רגולרית בלי צלעות למדוד","כי אבן סופגת מים"],
+  a:2, w:"סרגל מודד אורכים. לגוף לא רגולרי אין צלעות פשוטות — לכן משתמשים בהדחק מים."},
+ {q:"קורק צף על המים. מה המים שעולים מראים?",
+  o:["את כל נפח הקורק","רק את נפח החלק שמתחת לפני המים","את מסת הקורק","שום דבר — צף לא מדחיק מים"],
+  a:1, w:"גוף צף מדחיק מים רק בנפח החלק הטבוע. כדי למדוד את כל נפחו דוחפים אותו מתחת למים."},
+ {q:"שני גופים באותו נפח בדיוק — אחד מברזל ואחד מפלסטיק — מוכנסים כל אחד למבחנה (שניהם שוקעים). מה יקרה?",
+  o:["הברזל יעלה את המים יותר כי הוא כבד","הפלסטיק יעלה יותר כי הוא קל","שניהם יעלו את המים באותה כמות","תלוי בצבע הגוף"],
+  a:2, w:"ההדחק תלוי בנפח בלבד, לא במסה ובלא בחומר."}
+];
+var answered=0, correct=0;
+function buildQuiz(){
+  var host=$("quiz");
+  QUIZ.forEach(function(item,qi){
+    var d=document.createElement("div"); d.className="q";
+    var p=document.createElement("p"); p.textContent=(qi+1)+". "+item.q; d.appendChild(p);
+    var opts=document.createElement("div"); opts.className="opts";
+    item.o.forEach(function(txt,oi){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.addEventListener("click",function(){
+        var done=opts.children, i;
+        for(i=0;i<done.length;i++) done[i].disabled=true;
+        var fb=d.querySelector(".fb");
+        if(oi===item.a){ b.classList.add("ok"); correct++; fb.className="fb on ok"; fb.textContent="✔ נכון! "+item.w; }
+        else { b.classList.add("bad"); done[item.a].classList.add("ok"); fb.className="fb on bad"; fb.textContent="✖ לא נכון. "+item.w; }
+        answered++;
+        if(answered===QUIZ.length){
+          var s=$("quizscore");
+          s.style.display="block";
+          s.innerHTML="עניתם נכון על "+correct+" מתוך "+QUIZ.length+" שאלות"+(correct===QUIZ.length?" — כל הכבוד! 🎉":"")+"<small>הציון הוא הערכה עצמית בלבד</small>";
+        }
+      });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement("p"); fb.className="fb"; d.appendChild(fb);
+    host.appendChild(d);
+  });
+}
+buildQuiz();
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fnefah%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

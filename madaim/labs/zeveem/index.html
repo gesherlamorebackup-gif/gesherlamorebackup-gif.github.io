@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האי של הזאבים · גשר למורה</title>
+<meta name="description" content="אי אחד, ארנבים וזאבים: סימולציית טורף־נטרף חיה. שנו את מספרי הפתיחה, הריצו את הזמן וצפו במחזורי האוכלוסיות — מי עולה קודם ומי עוקב? מדע וטכנולוגיה לכיתות ז׳–ט׳.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--ink:#1d2433;--mut:#5b6475;--ac:#0F9D84}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:radial-gradient(circle at 85% 0,#2d5aa8 0,var(--n) 60%);color:#fff;padding:20px 16px 34px;text-align:center}
+.hero .lg{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.hero .lg img{width:52px;height:52px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.hero .lg b{font-size:21px;font-weight:800;letter-spacing:.3px}
+.hero h1{margin:0;font-size:32px;font-weight:800}
+.hero p{margin:6px auto 0;max-width:660px;font-size:15.5px;line-height:1.55;opacity:.95}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tags span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+main{max-width:1060px;margin:-20px auto 0;padding:0 12px 48px}
+.card{background:#fff;border-radius:18px;box-shadow:0 4px 16px rgba(20,40,80,.08);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--n);font-weight:800}
+.card .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+h3.sec{font-size:15.5px;color:var(--n);margin:14px 0 8px;font-weight:800}
+h3.sec:first-child{margin-top:0}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:900px){.lab{grid-template-columns:1fr}}
+.stage{background:#12203a;border-radius:16px;padding:12px;text-align:center}
+#isle{max-width:100%;border-radius:10px}
+#chart{width:100%;border-radius:10px;background:#0d1830;margin-top:8px}
+.ctl{margin:10px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+.ctl label output{font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac);height:28px;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:#eef1f6;color:var(--n);transition:transform .05s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:#fff}
+.actions{display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.countBox{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:8px;text-align:center}
+.countBox b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.countBox span{font-size:12.5px;color:var(--mut)}
+.note{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;font-weight:600;background:#f2f6fc;border:1px solid #e1e8f4;color:#27498f;min-height:44px;text-align:right}
+.note.bad{background:#fdeeea;border-color:var(--l);color:#a03c1e}
+.note.good{background:#e8f7f3;border-color:var(--s);color:#0b6e5c}
+.quiz .q{border-top:1px solid #edf0f6;padding:12px 0}
+.quiz .q:first-of-type{border-top:0}
+.quiz p{margin:0 0 8px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:6px}
+.opt{border:1.5px solid #dfe5f0;background:#f8fafd;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;text-align:right;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--k)}
+.opt.ok{background:#e8f7f3;border-color:var(--s);font-weight:700}
+.opt.bad{background:#fdeeea;border-color:var(--l)}
+.opt:disabled{cursor:default;opacity:.85}
+.q .fb{display:none;margin:8px 0 0;font-size:13.5px;font-weight:600}
+.q .fb.on{display:block}
+.q .fb.ok{color:var(--s)}
+.q .fb.bad{color:var(--l)}
+#quizscore{display:none;margin-top:14px;background:var(--n);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:16px}
+#quizscore small{display:block;font-weight:600;font-size:12px;opacity:.85;margin-top:4px}
+.explain ul{margin:6px 0 0;padding:0 18px 0 0;line-height:1.75;font-size:15px}
+.explain li{margin-bottom:8px}
+.try div{background:#f2f6fc;border:1px solid #e1e8f4;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.try b{color:var(--l)}
+.try{display:grid;gap:8px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 12px 30px;line-height:1.8}
+</style>
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="hero">
+  <div class="lg"><img id="logo" src="data:image/png;base64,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" alt="סמל גשר למורה"><b>גשר למורה</b></div>
+  <h1>האי של הזאבים</h1>
+  <p>אי מבודד, דשא שצומח, ארנבים שאוכלים דשא — וזאבים שאוכלים ארנבים. בחרו את מספרי הפתיחה והריצו את הזמן: האם תיווצר מחזוריות? מי יכחיד את מי?</p>
+  <div class="tags"><span>מדע וטכנולוגיה</span><span>כיתות ז׳–ט׳</span><span>הדמיה אינטראקטיבית</span></div>
+</header>
+<main>
+  <section class="card" aria-labelledby="simh">
+    <h2 id="simh">סימולציית האי</h2>
+    <p class="sub">כל יום (שנייה באמת) הארנבים רעבים, הזאבים צדים, והדשא צומח מחדש. הגרף מתחת מצייר את שתי האוכלוסיות לאורך זמן.</p>
+    <div class="lab">
+      <div class="stage">
+        <canvas id="isle" width="560" height="340"></canvas>
+        <canvas id="chart" width="560" height="110"></canvas>
+      </div>
+      <div>
+        <h3 class="sec">תנאי פתיחה</h3>
+        <div class="ctl">
+          <label for="r0">ארנבים בהתחלה <output id="r0Out">40</output></label>
+          <input type="range" id="r0" min="10" max="80" value="40" dir="ltr">
+        </div>
+        <div class="ctl">
+          <label for="w0">זאבים בהתחלה <output id="w0Out">6</output></label>
+          <input type="range" id="w0" min="0" max="20" value="6" dir="ltr">
+        </div>
+        <div class="ctl">
+          <label for="gr">קצב צמיחת דשא <output id="grOut">רגיל</output></label>
+          <input type="range" id="gr" min="0" max="100" value="50" dir="ltr">
+        </div>
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn pri" id="run">▶ להריץ זמן</button>
+          <button class="btn" id="reset">↺ איפוס</button>
+        </div>
+        <div class="counts">
+          <div class="countBox"><b id="rCount" style="color:var(--k)">40</b><span>ארנבים</span></div>
+          <div class="countBox"><b id="wCount" style="color:var(--l)">6</b><span>זאבים</span></div>
+        </div>
+        <div class="note" id="note">האי מחכה. הגדירו את תנאי הפתיחה והריצו.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card explain" aria-labelledby="exh">
+    <h2 id="exh">מה גילינו?</h2>
+    <ul>
+      <li><b>מחזור טורף־נטרף</b>: הרבה ארנבים ← הרבה מזון לזאבים ← הזאבים מתרבים ← הארנבים פוחתים ← הזאבים רעבים ופוחתים ← הארנבים מתאוששים. וחוזר חלילה.</li>
+      <li>שיא הזאבים מגיע <b>אחרי</b> שיא הארנבים — הטורף תמיד עוקב אחרי הנטרף בהשהיה.</li>
+      <li>בלי טורפים האוכלוסייה עולה עד שהמזון נגמר — גם לדשא יש <b>כושר נשיאה</b>.</li>
+      <li>מעט מדי נטרפים, והטורף נכחד; מעט מדי טורפים, והנטרף מתפוצץ ואז מתרסק.</li>
+      <li>זה מודל לוטקה־וולטרה האמיתי — אותה מתמטיקה שמתארת שועלים וארנבות בטבע.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tryh">
+    <h2 id="tryh">נסו בעצמכם</h2>
+    <div class="try">
+      <div><b>משימה 1 ·</b> הריצו 40 ארנבים ו־6 זאבים. מדדו בגרף: כמה זמן עובר משיא הארנבים לשיא הזאבים?</div>
+      <div><b>משימה 2 ·</b> אפס זאבים: מה קורה לארנבים? למה הם לא גדלים לנצח?</div>
+      <div><b>משימה 3 ·</b> 20 זאבים ו־10 ארנבים: מי נכחד ראשון ולמה זה הגיוני אקולוגית?</div>
+    </div>
+  </section>
+
+  <section class="card quiz" aria-labelledby="qh">
+    <h2 id="qh">בוחן קצר</h2>
+    <p class="sub">חמש שאלות על טורף ונטרף.</p>
+    <div id="quiz"></div>
+    <div id="quizscore" role="status"></div>
+  </section>
+</main>
+<footer>
+  נבנה באהבה למורות ולמורים · גשר למורה · הסימולציה מבוססת על דינמיקת לוטקה־וולטרה בגרסת סוכנים.
+</footer>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+var cv=$("isle"), ctx=cv.getContext("2d");
+var ch=$("chart"), chtx=ch.getContext("2d");
+var rabbits=[], wolves=[], grass=1.0, running=false, day=0, hist=[];
+var GRASS_MAX=1.0;
+function reset(){
+  var r0=+$("r0").value, w0=+$("w0").value;
+  rabbits=[]; wolves=[]; hist=[]; grass=1; day=0;
+  for(var i=0;i<r0;i++) rabbits.push({x:Math.random()*540+10,y:Math.random()*320+10,e:60+Math.random()*20,dx:0,dy:0});
+  for(var j=0;j<w0;j++) wolves.push({x:Math.random()*540+10,y:Math.random()*320+10,e:70,dx:0,dy:0});
+}
+function step(dt){
+  if(!running) return;
+  var gRate=0.5*(+$("gr").value/50); // grass regrowth per day
+  var days=dt*1.0; // 1 real sec = 1 day
+  day+=days;
+  grass=Math.min(GRASS_MAX, grass+gRate*days);
+  // rabbits eat
+  rabbits.forEach(function(r){
+    r.e-=6*days;
+    if(grass>0.02 && r.e<100){ r.e+=20*days; grass-=0.005*days; }
+    if(r.e>99 && rabbits.length<120){ r.e-=45; rabbits.push({x:r.x+5,y:r.y+5,e:50,dx:0,dy:0}); }
+    if(Math.random()<0.06){ r.dx=(Math.random()-.5)*40; r.dy=(Math.random()-.5)*40; }
+    r.x+=r.dx*days; r.y+=r.dy*days;
+    r.x=Math.max(8,Math.min(552,r.x)); r.y=Math.max(8,Math.min(332,r.y));
+  });
+  rabbits=rabbits.filter(function(r){return r.e>0});
+  // wolves hunt
+  wolves.forEach(function(w){
+    w.e-=11*days;
+    // chase nearest rabbit
+    var best=null,bd=1e9;
+    rabbits.forEach(function(r){ var d=(r.x-w.x)*(r.x-w.x)+(r.y-w.y)*(r.y-w.y); if(d<bd){bd=d;best=r;} });
+    if(best){
+      var dist=Math.sqrt(bd);
+      w.x+=(best.x-w.x)/Math.max(1,dist)*26*days;
+      w.y+=(best.y-w.y)/Math.max(1,dist)*26*days;
+      if(dist<8){ w.e+=50; best.e=-1; }
+    } else if(Math.random()<0.06){ w.dx=(Math.random()-.5)*30; w.dy=(Math.random()-.5)*30; w.x+=w.dx*days; w.y+=w.dy*days; }
+    if(w.e>115 && wolves.length<30){ w.e-=50; wolves.push({x:w.x+6,y:w.y+6,e:60,dx:0,dy:0}); }
+    w.x=Math.max(8,Math.min(552,w.x)); w.y=Math.max(8,Math.min(332,w.y));
+  });
+  rabbits=rabbits.filter(function(r){return r.e>0});
+  wolves=wolves.filter(function(w){return w.e>0});
+  hist.push({r:rabbits.length,w:wolves.length});
+  if(hist.length>560) hist.shift();
+}
+function draw(){
+  // grass shade by growth
+  var g=Math.max(0,Math.min(1,grass));
+  ctx.fillStyle="rgb("+(30+40*g)+","+(110+70*g)+","+(60+40*g)+")";
+  ctx.fillRect(0,0,560,340);
+  // rabbits
+  rabbits.forEach(function(r){
+    ctx.fillStyle="#e8ecff";
+    ctx.beginPath(); ctx.ellipse(r.x,r.y,6,4.5,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(r.x+4,r.y-3,3,2.2,0,0,7); ctx.fill();
+    ctx.strokeStyle="#c9d2f0"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(r.x+5,r.y-4); ctx.lineTo(r.x+6,r.y-9); ctx.moveTo(r.x+3,r.y-4); ctx.lineTo(r.x+2,r.y-9); ctx.stroke();
+  });
+  // wolves
+  wolves.forEach(function(w){
+    ctx.fillStyle="#5a4632";
+    ctx.beginPath(); ctx.ellipse(w.x,w.y,10,6,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(w.x+9,w.y-3,4.5,3.5,0,0,7); ctx.fill();
+    ctx.strokeStyle="#5a4632"; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(w.x-9,w.y); ctx.lineTo(w.x-15,w.y-4); ctx.stroke();
+  });
+  ctx.fillStyle="rgba(255,255,255,.9)"; ctx.font="bold 13px sans-serif"; ctx.textAlign="left";
+  ctx.fillText("יום "+Math.floor(day),12,20);
+  // chart
+  chtx.fillStyle="#0d1830"; chtx.fillRect(0,0,560,110);
+  var mx=120;
+  chtx.lineWidth=1.5;
+  // rabbits (blue)
+  chtx.strokeStyle="#7fa8ff"; chtx.beginPath();
+  hist.forEach(function(h,i){ var y=105-Math.min(100,h.r/mx*100); i?chtx.lineTo(i,y):chtx.moveTo(i,y); });
+  chtx.stroke();
+  // wolves (orange, scale x3 for visibility)
+  chtx.strokeStyle="#ff9d5c"; chtx.beginPath();
+  hist.forEach(function(h,i){ var y=105-Math.min(100,h.w*3/mx*100); i?chtx.lineTo(i,y):chtx.moveTo(i,y); });
+  chtx.stroke();
+  chtx.fillStyle="#7fa8ff"; chtx.font="11px sans-serif"; chtx.textAlign="left";
+  chtx.fillText("ארנבים",8,14);
+  chtx.fillStyle="#ff9d5c"; chtx.fillText("זאבים ×3",58,14);
+}
+function updateReadouts(){
+  $("rCount").textContent=rabbits.length;
+  $("wCount").textContent=wolves.length;
+  $("r0Out").textContent=$("r0").value;
+  $("w0Out").textContent=$("w0").value;
+  var gv=+$("gr").value;
+  $("grOut").textContent= gv<30?"איטי":gv<70?"רגיל":"מהיר";
+  var n=$("note");
+  if(!running) { n.className="note"; n.textContent="האי מחכה. הגדירו את תנאי הפתיחה והריצו."; }
+  else if(wolves.length===0 && day>5 && rabbits.length>0){ n.className="note good"; n.textContent="הזאבים נכחדו. הארנבים לבד: צפו אם הם מתייצבים או מתרסקים על כושר הנשיאה של הדשא."; }
+  else if(rabbits.length===0 && wolves.length>0){ n.className="note bad"; n.textContent="הארנבים נכחדו — בלי נטרף, הזאבים ירעבו עד הסוף. שיעור באיזון אקולוגי."; }
+  else if(rabbits.length===0 && wolves.length===0){ n.className="note bad"; n.textContent="האי ריק לגמרי. נסו תנאי פתיחה מאוזנים יותר."; }
+  else { n.className="note"; n.textContent="עקבו בגרף: שיא זאבים מגיע אחרי שיא ארנבים. זו המחזוריות של לוטקה־וולטרה."; }
+}
+var last=0;
+function loop(ts){
+  var dt=Math.min(.05,(ts-last)/1000||0); last=ts;
+  step(dt); draw(); updateReadouts();
+  requestAnimationFrame(loop);
+}
+reset(); requestAnimationFrame(loop);
+$("run").addEventListener("click",function(){
+  running=!running;
+  this.textContent=running?"⏸ עצירה":"▶ להריץ זמן";
+});
+$("reset").addEventListener("click",function(){ reset(); running=false; $("run").textContent="▶ להריץ זמן"; });
+var QUIZ=[
+ {q:"מה קורה בדרך כלל אחרי שיא באוכלוסיית הנטרף?",
+  o:["שיא באוכלוסיית הטורף, בהשהיה","הכחדה מיידית של הטורף","כלום","שיא שני של הנטרף"],
+  a:0, w:"יש מזון בשפע ← הטורפים מתרבים ← שיא טורף מגיע אחרי שיא הנטרף."},
+ {q:"מה יקרה לאי עם ארנבים בלי זאבים בכלל?",
+  o:["הארנבים יגדלו לנצח","האוכלוסייה תתייצב או תתרסק לפי כושר הנשיאה של הדשא","הארנבים יכחדו מיד","יהיו יותר זאבים"],
+  a:1, w:"בלי טורף המגביל הוא המזון: כושר נשיאה."},
+ {q:"מדוע שיא הטורפים מאחר אחרי שיא הנטרפים?",
+  o:["זאבים ישנים ביום","לוקח זמן עד שמזון בשפע הופך לרביית טורפים","הארנבים בורחים","אקראי בלבד"],
+  a:1, w:"שפע מזון ← הישרדות והתרבות טורפים גבוהה יותר, והאפקט מצטבר באיחור."},
+ {q:"מהי הכחדה אקולוגית טיפוסית של טורף באי?",
+  o:["התחממות גלובלית","מחסור בנטרף אחרי שאוכלוסייתו קרסה","זיהום מים","אין דבר כזה"],
+  a:1, w:"הטורף תלוי בנטרף: קריסת הנטרף ← רעב לטורף."},
+ {q:"על איזה מודל מתמטי מבוססת הסימולציה?",
+  o:["משוואת איינשטיין","לוטקה־וולטרה","חוק אוהם","פיתגורס"],
+  a:1, w:"משוואות לוטקה־וולטרה מתארות מחזורי טורף־נטרף."}
+];
+var answered=0, correct=0;
+function buildQuiz(){
+  var host=$("quiz");
+  QUIZ.forEach(function(item,qi){
+    var d=document.createElement("div"); d.className="q";
+    var p=document.createElement("p"); p.textContent=(qi+1)+". "+item.q; d.appendChild(p);
+    var opts=document.createElement("div"); opts.className="opts";
+    item.o.forEach(function(txt,oi){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=txt;
+      b.addEventListener("click",function(){
+        var done=opts.children, i;
+        for(i=0;i<done.length;i++) done[i].disabled=true;
+        var fb=d.querySelector(".fb");
+        if(oi===item.a){ b.classList.add("ok"); correct++; fb.className="fb on ok"; fb.textContent="✔ נכון! "+item.w; }
+        else { b.classList.add("bad"); done[item.a].classList.add("ok"); fb.className="fb on bad"; fb.textContent="✖ לא נכון. "+item.w; }
+        answered++;
+        if(answered===QUIZ.length){
+          var s=$("quizscore");
+          s.style.display="block";
+          s.innerHTML="עניתם נכון על "+correct+" מתוך "+QUIZ.length+" שאלות"+(correct===QUIZ.length?" — כל הכבוד! 🎉":"")+"<small>הציון הוא הערכה עצמית בלבד</small>";
+        }
+      });
+      opts.appendChild(b);
+    });
+    d.appendChild(opts);
+    var fb=document.createElement("p"); fb.className="fb"; d.appendChild(fb);
+    host.appendChild(d);
+  });
+}
+buildQuiz();
+</script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fzeveem%2Findex.html#rq">דווחו על טעות</a></div></body>
+</html>

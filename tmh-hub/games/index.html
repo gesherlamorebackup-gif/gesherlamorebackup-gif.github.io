@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחקי חזרה — אזרחות, היסטוריה ותנ״ך</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Rubik',system-ui,sans-serif;direction:rtl;background:#fdf6e9;color:#1e2a4a;line-height:1.6;
+ background-image:radial-gradient(#f0e3c8 1px,transparent 1px);background-size:22px 22px}
+header.top{background:linear-gradient(135deg,#1e2a4a,#2f3d66);color:#fff;padding:34px 18px 26px;text-align:center;border-radius:0 0 28px 28px}
+header.top .badge{display:inline-block;background:#ffd166;color:#1e2a4a;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.85rem;margin-bottom:10px}
+header.top h1{font-family:'Secular One',sans-serif;font-size:2rem;font-weight:400;margin-bottom:6px}
+header.top p{opacity:.9;max-width:640px;margin:0 auto}
+nav.games-nav{position:sticky;top:0;z-index:50;background:rgba(253,246,233,.95);backdrop-filter:blur(6px);padding:10px 8px;display:flex;gap:8px;overflow-x:auto;justify-content:center;flex-wrap:wrap;border-bottom:2px dashed #e8d9b5}
+nav.games-nav a{white-space:nowrap;text-decoration:none;color:#1e2a4a;font-weight:700;font-size:.9rem;background:#fff;border:2px solid #e8d9b5;border-radius:999px;padding:7px 14px}
+nav.games-nav a:hover{border-color:#ff8c42;background:#fff4e0}
+main{max-width:920px;margin:0 auto;padding:20px 14px 60px}
+section.game{background:#fff;border:3px solid #e8d9b5;border-radius:22px;padding:22px 18px;margin:22px 0;box-shadow:0 4px 0 #efe3c6}
+section.game h2{font-family:'Secular One',sans-serif;font-weight:400;font-size:1.45rem;color:#1e2a4a;margin-bottom:4px}
+section.game .sub{color:#5a6480;font-size:.92rem;margin-bottom:16px}
+.note{background:#fff8e6;border:1.5px dashed #e6c877;border-radius:12px;padding:8px 12px;font-size:.88rem;margin-bottom:14px;color:#6b5a2a}
+.q{background:#fffdf6;border:2px solid #f0e3c8;border-radius:16px;padding:14px;margin-bottom:14px}
+.q h3{font-size:1.02rem;margin-bottom:10px}
+.q .src{display:inline-block;background:#e8f0fe;color:#33507a;font-size:.72rem;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+button.opt{background:#fff;border:2px solid #d9e2f0;border-radius:999px;padding:9px 14px;font-family:inherit;font-size:.95rem;text-align:right;cursor:pointer;color:#1e2a4a}
+button.opt:hover{border-color:#4d7cfe;background:#f2f6ff}
+button.opt.ok{background:#e7f7ee;border-color:#2f9e63;color:#14663b;font-weight:700}
+button.opt.no{background:#fdecec;border-color:#d9534f;color:#a02622}
+button.opt:disabled{cursor:default;opacity:.95}
+.why{font-size:.88rem;margin-top:8px;color:#4a5470}
+.score{display:none;background:linear-gradient(135deg,#fff3d6,#ffe9b8);border:2px solid #e6c877;border-radius:16px;padding:14px;text-align:center;font-weight:700;font-size:1.1rem;margin:14px 0}
+.score.show{display:block}
+.selftest{display:inline-block;background:#fff3bf;border:1.5px solid #e6c877;color:#7a5c00;border-radius:999px;padding:2px 12px;font-size:.75rem;font-weight:400;margin-top:6px}
+.btn{font-family:inherit;font-weight:700;border:none;border-radius:999px;padding:10px 22px;font-size:.95rem;cursor:pointer;background:#ff8c42;color:#fff}
+.btn:hover{background:#f07a28}
+.btn.alt{background:#e8edfa;color:#1e2a4a}
+.btn.alt:hover{background:#d7e0f7}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.chip{background:#fff;border:2px solid #7ab3a0;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:.92rem;cursor:pointer;color:#1e2a4a}
+.chip.sel{border-color:#ff8c42;background:#fff1e4;box-shadow:0 0 0 3px #ffd9b8}
+.chip.placed{border-color:#2f9e63;background:#e7f7ee;cursor:default;width:100%;border-radius:12px;text-align:right;padding:6px 12px;font-size:.85rem}
+.chip.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(5px)}50%{transform:translateX(-5px)}75%{transform:translateX(3px)}}
+.bins{display:grid;gap:10px}
+.bins.c2{grid-template-columns:1fr 1fr}.bins.c3{grid-template-columns:repeat(3,1fr)}.bins.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.bins.c3,.bins.c4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.bins.c3,.bins.c4{grid-template-columns:1fr}}
+.bin{background:#e9f5f1;border:2.5px dashed #7ab3a0;border-radius:16px;padding:12px;min-height:110px;cursor:pointer}
+.bin h4{font-size:.95rem;margin-bottom:8px;text-align:center}
+.bin .in{display:flex;flex-direction:column;gap:6px}
+.fb{min-height:1.5em;font-size:.9rem;text-align:center;color:#4a5470;margin:6px 0}
+.mt-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt-c{display:flex;flex-direction:column;gap:8px}
+button.mt{font-family:inherit;background:#fff;border:2px solid #d9e2f0;border-radius:14px;padding:10px 12px;font-size:.9rem;cursor:pointer;text-align:center;color:#1e2a4a;min-height:52px}
+button.mt.sel{border-color:#ff8c42;background:#fff1e4;box-shadow:0 0 0 3px #ffd9b8}
+button.mt.done{background:#e7f7ee;border-color:#2f9e63;color:#14663b;cursor:default}
+button.mt.no{background:#fdecec;border-color:#d9534f}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{perspective:800px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;font-size:.85rem}
+.flip .f{background:linear-gradient(135deg,#e8f0fe,#dbe7fd);border:2px solid #b9ccf0;color:#1e2a4a}
+.flip .f .q-icon{font-size:1.5rem;margin-bottom:6px}
+.flip .b{background:linear-gradient(135deg,#1e2a4a,#2f3d66);color:#fff;transform:rotateY(180deg);border:2px solid #1e2a4a;font-weight:700}
+.flip .b small{font-weight:400;opacity:.8;margin-top:6px}
+footer.site{text-align:center;color:#8a8f9d;font-size:.8rem;padding:20px}
+.ic{vertical-align:-3px}
+.good{color:#14663b}.bad{color:#a02622}
+.qmark{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1e2a4a;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:8px}
+.who{margin-top:6px;opacity:.7}
+.selftest .ic{vertical-align:-2px}
+.src{display:inline-block;background:#e8f0fe;color:#33507a;font-size:.72rem;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+
+.pick{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.pick a{display:block;background:#fff;border:3px solid #e8d9b5;border-radius:22px;padding:26px 18px;text-align:center;text-decoration:none;color:#1e2a4a;box-shadow:0 4px 0 #efe3c6}
+.pick a:hover{border-color:#ff8c42}
+.pick .big-ic{color:#1e2a4a;display:inline-block;margin-bottom:4px}
+.pick b{display:block;font-family:'Secular One';font-weight:400;font-size:1.3rem;margin:8px 0 4px}
+.pick small{color:#5a6480}
+</style><script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head><body><div style="background:#fff;padding:8px 14px;border-bottom:2px solid #e8d9b5;font-size:.9rem"><a href="/tmh-hub/" style="color:#1e2a4a;font-weight:700">מרכז לימוד</a></div>
+<header class="top"><span class="badge">משחקי חזרה לתלמידים</span><h1><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="14.5"/><line x1="5.5" y1="12.5" x2="9.5" y2="12.5"/><circle cx="15.5" cy="11" r="0.6" fill="currentColor"/><circle cx="18" cy="13.5" r="0.6" fill="currentColor"/></svg> משחקי חזרה</h1><p>אזרחות, היסטוריה ממלכתי ותנ״ך — בחרו מקצוע ומשחקו. ללא התחברות, התשובות מעורבבות בכל סבב, והציון הוא הערכה עצמית.</p></header>
+<main><div class="pick">
+<a href="/tmh-hub/games/ezrahut/"><span class="big-ic"><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><b>אזרחות</b><small>שאלון 34281 · 150 שאלות · 172 מושגים</small></a>
+<a href="/tmh-hub/games/historia/"><span class="big-ic"><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><b>היסטוריה ממלכתי</b><small>שאלון 2261 · 63 שאלות · 87 מושגים</small></a>
+<a href="/tmh-hub/games/tanakh/"><span class="big-ic"><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span><b>תנ״ך לבגרות (תיכון)</b><small>שאלונים 1261 ו-1262 · 405 שאלות · 100 פרקים</small></a>
+</div></main>
+<footer class="site">משחקי חזרה לתלמידים · הציונים הם הערכה עצמית בלבד</footer>
+<script src="https://gesher-lamore-assets.surge.sh/siteassets/tmh-hub.sites.tab.bot/a11y.js"></script><script id="gs-load">(function(){try{if(window.__gsl)return;window.__gsl=1;var s=document.createElement('script');s.src='https://gesher-lamore-assets.surge.sh/siteassets/gesher-lamore.sites.tab.bot/g.js';s.async=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Ftmh-hub%2Fgames%2Findex.html#rq">דווחו על טעות</a></div></body></html>
