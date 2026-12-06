@@ -56,7 +56,7 @@ body{background:linear-gradient(180deg,var(--bg) 0,#eef2fa 100%)}
 .hero>*{max-width:1320px}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"lg hx" "p hx" "sb hx" "hint hx";column-gap:56px;align-items:start;justify-content:center;grid-template-rows:auto auto auto 1fr}
 .hero .lg{grid-area:lg;justify-content:flex-start;margin:6px 0 10px}.hero h1{font-size:54px}
-.hero>p{grid-area:p;margin:0 0 22px;max-width:640px;font-size:19px}
+.hero>p{grid-area:p;margin:0 0 22px;max-width:640px;font-size:19px}.hero>p.rql{grid-area:auto;grid-row:5;grid-column:1;margin:8px 0 0;max-width:none;font-size:14px;text-align:center}
 .hero .sb{grid-area:sb;margin:0;max-width:680px;width:100%}
 #q{font-size:19px;padding:18px 54px 18px 18px}
 .hero .hint{grid-area:hint;text-align:right;margin-top:10px;font-size:14px}
@@ -92,15 +92,15 @@ footer{font-size:14px;padding:28px 10px 40px}
 <style id="moe-subject-tile-style">.g-arts{background:linear-gradient(135deg,#288da5,#1f607b)}.t.g-arts,.t[href="/tikshuv/"]{text-align:right}.t.g-arts svg,.t[href="/tikshuv/"] svg{display:block}</style><script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head><body>
 <header class="hero"><div class="lg"><img alt="" height="64" src="/icon.png" style="object-fit:contain;flex:0 0 auto" width="104"/><h1>גשר למורה</h1></div>
 <p>חומרי לימוד מוכנים למורים בכל המקצועות – חוברות, מצגות, מבחנים, מערכי שיעור ומשחקים, לפי תוכניות הלימודים.</p>
-<form action="/search/" class="sb" method="get" role="search"><span class="mg">🔍</span><input aria-label="חיפוש חכם בכל המקצועות" autocomplete="off" enterkeyhint="search" id="q" name="q" placeholder="למשל: מבחן בשברים לכיתה ד'" type="search"/><button class="smb" type="submit">חיפוש חכם</button><div id="res" role="listbox"></div></form><p style="margin:8px auto 0;text-align:center;font-size:14px"><a href="https://bakasha-chomer.sites.tab.bot/" style="color:#fff;text-decoration:underline;font-weight:600">לא מצאת? בקשת חומר</a></p>
+<form action="/search/" class="sb" method="get" role="search"><span class="mg">🔍</span><input aria-label="חיפוש חכם בכל המקצועות" autocomplete="off" enterkeyhint="search" id="q" name="q" placeholder="למשל: מבחן בשברים לכיתה ד'" type="search"/><button class="smb" type="submit">חיפוש חכם</button><div id="res" role="listbox"></div></form><p class="rql" style="margin:8px auto 0;text-align:center;font-size:14px"><a href="https://bakasha-chomer.sites.tab.bot/" style="color:#fff;text-decoration:underline;font-weight:600">לא מצאת? בקשת חומר</a></p>
 <nav aria-label="בחירת שלב" class="hx"><b class="h">מאיפה מתחילים?</b><a href="#g"><span class="e">🧸</span><span><strong>גן</strong><small>גן ילדים</small></span></a><a href="#y"><span class="e">🌱</span><span><strong>יסודי</strong><small>כיתות א׳–ו׳</small></span></a><a href="#c"><span class="e">📘</span><span><strong>חטיבת ביניים</strong><small>כיתות ז׳–ט׳</small></span></a><a href="#t"><span class="e">🎓</span><span><strong>תיכון</strong><small>כיתות י׳–י״ב ובגרות</small></span></a></nav><div class="hint">כותבים במילים שלכם, גם עם שגיאות כתיב – והחיפוש החכם מוצא בכל המקצועות</div></header>
 <main><section class="panel" id="recent-updates" style="border-top:5px solid #F6B21B"><h2>✨ אחרונים באתר</h2><style>#recent-updates ul{list-style:none;margin:6px 0 10px;padding:0}#recent-updates li{padding:7px 2px;border-bottom:1px solid #eef1f6}#recent-updates li:last-child{border-bottom:0}#recent-updates a{text-decoration:none;color:#1d2433}#recent-updates a:hover b{color:#2B59C3}#recent-updates .rd{display:inline-block;background:#F6B21B;color:#1F3C70;border-radius:12px;padding:0 8px;font-size:12.5px;font-weight:700;margin-inline-start:8px}</style><ul>
 
-<li><a href="https://gesher-lamore-f59.surge.sh/quizzes/riyadiyat.sites.tab.bot/g8/index.html#wb2027-ar8"><b>חוברת מתמטיקה כיתה ח' בערבית (קרاسة عمل 2026/27)</b><span class="rd">30.11</span></a></li>
-<li><a href="/math-videos/ar/g8/20-1.html"><b>14 סרטוני לימוד בערבית למתמטיקה כיתה ח' (פרקים 20–23)</b><span class="rd">30.11</span></a></li>
-<li><a href="/lashon/g7/"><b>שלושה מבחני ראמ"ה רשמיים בלשון לכיתה ז'</b><span class="rd">30.11</span></a></li>
-<li><a href="/ezrahut/#g9-exams"><b>מבחן אזרחות לכיתה ט': הבחירות בישראל</b><span class="rd">30.11</span></a></li>
-<li><a href="/terms/"><b>מדיניות פרטיות, תנאי שימוש, מצב כהה וכפתור "דווחו על טעות" בכל עמוד</b><span class="rd">30.11</span></a></li>
+<li><a href="https://gesher-lamore-f59.surge.sh/quizzes/riyadiyat.sites.tab.bot/g8/index.html#wb2027-ar8"><b>חוברת מתמטיקה כיתה ח' בערבית (קרاسة عمل 2026/27)</b></a></li>
+<li><a href="/math-videos/ar/g8/20-1.html"><b>14 סרטוני לימוד בערבית למתמטיקה כיתה ח' (פרקים 20–23)</b></a></li>
+<li><a href="/lashon/g7/"><b>שלושה מבחני ראמ"ה רשמיים בלשון לכיתה ז'</b></a></li>
+<li><a href="/ezrahut/#g9-exams"><b>מבחן אזרחות לכיתה ט': הבחירות בישראל</b></a></li>
+<li><a href="/terms/"><b>מדיניות פרטיות, תנאי שימוש, מצב כהה וכפתור "דווחו על טעות" בכל עמוד</b></a></li>
 </ul><a href="/chadash/" style="display:inline-block;background:#1F3C70;color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none">כל העדכונים באתר ←</a></section><section class="panel" id="social-education-entry" style="border-top:5px solid #0f9d84"><h2>חינוך חברתי</h2><p>חומרים לממלכתי ולחמ״ד, לפי שכבת גיל ונושא. חגים ומועדים, פעילויות לכיתה וכלים למורה, בתיבות נפתחות ובחיפוש מהיר.</p><a href="/hinuch-hevrati/" style="display:inline-block;background:#1f3c70;color:white;padding:14px 22px;border-radius:12px;font-weight:800;text-decoration:none">למרכז חינוך חברתי ←</a></section><section class="panel" id="original-units-26" style="border-top:5px solid #1f3c70"><h2>26 יחידות נושאיות מקוריות - כיתות ב'-ג'</h2><p>חגים ומועדים, נושאים ומיומנויות שפה. חוברת לתלמידים ומחוון נפרד למורה לכל יחידה.</p><a class="btn" href="/units-bg/">לכל 26 היחידות והמחוונים</a></section><section aria-label="סימולציית בגרות" class="simulation-banner" style="background:#fff8df;border:2px solid #edb52b;border-radius:16px;padding:18px;margin:18px 0;color:#1f3c70"><h2 style="margin:0 0 8px">⏱️ סימולציית בגרות עם שעון</h2><p style="line-height:1.6;margin:0 0 12px">בוחרים מקצוע ושאלון, קובעים זמן ומתרגלים עם קבצי האתר. בסיום אפשר לבדוק תשובות ולשמור הערכה עצמית בדפדפן.</p><a href="/simulation/" style="display:inline-block;background:#1f3c70;color:white;border-radius:10px;padding:10px 18px;text-decoration:none;font-weight:700">לסימולציית הבגרות ←</a></section><section class="panel" id="arts-bagrut-entry" style="border-top:5px solid #27664f;padding-bottom:48px;margin-bottom:24px"><h2>מאגרי אמנויות ותקשוב לבגרות</h2><p>לתיכון, כיתות י-יב: מוזיקה, מחול, תיאטרון, אומנות חזותית, אומנות שימושית ועיצוב, בינתחומי באומנויות ותקשוב. שאלות מקוריות, תשובות מוצעות באדום וקובצי PDF ו-Word.</p><a href="/arts-bagrut/" style="display:inline-block;background:#27664f;color:white;padding:12px 18px;border-radius:9px;font-weight:700;text-decoration:none">למאגרי התרגול ולמפות הכיסוי</a></section>
 <section aria-label="בחרו זרם וכיתה" class="gr"><b>🏫 בחרו זרם</b><div class="gc zc" id="zc"></div><b class="b2">🎒 בחרו כיתה</b><div class="gc" id="gc"></div><div id="gt"></div></section>
 <!--bagrut-banner--><style>
@@ -203,4 +203,31 @@ q.addEventListener('keydown',function(e){if(e.key==='Escape'){res.classList.remo
 document.addEventListener('click',function(e){if(!e.target.closest('.sb'))res.classList.remove('on');});
 if(location.hash==='#q')setTimeout(function(){q.focus();},300);
 })();
-</script><script defer="" src="/req.js"></script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Findex.html#rq">דווחו על טעות</a></div></body></html>
+</script><script defer="" src="/req.js"></script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Findex.html#rq">דווחו על טעות</a></div><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesher-lamore.surge.sh')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><!-- Cloudflare Pages Analytics --></body></html>
