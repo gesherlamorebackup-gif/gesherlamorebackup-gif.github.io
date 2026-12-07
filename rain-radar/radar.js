@@ -58,7 +58,7 @@
       .then(function(d){err.style.display='none';build(d)})
       .catch(function(){if(!frames.length)err.style.display='block'});
   }
-  try{maplibregl.setRTLTextPlugin('/rain-radar/rtl.js',false)}catch(e){}
+  try{maplibregl.setRTLTextPlugin('https://gesher-lamore.surge.sh/rain-radar/rtl.js',false)}catch(e){}
   fetch('https://tiles.openfreemap.org/styles/positron').then(function(r){return r.json()}).then(function(s){
     s=fixStyle(s);
     for(var i=0;i<s.layers.length;i++){if(s.layers[i].type==='symbol'){firstSymbol=s.layers[i].id;break}}
@@ -66,7 +66,7 @@
     window.__map=map;
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
-    map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'מכ"ם: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>'}));
+    map.addControl(new maplibregl.AttributionControl({compact:false,customAttribution:'Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>'}));
     map.on('load',function(){ready=true;load()});
   }).catch(function(){err.style.display='block'});
   pp.addEventListener('click',function(){
