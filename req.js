@@ -41,7 +41,7 @@ function pageURL(it){
  var raw=it.p||'',m=/^([^/~]+)~(\/.*)$/.exec(raw),u;
  if(m&&Object.prototype.hasOwnProperty.call(hosts,m[1]))u=hosts[m[1]]+m[2];
  else if(m)u='https://gesherlamorebackup-gif.github.io/quizzes/'+m[1]+'.sites.tab.bot'+m[2];
- else if(raw.indexOf('gesher-lamore.surge.sh/')===0)u='/'+raw.split('/').slice(1).join('/');
+ else if(raw.indexOf('gesherlamorebackup-gif.github.io/')===0)u='/'+raw.split('/').slice(1).join('/');
  else return null;
  if(it.a)u+='#'+encodeURIComponent(it.a);
  return u;

@@ -11,4 +11,31 @@
 <section class="box" style="border:2px solid #1565c0;border-radius:16px;padding:20px;margin:24px 0;background:#f3f7ff"><h2>תמרורים: מאגר שאלות, מבחן ולומדה</h2><p>204 שאלות בטקסט, איורי המקור, 10 שיעורים וסרטוני נושא. תרגול, מבחן מלא וקצר וקובצי PDF לתלמיד ולמורה.</p><a class="btn" href="/taavura/theory/tamrurim/">פתיחת יחידת התמרורים ←</a></section><div class="foot-moe">📘 מקורות רשמיים: <a href="https://meyda.education.gov.il/files/Curriculum/high-school/traffic-education.pdf" rel="noopener" target="_blank">תוכנית הלימודים בחינוך תעבורתי – משרד החינוך</a> · <a href="https://meyda.education.gov.il/files/zahav/hinuch-taburati/maagar-shelot-hadash-evrit.pdf" rel="noopener" target="_blank">מאגר השאלות הרשמי לבחינת התאוריה</a></div>
 </div></main>
 <script>document.querySelectorAll('.menu').forEach(function(b){b.onclick=function(){document.querySelector('.side').classList.toggle('open')}});</script>
-<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Ftaavura%2Ftheory%2Findex.html#rq">דווחו על טעות</a></div></body></html>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Ftaavura%2Ftheory%2Findex.html#rq">דווחו על טעות</a></div><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body></html>

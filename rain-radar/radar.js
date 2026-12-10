@@ -58,7 +58,7 @@
       .then(function(d){err.style.display='none';build(d)})
       .catch(function(){if(!frames.length)err.style.display='block'});
   }
-  try{maplibregl.setRTLTextPlugin('https://gesher-lamore.surge.sh/rain-radar/rtl.js',false)}catch(e){}
+  try{maplibregl.setRTLTextPlugin('/rain-radar/rtl.js',false)}catch(e){}
   fetch('https://tiles.openfreemap.org/styles/positron').then(function(r){return r.json()}).then(function(s){
     s=fixStyle(s);
     for(var i=0;i<s.layers.length;i++){if(s.layers[i].type==='symbol'){firstSymbol=s.layers[i].id;break}}

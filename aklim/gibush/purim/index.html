@@ -1,0 +1,63 @@
+<head><meta charset="utf-8"/><meta content="notranslate" name="google"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>ערכת גיבוש ושיח לפורים - גשר למורה</title><meta content="ערכת גיבוש ושיח לפורים" property="og:title"/>
+<meta name="description" content="כרטיסי שיח, משחקי גיבוש ומשימת כיתה לימי החג: שמחה, הפתעות וונהפוך הוא."/>
+<link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/style.css" rel="stylesheet"/><style>
+.mo-wrap{max-width:960px;margin:0 auto}
+.mo-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.mo-tools a{background:#eef3f9;color:#1F3A5F;border:1px solid #c9d7ea;border-radius:22px;padding:5px 12px;font-size:14.5px;font-weight:500;text-decoration:none}
+.mo-note{background:#fff8e6;border:1px solid #e6d9a8;border-radius:12px;padding:10px 14px;font-size:14px;color:#6b5b1e;margin:10px 0}
+.mo-panel{background:#fff;border:1px solid #e6dcc5;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(31,58,95,.06)}
+.mo-panel h3{margin:0 0 8px;color:#1F3A5F;font-size:17px}
+.mo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.mobtn{display:inline-block;text-decoration:none;font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:12px;border:1px solid #1F3A5F;background:#1F3A5F;color:#fff;cursor:pointer}
+.mobtn.sec{background:#fff;color:#1F3A5F}
+.kc-card{background:#fff;border:2px solid #1F3A5F;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:22px;line-height:1.7;color:#1F3A5F;font-weight:700;margin:14px auto;max-width:560px;box-shadow:0 4px 16px rgba(31,58,95,.12)}
+.kc-count{text-align:center;color:#5E6470;font-size:14px}
+.kc-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.kc-all .kc-card{min-height:110px;font-size:15px;font-weight:600;padding:14px;margin:0;border-width:1.5px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:16px 0}
+.hub-card{display:block;text-decoration:none;background:#fff;border:1px solid #e6dcc5;border-top:6px solid #c9a227;border-radius:14px;padding:16px;color:#333;box-shadow:0 2px 8px rgba(31,58,95,.06)}
+.hub-card h3{margin:0 0 6px;color:#1F3A5F;font-size:19px}
+.hub-card p{margin:0;font-size:14.5px;color:#5E6470;line-height:1.6}
+.gm-meta{color:#8a7a4a;font-size:13.5px;font-weight:600;margin:0 0 6px}
+</style>
+<!--nav--><link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.css" rel="stylesheet"/><script defer="" src="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.js"></script></head>
+<body class="notranslate">
+<header class="top"><div class="k">גיבוש ושיח לחגים</div><h1>ערכת גיבוש ושיח לפורים</h1></header>
+<div class="crumbs"><a href="/">ראשי</a> › <a href="/aklim/gibush/">גיבוש ושיח לחגים</a> › פורים</div><main><div class="mo-wrap">
+<p class="intro">ערכה לשיעור מחנך או פעילות כיתתית לפורים: קלפי שיח להגרלה או להדפסה, שלושה משחקי גיבוש בלי ציוד מיוחד, ומשימת כיתה של נתינה. תוכן מקורי של גשר למורה.</p>
+<div class="mo-tools"><a href="/aklim/gibush/hanuka/">🕎 חנוכה</a><a href="/aklim/gibush/tubishvat/">🌳 טו בשבט</a><a href="/aklim/gibush/mishpacha/">❤️ יום המשפחה</a><a href="/aklim/">אקלים וערכים</a><a href="/kita/">כלי ניהול כיתה</a></div>
+<h2 style="color:#1F3A5F">כרטיסי שיח - פורים</h2>
+<div class="mo-row" style="justify-content:center">
+<button class="mobtn" id="draw">הגרילו קלף</button>
+<button class="mobtn sec" id="showall">הצגת כל הקלפים</button>
+<button class="mobtn sec" id="print">הדפסת החפיסה</button>
+</div>
+<div class="kc-count" id="cnt"></div>
+<div class="kc-card" id="card">לחצו "הגרילו קלף" כדי להתחיל</div>
+<div class="kc-all" id="all" style="display:none"></div>
+<h2 style="color:#1F3A5F">משחקי גיבוש</h2>
+<div class="mo-panel"><h3>1. אדלוידאדה מיני</h3><div class="gm-meta">20 דקות, מה שיש בכיתה</div><p style="margin:0;line-height:1.8">כל קבוצה מקבלת עשר דקות להלביש "דוגמן" בתחפושת רק ממה שיש בכיתה: סוודר הפוך, תיק ככובע, בד יומן כגלימה, שרטוט אביזרים על נייר. תצוגת אופנה קצרה עם כניסה דרמטית ומצגת של שם התחפושת והקונספט. הכיתה מדרגת בקריאות, לא בניקוד.</p></div><div class="mo-panel"><h3>2. משלוח מנות אנושי</h3><div class="gm-meta">10 דקות, חפצים קטנים מהכיתה</div><p style="margin:0;line-height:1.8">כל קבוצה עומדת בשורה. החפץ הראשון ("המנה") עובר מיד ליד בלי ליפול, בדרך יצירתית שמכריזה המורה: מעל הראש, בין הרגליים, במרפקים, בעיניים עצומות. נפל? חוזרים להתחלה. הקבוצה הראשונה שמעבירה שלוש "מנות" עד הסוף מנצחת.</p></div><div class="mo-panel"><h3>3. מי אני במגילה</h3><div class="gm-meta">15 דקות, פתקים וסלוטייפ</div><p style="margin:0;line-height:1.8">כל תלמיד מקבל על המצח פתק עם דמות מהמגילה או מהחג (אסתר, מרדכי, אחשוורוש, המן, ושתי, סוס, רעשן, משלוח מנות). הולכים בכיתה, שואלים אחרים רק שאלות כן/לא, ומנסים לגלות מי הם. מי שגילה עוזר לאחרים ברמזים.</p></div>
+<h2 style="color:#1F3A5F">משימת הכיתה</h2>
+<div class="mo-panel" style="border-inline-start:6px solid #c9a227"><h3>פינת השמחה</h3><p style="margin:0;line-height:1.8">כל תלמיד מגריל בשקט שם של חבר מהכיתה, ובמהלך השבוע מכין לו "משלוח מנות של מילים": כרטיס עם שלושה דברים טובים עליו, בדיחה אחת, ושרטוט קטן. ביום החג פותחים יחד ב"אדלוידאדת מילים". שמירה על סודיות היא חלק מהמשחק.</p></div>
+<div class="mo-note">הפעילויות והקלפים נכתבו במקור על ידי צוות גשר למורה. אפשר להשתמש בכיתה בחינם, בלי הרשמה.</div>
+<script>
+var KC_CARDS = ["איזו תחפושת היית בוחר השנה, ומה היא אומרת עליך?", "ספר על רגע של \"ונהפוך הוא\": משהו שהתהפך לטובה בלי שציפית.", "מאחורי איזו \"מסכה\" אתה מסתתר לפעמים? מתי כדאי להוריד אותה?", "איזו דמות מהמגילה אתה הכי מתחבר אליה, ולמה?", "מה היית עושה אם היית מלך או מלכה ליום אחד?", "איזה מנהג פורים הכי אהוב עליך?", "למי היית שולח משלוח מנות מפתיע, ומה היית שם בפנים?", "איך שמחה \"מדבקת\"? מתי שמחה של מישהו אחר הדביקה אותך?", "מה הדבר הכי מצחיק שקרה בכיתה שלנו השנה?", "מה היית רוצה שיתהפך לטובה בבית הספר שלנו?", "מה המתכון המושלם למשלוח מנות שלך: מה חייב להיות בפנים?", "מי \"גיבור שקט\" שאתה מעריץ, כזה שעושה טוב בלי שרואים?", "מה גורל טוב שהיית מגריל לכל תלמידי הכיתה?", "איך היית מסביר את הרעיון של \"מתנות לאביונים\" לחבר?"];
+(function(){
+var seen=[],card=document.getElementById('card'),cnt=document.getElementById('cnt'),all=document.getElementById('all');
+function draw(){
+ if(seen.length===KC_CARDS.length){card.textContent='סיימתם את כל החפיסה! לחצו שוב לערבוב מחדש.';seen=[];cnt.textContent='';return;}
+ var i;do{i=Math.floor(Math.random()*KC_CARDS.length);}while(seen.indexOf(i)>-1);
+ seen.push(i);card.textContent=KC_CARDS[i];cnt.textContent='קלף '+seen.length+' מתוך '+KC_CARDS.length;all.style.display='none';
+}
+document.getElementById('draw').onclick=draw;
+document.getElementById('showall').onclick=function(){
+ all.innerHTML='';
+ KC_CARDS.forEach(function(c){var d=document.createElement('div');d.className='kc-card';d.textContent=c;all.appendChild(d);});
+ all.style.display='';cnt.textContent='';
+};
+document.getElementById('print').onclick=function(){document.getElementById('showall').click();window.print();};
+})();
+</script>
+</div></main><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Faklim%2Fgibush%2Fpurim%2Findex.html#rq">דווחו על טעות</a></div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script></body></html>

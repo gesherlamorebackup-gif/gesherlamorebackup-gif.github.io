@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>התעלומה של וינה — מעבדה אינטראקטיבית | גשר למורה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 :root{--n:#1F3C70;--y:#F6B21B;--bg:#f5f7fc;--k:#2B59C3;--l:#E8663D;--s:#0F9D84;--o:#8E44AD;--acc:#A63D40}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans Hebrew',Arial,sans-serif;background:var(--bg);color:#23304d;line-height:1.7}
+body{font-family:'Noto Sans Hebrew',Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";background:var(--bg);color:#23304d;line-height:1.7}
 .hero{background:radial-gradient(1200px 500px at 50% -10%,#2b4d8f,var(--n));color:#fff;text-align:center;padding:34px 20px 84px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 16px}
 .brand img{width:26px;height:26px}
@@ -229,5 +229,32 @@ QUIZ.forEach((it,qi)=>{
  d.appendChild(os);qz.appendChild(d);
 });
 </script>
-<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fvienna%2Findex.html#rq">דווחו על טעות</a></div></body>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmadaim%2Flabs%2Fvienna%2Findex.html#rq">דווחו על טעות</a></div><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>

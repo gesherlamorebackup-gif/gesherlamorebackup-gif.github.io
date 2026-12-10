@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he" translate="no"><head><meta charset="utf-8"/><meta content="notranslate" name="google"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>לוח יום הולדת כיתתי</title><meta content="לוח יום הולדת כיתתי" property="og:title"/>
+<meta name="description" content="לוח ימי הולדת כיתתי לפי חודשים, שמירה בדפדפן והדפסה"/>
+<link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/style.css" rel="stylesheet"/><style>
+.mo-wrap{max-width:960px;margin:0 auto}
+.mo-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.mo-tools a{background:#eef3f9;color:#1F3A5F;border:1px solid #c9d7ea;border-radius:22px;padding:5px 12px;font-size:14.5px;font-weight:500;text-decoration:none}
+.mo-note{background:#fff8e6;border:1px solid #e6d9a8;border-radius:12px;padding:10px 14px;font-size:14px;color:#6b5b1e;margin:10px 0}
+.mo-panel{background:#fff;border:1px solid #e6dcc5;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(31,58,95,.06)}
+.mo-panel h3{margin:0 0 8px;color:#1F3A5F;font-size:17px}
+.mo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.mo-row select,.mo-row input[type=text],.mo-row textarea{font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid #d9cfb8;border-radius:10px;background:#fff;color:#333}
+.mo-row textarea{width:100%;min-height:110px;box-sizing:border-box}
+.mobtn{display:inline-block;text-decoration:none;font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:12px;border:1px solid #1F3A5F;background:#1F3A5F;color:#fff;cursor:pointer}
+.mobtn.sec{background:#fff;color:#1F3A5F}
+.mo-status{font-size:15px;color:#5E6470;margin:6px 0;min-height:22px}
+.mo-status b{color:#276b3a}
+/* birthday */
+.bd-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.bd-month{background:#fff;border:1px solid #e6dcc5;border-top:5px solid #c9a227;border-radius:12px;padding:10px}
+.bd-month h4{margin:0 0 6px;color:#1F3A5F;font-size:16px;text-align:center;border-bottom:1px solid #e6dcc5;padding-bottom:5px}
+.bd-name{font-size:14px;padding:3px 6px;border-radius:8px;margin:2px 0;background:#faf6ee}
+.bd-day{color:#c9a227;font-weight:700;margin-inline-start:6px}
+/* cards */
+.kc-card{background:#fff;border:2px solid #1F3A5F;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:22px;line-height:1.7;color:#1F3A5F;font-weight:700;margin:14px auto;max-width:560px;box-shadow:0 4px 16px rgba(31,58,95,.12)}
+.kc-count{text-align:center;color:#5E6470;font-size:14px}
+.kc-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.kc-all .kc-card{min-height:110px;font-size:15px;font-weight:600;padding:14px;margin:0;border-width:1.5px}
+</style>
+<!--nav--><link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.css" rel="stylesheet"/><script defer="" src="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.js"></script></head>
+<body class="notranslate">
+<header class="top"><div class="k">אקלים וערכים</div><h1>לוח יום הולדת כיתתי</h1></header>
+<div class="crumbs"><a href="/">ראשי</a> › <a href="/aklim/">אקלים וערכים</a> › לוח יום הולדת</div><main><div class="mo-wrap">
+
+<p class="intro">לוח ימי הולדת לכיתה: הזינו שם ותאריך בכל שורה, והלוח מסתדר לפי חודשים. נשמר בדפדפן, מוכן להדפסה.</p>
+<div class="mo-tools"><a href="/aklim/yom-huledet/">לוח יום הולדת</a><a href="/aklim/klafey-siach/">קלפי שיח</a></div>
+<div class="mo-panel"><h3>רשימת התלמידים</h3>
+<div class="mo-row"><textarea id="names" placeholder="שם ותאריך בכל שורה, למשל:&#10;נועה 14.3&#10;דני 2.11&#10;מיה 25.12"></textarea></div>
+<div class="mo-row">
+<button class="mobtn" id="build">בנו לוח</button>
+<button class="mobtn sec" id="print">הדפסה</button>
+<button class="mobtn sec" id="clear">ניקוי</button>
+</div></div>
+<div class="mo-status" id="st"></div>
+<div class="bd-board" id="board"></div>
+<script>
+(function(){
+var KEY='gm-bday-v1',board=document.getElementById('board'),st=document.getElementById('st');
+var months=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+document.getElementById('names').value=localStorage.getItem(KEY)||'';
+function build(){
+ var txt=document.getElementById('names').value;
+ localStorage.setItem(KEY,txt);
+ var byM={},bad=0;
+ txt.split('\n').forEach(function(l){
+  var m=l.trim().match(/^(.+?)\s+(\d{1,2})[./-](\d{1,2})(?:[./-]\d{2,4})?$/);
+  if(!m){if(l.trim())bad++;return;}
+  var name=m[1],d=+m[2],mo=+m[3];
+  if(mo<1||mo>12||d<1||d>31){bad++;return;}
+  (byM[mo]=byM[mo]||[]).push({n:name,d:d});
+ });
+ board.innerHTML='';
+ var total=0;
+ months.forEach(function(mn,i){
+  var arr=byM[i+1];if(!arr)return;
+  arr.sort(function(a,b){return a.d-b.d;});
+  total+=arr.length;
+  var box=document.createElement('div');box.className='bd-month';
+  box.innerHTML='<h4>'+mn+'</h4>';
+  arr.forEach(function(x){
+   var d=document.createElement('div');d.className='bd-name';
+   d.innerHTML='<span class="bd-day">'+x.d+'</span>'+x.n;
+   box.appendChild(d);
+  });
+  board.appendChild(box);
+ });
+ st.textContent=total?total+' ימי הולדת בלוח.'+(bad?' '+bad+' שורות לא הובנו, בדקו את הפורמט (שם ואז תאריך, למשל: נועה 14.3).':''):'לא נמצאו שורות תקינות. הפורמט: שם ואז תאריך, למשל: נועה 14.3';
+}
+document.getElementById('build').onclick=build;
+document.getElementById('print').onclick=function(){window.print();};
+document.getElementById('clear').onclick=function(){if(confirm('לנקות את הרשימה?')){localStorage.removeItem(KEY);document.getElementById('names').value='';board.innerHTML='';st.textContent='';}};
+if(document.getElementById('names').value.trim())build();
+})();
+</script>
+</div></main><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Faklim%2Findex.html#rq">דווחו על טעות</a></div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script></body></html>

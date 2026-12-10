@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="he" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google" content="notranslate">
 <title>מבוך המילה החריגה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Noto+Color+Emoji&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Heebo,Arial,sans-serif;background:#eef3fb;color:#1d2433;direction:rtl;text-align:right}
+*{box-sizing:border-box}body{margin:0;font-family:Heebo,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";background:#eef3fb;color:#1d2433;direction:rtl;text-align:right}
 .wrap{max-width:760px;margin:0 auto;padding:14px}
 h1{margin:6px 0 2px;font-size:28px;color:#1F3C70;text-align:center}.sub{text-align:center;color:#5b6475;margin:0 0 14px}
 .card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(31,60,112,.12);padding:16px;margin-bottom:12px}
@@ -101,4 +101,31 @@ document.addEventListener("keydown",function(e){var k={ArrowUp:"n",ArrowDown:"s"
 var tx,ty;$("maze").addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("maze").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?"e":"w");else move(dy>0?"s":"n")},{passive:true});
 $("again").onclick=newMaze;$("e1").onclick=function(){start(st.g)};$("e2").onclick=$("home").onclick=function(){$("game").style.display="none";$("end").style.display="none";$("start").style.display="block"};
-</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Flashon%2Fgames%2Fmavokh-hamila-hacharig%2Findex.html#rq">דווחו על טעות</a></div></body></html>
+</script><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Flashon%2Fgames%2Fmavokh-hamila-hacharig%2Findex.html#rq">דווחו על טעות</a></div><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body></html>

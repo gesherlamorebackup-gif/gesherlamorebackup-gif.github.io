@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he" translate="no"><head><meta charset="utf-8"/><meta content="notranslate" name="google"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>מיון למטריצה – מחולל משחקי מיון</title><meta content="מיון למטריצה – מחולל משחקי מיון" property="og:title"/>
+<meta name="description" content="מחולל משחקי מיון לקטגוריות עם בדיקה אוטומטית: מושגי אזרחות לפי המתווה הגמיש או תוכן מותאם"/>
+<link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/style.css" rel="stylesheet"/><style>
+.mo-wrap{max-width:960px;margin:0 auto}
+.mo-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.mo-tools a{background:#eef3f9;color:#1F3A5F;border:1px solid #c9d7ea;border-radius:22px;padding:5px 12px;font-size:14.5px;font-weight:500;text-decoration:none}
+.mo-note{background:#fff8e6;border:1px solid #e6d9a8;border-radius:12px;padding:10px 14px;font-size:14px;color:#6b5b1e;margin:10px 0}
+.mo-panel{background:#fff;border:1px solid #e6dcc5;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(31,58,95,.06)}
+.mo-panel h3{margin:0 0 8px;color:#1F3A5F;font-size:17px}
+.mo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.mo-row select,.mo-row input[type=text],.mo-row textarea{font:inherit;font-size:14.5px;padding:8px 10px;border:1px solid #d9cfb8;border-radius:10px;background:#fff;color:#333}
+.mo-row textarea{width:100%;min-height:110px;box-sizing:border-box}
+button.mobtn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:12px;border:1px solid #1F3A5F;background:#1F3A5F;color:#fff;cursor:pointer}
+button.mobtn.sec{background:#fff;color:#1F3A5F}
+button.mobtn:disabled{opacity:.45;cursor:default}
+.mo-status{font-size:15px;color:#5E6470;margin:6px 0;min-height:22px}
+.mo-status b{color:#276b3a}
+/* memory */
+.zk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.zk-card{background:#fff;border:2px solid #c9a227;border-radius:12px;min-height:88px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;cursor:pointer;font-size:14px;line-height:1.5;user-select:none}
+.zk-card.down{background:#1F3A5F;color:#1F3A5F}
+.zk-card.down::after{content:"?";color:#c9a227;font-size:26px;font-weight:700}
+.zk-card.up{background:#fff;color:#1F3A5F}
+.zk-card.done{background:#eaf5ec;border-color:#276b3a;color:#276b3a;cursor:default}
+/* bingo */
+.bg-grid{display:grid;gap:8px;margin:14px 0}
+.bg-cell{background:#fff;border:2px solid #c9a227;border-radius:12px;min-height:74px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;font-size:14.5px;line-height:1.45;user-select:none}
+.bg-cell.hit{background:#1F3A5F;color:#fff;border-color:#1F3A5F}
+.bg-cell.free{background:#f3ede0;color:#6b5b1e;border-style:dashed}
+.bg-row-win .bg-cell.hit{border-color:#276b3a;box-shadow:0 0 0 2px #276b3a inset}
+/* dice */
+.kb-stage{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}
+.kb-die{width:130px;height:130px;background:#fff;border:3px solid #1F3A5F;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:16.5px;font-weight:700;color:#1F3A5F;box-shadow:0 4px 14px rgba(31,58,95,.15);transition:transform .1s}
+.kb-die.roll{animation:kshake .12s linear infinite}
+@keyframes kshake{0%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}100%{transform:rotate(-3deg)}}
+/* matrix */
+.mx-pool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:48px;background:#faf6ee;border:1px dashed #c9a227;border-radius:12px;padding:10px}
+.mx-item{background:#fff;border:2px solid #1F3A5F;color:#1F3A5F;border-radius:20px;padding:5px 14px;font-size:14.5px;font-weight:600;cursor:pointer;user-select:none}
+.mx-item.sel{background:#1F3A5F;color:#fff}
+.mx-cols{display:grid;gap:10px;margin:12px 0}
+.mx-col{background:#fff;border:1px solid #e6dcc5;border-top:5px solid #c9a227;border-radius:12px;padding:10px;min-height:120px;cursor:pointer}
+.mx-col h4{margin:0 0 8px;color:#1F3A5F;font-size:15.5px}
+.mx-col.over{outline:3px solid #1F3A5F}
+.mx-item.ok{border-color:#276b3a;color:#276b3a;background:#eaf5ec}
+.mx-item.bad{border-color:#a33232;color:#a33232;background:#fdeaea;text-decoration:line-through}
+@media(max-width:640px){.kb-die{width:100px;height:100px;font-size:14px}}
+</style>
+<script src="/mochalim/data.js"></script>
+<script src="/mochalim/banks/index.js"></script>
+<script>
+/* per-subject bank loader: /mochalim/<game>/?b=<bank-id> */
+window.MO_BANK=null;window.MO_BANK_ID=null;
+(function(){
+document.addEventListener('DOMContentLoaded',function(){
+ if(!window.MO_BANK_ID)return;
+ var st=document.getElementById('st');
+ if(st)st.innerHTML='מיון למטריצה זמין כרגע עם מאגר האזרחות בלבד. למאגר של המקצוע שבחרתם: <a href="/mochalim/zikaron/?b='+window.MO_BANK_ID+'">משחק זיכרון</a>, <a href="/mochalim/bingo/?b='+window.MO_BANK_ID+'">בינגו</a> ו<a href="/mochalim/kubiya/?b='+window.MO_BANK_ID+'">קוביות</a>.';
+ var sel=document.getElementById('src');
+ if(sel){for(var i=sel.options.length-1;i>=0;i--){if(sel.options[i].value==='bank')sel.remove(i);}sel.value='ezrahut';}
+});
+var m=location.search.match(/[?&]b=([a-z0-9-]+)/);
+if(!m)return;
+var id=m[1];
+if(!window.MO_BANKS_INDEX||!window.MO_BANKS_INDEX[id])return;
+window.MO_BANK_ID=id;
+document.addEventListener('DOMContentLoaded',function(){
+var s=document.createElement('script');s.src='/mochalim/banks/'+id+'.js';
+s.onload=function(){
+ var sel=document.getElementById('src');if(!sel)return;
+ var o=document.createElement('option');o.value='bank';o.textContent=window.MO_BANK.title+' (מאגר האתר)';
+ sel.insertBefore(o,sel.firstChild);sel.value='bank';
+ sel.dispatchEvent(new Event('change'));
+ var h=document.querySelector('header.top h1');
+ if(h&&!/\u05de\u05d0\u05d2\u05e8/.test(h.textContent))h.textContent=h.textContent+' - '+window.MO_BANK.title;
+ var cr=document.querySelector('.crumbs');
+ if(cr)cr.innerHTML+=' \u203a '+window.MO_BANK.title;
+};
+s.onerror=function(){var st=document.getElementById('st');if(st)st.textContent='לא נמצא מאגר בשם '+id+'.';};
+document.head.appendChild(s);
+});
+})();
+</script>
+<!--nav--><link href="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.css" rel="stylesheet"/><script defer="" src="https://gesher-lamore-assets.surge.sh/siteassets/tanach-mishna-hemed.sites.tab.bot/nav.js"></script></head>
+<body class="notranslate">
+<header class="top"><div class="k">כלים למורה</div><h1>מיון למטריצה – מחולל משחקי מיון</h1></header>
+<div class="crumbs"><a href="/">ראשי</a> › <a href="/mochalim/">מחוללי משחקים</a> › מיון למטריצה</div><main><div class="mo-wrap">
+
+<p class="intro">משחק מיון: בוחרים פריט מהמאגר וממיינים אותו לעמודה הנכונה, ובסוף בדיקה אוטומטית עם ציון. מתאים להבחנות בין קטגוריות, למשל חטיבות המתווה הגמיש באזרחות.</p>
+<div class="mo-tools"><a href="/mochalim/zikaron/">משחק זיכרון</a><a href="/mochalim/bingo/">בינגו</a><a href="/mochalim/kubiya/">קוביות</a><a href="/mochalim/matriza/">מיון למטריצה</a></div>
+<div class="mo-panel"><h3>הגדרות המשחק</h3>
+<div class="mo-row">
+<select id="src"><option value="ezrahut">אזרחות: מיון מושגים לפי חטיבות המתווה הגמיש (94)</option><option value="custom">תוכן מותאם אישית</option></select>
+<select id="cnt"><option value="12" selected>12 פריטים</option><option value="18">18 פריטים</option><option value="24">24 פריטים</option></select>
+<button class="mobtn" id="start">התחילו</button>
+</div>
+<div class="mo-row" id="customwrap" style="display:none"><textarea id="custom" placeholder="פריט בכל שורה עם הקטגוריה שלו, מופרד בקו אנכי, למשל:&#10;שלטון החוק | חטיבת לאומיות וזכויות&#10;הכרעת הרוב | חטיבת עקרונות ורשויות"></textarea></div>
+</div>
+<div class="mo-status" id="st"></div>
+<div class="mx-pool" id="pool"></div>
+<div class="mx-cols" id="cols"></div>
+<div class="mo-row"><button class="mobtn" id="check" disabled>בדיקה</button><button class="mobtn sec" id="reset">איפוס</button></div>
+<script>
+(function(){
+var D=window.MO_DATA,pool=document.getElementById('pool'),cols=document.getElementById('cols'),st=document.getElementById('st');
+var sel=null,data=[],cats=[];
+document.getElementById('src').onchange=function(e){document.getElementById('customwrap').style.display=e.target.value==='custom'?'':'none';};
+function load(){
+ if(document.getElementById('src').value==='ezrahut')return D.matrix_ezrahut.slice();
+ var out=[];
+ document.getElementById('custom').value.split('\n').forEach(function(l){
+  var p=l.split('|');if(p.length>=2&&p[0].trim()&&p[1].trim())out.push({t:p[0].trim(),c:p.slice(1).join('|').trim()});});
+ return out;
+}
+function start(){
+ data=load();
+ var n=+document.getElementById('cnt').value;
+ if(data.length<4){st.textContent='צריך לפחות 4 פריטים עם קטגוריות.';return;}
+ cats=[];data.forEach(function(d){if(cats.indexOf(d.c)<0)cats.push(d.c);});
+ data.sort(function(){return Math.random()-.5;});
+ data=data.slice(0,Math.min(n,data.length));
+ pool.innerHTML='';cols.innerHTML='';sel=null;
+ data.forEach(function(d,i){
+  var el=document.createElement('span');el.className='mx-item';el.textContent=d.t;el.dataset.i=i;
+  el.onclick=function(){if(el.classList.contains('ok'))return;
+   if(sel===el){el.classList.remove('sel');sel=null;}
+   else{if(sel)sel.classList.remove('sel');sel=el;el.classList.add('sel');}};
+  pool.appendChild(el);
+ });
+ cols.style.gridTemplateColumns='repeat('+Math.min(cats.length,3)+',1fr)';
+ cats.forEach(function(c){
+  var col=document.createElement('div');col.className='mx-col';col.dataset.c=c;
+  col.innerHTML='<h4>'+c+'</h4>';
+  col.onclick=function(){if(!sel)return;col.appendChild(sel);sel.classList.remove('sel');sel=null;};
+  cols.appendChild(col);
+ });
+ document.getElementById('check').disabled=false;
+ st.textContent='בחרו פריט מהמאגר ואז לחצו על העמודה המתאימה. '+data.length+' פריטים, '+cats.length+' קטגוריות.';
+}
+function check(){
+ var ok=0,bad=0;
+ cols.querySelectorAll('.mx-item').forEach(function(el){
+  var d=data[+el.dataset.i],col=el.closest('.mx-col');
+  if(col.dataset.c===d.c){el.classList.add('ok');ok++;}
+  else{el.classList.add('bad');bad++;}
+ });
+ var left=pool.querySelectorAll('.mx-item').length;
+ st.innerHTML='נכון: <b>'+ok+'</b> · שגוי: '+bad+(left?' · עוד '+left+' במאגר':'')+'. '+(bad?'הפריטים המחוקים לא במקומם.':'');
+}
+document.getElementById('start').onclick=start;
+document.getElementById('check').onclick=check;
+document.getElementById('reset').onclick=start;
+})();
+</script>
+</div></main><div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fmochalim%2Findex.html#rq">דווחו על טעות</a></div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script></body></html>

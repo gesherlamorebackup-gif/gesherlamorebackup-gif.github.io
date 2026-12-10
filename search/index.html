@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חיפוש חכם – גשר למורה</title>
+<meta name="description" content="כותבים בשפה חופשית מה מחפשים – מבחן, דף עבודה, מצגת, סיכום – ומקבלים מיד את החומרים המתאימים מכל אתרי גשר למורה.">
+<meta property="og:title" content="חיפוש חכם – גשר למורה">
+<meta property="og:description" content="כתבו מה אתם מחפשים, למשל: מבחן בשברים לכיתה ד' – ומקבלים את החומרים מיד.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#1F3C70">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem("gm-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gm-theme",t)}catch(e){}</script><style>html[data-gm-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#0f0f0f}html[data-gm-theme="dark"] img,html[data-gm-theme="dark"] video,html[data-gm-theme="dark"] iframe,html[data-gm-theme="dark"] canvas,html[data-gm-theme="dark"] #gmt-btn{filter:invert(1) hue-rotate(180deg)}</style><script defer>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="gmt-btn";b.type="button";b.title="מצב כהה/בהיר";b.setAttribute("aria-label","מצב כהה/בהיר");b.style.cssText="position:fixed;left:14px;bottom:64px;z-index:99999;width:44px;height:44px;border-radius:50%;border:0;background:#1F3C70;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)";function ic(){b.textContent=document.documentElement.getAttribute("data-gm-theme")==="dark"?"☀️":"🌙"}b.onclick=function(){var t=document.documentElement.getAttribute("data-gm-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-gm-theme",t);try{localStorage.setItem("gm-theme",t)}catch(e){}ic()};ic();document.body.appendChild(b)});</script></head>
+<body>
+<header class="top">
+  <img class="logo" src="logo.png" alt="גשר למורה" width="200" height="50">
+</header>
+<main id="main">
+  <section class="hero" id="hero">
+    <span class="badge">✨ חיפוש חכם</span>
+    <h1>מה תרצו ללמד היום?</h1>
+    <p class="sub">כתבו בשפה חופשית – ה-AI מבין עברית ומוצא את החומר המדויק מבין <b id="cnt">כל</b> החומרים באתרי גשר למורה</p>
+  </section>
+  <section class="chat" id="chat" aria-live="polite"></section>
+</main>
+<form class="ask" id="ask" role="search" autocomplete="off">
+  <label for="q" class="sr">חיפוש</label>
+  <textarea id="q" rows="2" placeholder="מה אתה מחפש? למשל: מבחן בשברים לכיתה ד'" enterkeyhint="search"></textarea>
+  <button type="submit" id="go" aria-label="חיפוש"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.39 10.1 15 12 3.39 13.9z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+</form>
+<section class="chips" id="chips" aria-label="דוגמאות לחיפוש">
+  <button type="button">מבחן בשברים לכיתה ד'</button>
+  <button type="button">מצגת על ספר יהושע</button>
+  <button type="button">דף עבודה בהלכות שבת</button>
+  <button type="button">שאלות בגרות באזרחות</button>
+  <button type="button">משחק לחנוכה</button>
+  <button type="button">קומיקס על פרשת השבוע</button>
+  </section>
+<footer class="foot">חיפוש חכם מבוסס AI, בחינם · החיפושים לא נשמרים</footer>
+<script src="/dirmap.js"></script><script src="engine.js"></script>
+<script src="app.js"></script>
+<div id="gm-foot" dir="rtl" style="margin:24px 0 0;padding:14px 12px;border-top:1px solid #e3e6ee;background:#f7f8fb;color:#667085;font:13px/1.7 system-ui,Arial,sans-serif;text-align:center">כל החומרים חינם לשימוש בכיתה, בלי הרשמה. טיוטה: החומרים בבדיקה, נשמח לתיקונים והערות.<br>נוצר בבינה מלאכותית.<br>האפשרות לבקש חומר חדש אינה זמינה כרגע.<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/?err=%2Fsearch%2Findex.html#rq">דווחו על טעות</a></div><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
+

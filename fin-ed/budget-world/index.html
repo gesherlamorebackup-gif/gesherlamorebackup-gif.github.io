@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עולם התקציב | גשר למורה</title>
+<meta name="description" content="סימולציית עולם פתוח לניהול תקציב לכיתות ה׳–ט׳: מכריחים, חוסכים, עובדים ומגשימים מטרה. משלים את הבנק הכיתתי.">
+<link rel="icon" href="/icon.png" type="image/png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Noto+Color+Emoji&display=swap');
+:root{--p:#5b3df5;--p2:#7c5cfc;--pk:#e0397f;--t:#0d9488;--o:#f97316;--y:#fbbf24;--bg:#f4f2fd;--ink:#211a4b;--m:#6d678f;--r:#e11d48;--line:#e7e3fa;--ok:#059669}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Heebo,"Segoe UI",Arial,"Noto Color Emoji",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+::selection{background:#ddd3fe}
+.land{min-height:calc(100vh - 46px);background:radial-gradient(1100px 500px at 85% -10%,#7c5cfc 0%,transparent 60%),radial-gradient(900px 500px at 0% 110%,#e0397f44 0%,transparent 55%),linear-gradient(165deg,#241157,#3b1d8f 45%,#5b21b6);color:#fff;padding:40px 18px 48px;position:relative;overflow:hidden}
+.land .in{max-width:1020px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.fcoin{position:absolute;font-size:44px;opacity:.5;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 6px 8px #0005);z-index:0}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-26px) rotate(10deg)}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#ffffff1c;border:1.5px solid #ffffff3d;border-radius:99px;padding:7px 18px;font-weight:700;font-size:15px;backdrop-filter:blur(4px)}
+.land h1{font-size:52px;margin:14px 0 8px;font-weight:900;letter-spacing:-.5px;text-shadow:0 4px 24px #0006}
+.land p.lead{font-size:21px;opacity:.92;margin:0 0 8px;font-weight:500}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:30px}
+.role{background:#fff;color:var(--ink);border:0;border-radius:28px;padding:30px 22px 24px;text-align:center;box-shadow:0 20px 40px -18px #1e114bcc;transition:.18s;display:block;position:relative;overflow:hidden;cursor:pointer}
+.role:before{content:"";position:absolute;inset:0 0 auto 0;height:8px}
+.role.r1:before{background:linear-gradient(90deg,#7c5cfc,#5b3df5)}.role.r2:before{background:linear-gradient(90deg,#2dd4bf,#0d9488)}
+.role:hover{transform:translateY(-8px);box-shadow:0 30px 50px -18px #1e114cdd}
+.role .big{font-size:58px;display:grid;place-items:center;width:96px;height:96px;margin:0 auto 12px;border-radius:32px}
+.role.r1 .big{background:#efeaff}.role.r2 .big{background:#d9faf4}
+.role b{font-size:25px;display:block;margin:0 0 6px;font-weight:900}
+.role span.d{color:var(--m);font-size:16px;display:block;min-height:44px}
+.role .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:800;font-size:16px;border-radius:99px;padding:9px 22px;color:#fff}
+.role.r1 .go{background:linear-gradient(135deg,#7c5cfc,#5b3df5)}.role.r2 .go{background:linear-gradient(135deg,#14b8a6,#0d9488)}
+.feats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.feat{display:flex;align-items:center;gap:10px;background:#ffffff14;border:1.5px solid #ffffff2e;border-radius:18px;padding:12px 20px;font-weight:700;font-size:16px}
+.feat .fe{font-size:26px}
+.landfoot{margin-top:30px;opacity:.85;font-size:15px}
+.landfoot a{color:#fff;font-weight:700}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 2px 4px #3c2f8f0d,0 14px 30px -18px #3c2f8f26;margin-bottom:20px;border:1.5px solid var(--line)}
+.card h2{margin:0 0 16px;font-size:20.5px;font-weight:800;display:flex;align-items:center;gap:11px}
+.card h2 .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#f3efff}
+.b{background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;border:0;border-radius:15px;padding:12px 24px;font-weight:800;box-shadow:0 6px 14px -6px #5b3df5aa;transition:.13s}
+.b:hover{filter:brightness(1.07)}
+.b:active{transform:translateY(2px)}
+.b.s{background:#efebff;color:var(--p);box-shadow:none}
+.b.d{background:#ffe4e6;color:var(--r);box-shadow:none}
+.b.g{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 6px 14px -6px #047857aa}
+.b.big{font-size:20px;padding:16px 36px;border-radius:18px}
+.b:disabled{opacity:.4;cursor:not-allowed;filter:none}
+input,select{font:inherit;padding:11px 14px;border:2px solid #ddd6f5;border-radius:14px;background:#fff;max-width:100%;color:var(--ink);transition:.13s}
+input:focus,select:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 4px #5b3df51f}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.fl2{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--m);font-weight:700}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 7px}
+th,td{padding:11px 12px;text-align:right}
+th{color:var(--m);font-size:13.5px;font-weight:800}
+td{background:#faf9ff;border-top:1.5px solid #f1edff;border-bottom:1.5px solid #f1edff}
+td:first-child{border-radius:0 14px 14px 0;border-right:1.5px solid #f1edff}
+td:last-child{border-radius:14px 0 0 14px;border-left:1.5px solid #f1edff}
+.pos{color:#15803d;font-weight:800}.neg{color:var(--r);font-weight:800}.note{color:var(--m);font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 70px}
+.ptitle{display:flex;align-items:center;gap:14px;margin:0 0 4px;font-size:31px;font-weight:900;letter-spacing:-.3px}
+.ptitle .ic{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;font-size:29px;background:linear-gradient(135deg,#ece7ff,#ffe4f1);box-shadow:inset 0 0 0 1.5px #fff}
+.psub{color:var(--m);margin:0 0 22px;font-size:17px}
+#toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:#211a4b;color:#fff;border-radius:14px;padding:12px 22px;font-weight:800;display:none;z-index:99;box-shadow:0 10px 26px #1e114b66;max-width:90vw;text-align:center}
+</style>
+<style>
+/* ---------- game HUD ---------- */
+.hud{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1.5px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px #3c2f8f14}
+.hud .pill{display:inline-flex;align-items:center;gap:7px;background:#f6f3ff;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:800;font-size:15.5px}
+.hud .pill.money{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.hud .pill.pig{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.hud .pill.ene{background:#eef9ff;border-color:#7dd3fc;color:#075985}
+.hud .who{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-weight:800}
+.hud .who .avt{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#efeaff;box-shadow:inset 0 0 0 2px #fff}
+.bar{height:10px;border-radius:99px;background:#ece7fb;overflow:hidden;margin-top:5px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#059669);transition:width .3s}
+.goalbar{background:#fff;border-radius:18px;border:1.5px solid var(--line);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.goalbar .ge{font-size:34px}
+.goalbar .gt{flex:1;min-width:180px}
+.goalbar .gt b{display:block;font-size:16.5px}
+.goalbar .gt small{color:var(--m);font-weight:600}
+/* ---------- town ---------- */
+.town{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin-top:6px}
+.loc{border:2.5px solid var(--line);background:#fff;border-radius:22px;padding:18px 14px;text-align:center;transition:.14s;position:relative;color:var(--ink)}
+.loc:hover:not(:disabled){border-color:#c7bdf5;transform:translateY(-3px);box-shadow:0 14px 24px -14px #3c2f8f55}
+.loc:disabled{opacity:.45;cursor:not-allowed}
+.loc .le{font-size:44px;display:block;margin-bottom:4px}
+.loc b{font-size:17.5px;display:block}
+.loc small{color:var(--m);font-weight:600;display:block;margin-top:2px;font-size:13.5px}
+.loc .cost{position:absolute;top:9px;left:10px;background:#eef9ff;border:1.5px solid #7dd3fc;color:#075985;border-radius:99px;font-size:12px;font-weight:800;padding:2px 9px}
+/* ---------- modal ---------- */
+.mback{position:fixed;inset:0;background:#1e114b99;z-index:60;display:grid;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:26px;max-width:620px;width:100%;padding:26px 26px 22px;max-height:88vh;overflow:auto;box-shadow:0 30px 60px -20px #000a}
+.modal h3{margin:0 0 4px;font-size:23px;font-weight:900;display:flex;gap:10px;align-items:center}
+.modal h3 .mi{font-size:30px}
+.modal .msub{color:var(--m);margin:0 0 16px;font-size:15.5px}
+.shopit{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:9px;background:#faf9ff}
+.shopit .si{font-size:30px}
+.shopit .st{flex:1}
+.shopit .st b{display:block;font-size:16px}
+.shopit .st small{color:var(--m);font-weight:600}
+.shopit .pr{font-weight:900;font-size:17px;white-space:nowrap}
+.shopit .pr small{display:block;font-weight:600;color:var(--m);font-size:12.5px;text-align:center}
+.cho{display:grid;gap:10px;margin-top:14px}
+.cho .b{text-align:right;font-size:16.5px;padding:14px 18px}
+.cho .b small{display:block;font-weight:600;opacity:.85;font-size:13.5px}
+.tip{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1.5px solid #fde047;border-radius:16px;padding:11px 15px;font-size:15px;font-weight:600;color:#713f12;margin-top:14px;display:flex;gap:9px}
+.evlog{max-height:200px;overflow:auto;display:grid;gap:6px;margin-top:8px}
+.evlog .el{background:#faf9ff;border:1px solid #f1edff;border-radius:12px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--m)}
+.el b{color:var(--ink)}
+.stars{font-size:40px;letter-spacing:6px;text-align:center;margin:8px 0}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.sumgrid .sg{background:#f6f3ff;border:1.5px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.sumgrid .sg b{display:block;font-size:21px;font-weight:900}
+.sumgrid .sg span{font-size:13px;color:var(--m);font-weight:700}
+.avpick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.avpick button{font-size:28px;width:52px;height:52px;border-radius:16px;border:2.5px solid var(--line);background:#fff;transition:.12s}
+.avpick button.on{border-color:var(--p);background:#f3efff;transform:scale(1.08)}
+.gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.gpick button{border:2.5px solid var(--line);background:#fff;border-radius:18px;padding:13px 8px;font-weight:800;font-size:15px;color:var(--ink);transition:.13s}
+.gpick button span{display:block;font-size:34px;margin-bottom:3px}
+.gpick button small{display:block;color:var(--m);font-weight:700}
+.gpick button.on{border-color:var(--t);background:#ecfdf5}
+@media(max-width:700px){.wrap{padding:16px 10px 60px}.ptitle{font-size:24px}.land h1{font-size:36px}.town{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hud .pill{font-size:13.5px;padding:5px 10px}}
+@media print{body>#sitebar,.hud,.noprint{display:none!important}.wrap{padding:0}}
+</style>
+<style>
+#sitebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1F3C70;color:#fff;padding:8px 16px;font-size:14.5px;position:relative;z-index:30}
+#sitebar a{color:#fff;text-decoration:none}
+#sbl{display:flex;align-items:center;gap:9px;font-size:16px}
+#sbl img{height:30px;width:auto;object-fit:contain}
+#sbn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto;opacity:.95}
+#sbn a{text-decoration:underline;text-underline-offset:3px}
+#sbn b{font-weight:700}
+#sitefoot{background:#13263F;color:#c9d4e6;text-align:center;font-size:13px;padding:16px 12px;line-height:1.8}
+#sitefoot a{color:#fff}
+@media(max-width:600px){#sitebar{padding:7px 10px;font-size:13px}#sbn{gap:6px}}
+</style>
+</head><body>
+<div id="sitebar"><a href="/" id="sbl"><img src="/icon.png" alt="" onerror="this.style.display='none'"><b>גשר למורה</b></a><nav id="sbn"><a href="/">דף הבית</a><span>·</span><a href="/fin-ed/">חינוך פיננסי</a><span>·</span><a href="/fin-ed/games/">משחקים</a><span>·</span><b>עולם התקציב</b></nav></div>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<noscript><p style="padding:20px;text-align:center">המשחק דורש JavaScript בדפדפן.</p></noscript>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const K='budgetWorldV1';
+const DAYS_PER_WEEK=6;
+const AV=['🦊','🐼','🦁','🐸','🐵','🦄','🐯','🐨','🐰','🐱','🐶','🦉'];
+const DEF={
+  sets:{allowance:60,start:40,weeks:4,interest:5,workPay:50,tips:true},
+  goals:[{e:'🎧',n:'אוזניות אלחוטיות',c:180},{e:'⚽',n:'כדור ונעלי כדורגל',c:220},{e:'🚲',n:'אופניים חדשים',c:320},{e:'🛴',n:'קורקינט',c:400},{e:'🎮',n:'קונסולת משחקים',c:550}],
+  players:[]
+};
+let S=load();function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.sets&&d.goals)return d}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+const f=n=>(Math.round(n*100)/100).toLocaleString('he-IL');
+const sh=n=>f(n)+' ₪';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+function modal(h){$('#modal').innerHTML=h?`<div class="mback" onclick="if(event.target===this)closeModal()"><div class="modal">${h}</div></div>`:''}
+function closeModal(){modal('')}
+function party(){const e=['🪙','🎉','⭐','💰','✨','🎊'];for(let i=0;i<34;i++){const d=document.createElement('div');d.textContent=e[i%6];d.style.cssText=`position:fixed;top:-40px;left:${Math.random()*100}vw;font-size:${18+Math.random()*22}px;z-index:98;pointer-events:none;transition:transform 3s ease-in,opacity 3s`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.transform=`translateY(110vh) rotate(${Math.random()*360}deg)`;d.style.opacity=.7});setTimeout(()=>d.remove(),3200)}}
+
+/* ---------- game state ---------- */
+let G=null; /* active game */
+function newGame(pid,gi){
+  const p=S.players.find(x=>x.id===pid);const goal=S.goals[gi];
+  G={pid,gi,day:1,week:1,bal:S.sets.start,pig:0,ene:100,food:0,
+     stats:{earned:0,needs:0,wants:0,donated:0,interest:0,worked:0},
+     inv:[],log:[],over:false,won:false,ended:false};
+  G.log.push({d:1,t:`התחלת את המסע עם ${sh(S.sets.start)} בכיס. המטרה: ${goal.e} ${goal.n} (${sh(goal.c)})`});
+}
+function pl(){return S.players.find(x=>x.id===G.pid)}
+function goal(){return S.goals[G.gi]}
+function addLog(t){G.log.unshift({d:G.day,t});if(G.log.length>200)G.log.length=200}
+function spend(n,cat,what){G.bal-=n;if(cat)G.stats[cat]+=n;addLog(`💸 ${what}: -${sh(n)}`)}
+function earn(n,what){G.bal+=n;G.stats.earned+=n;addLog(`🪙 ${what}: +${sh(n)}`)}
+/* ---------- screens ---------- */
+function land(){
+  document.title='עולם התקציב | גשר למורה';
+  $('#app').innerHTML=`<div class="land"><span class="fcoin" style="top:11%;right:7%">🌍</span><span class="fcoin" style="top:58%;right:13%;animation-delay:1.2s;font-size:30px">🪙</span><span class="fcoin" style="top:18%;left:8%;animation-delay:.6s">🏪</span><span class="fcoin" style="top:66%;left:11%;animation-delay:1.8s;font-size:32px">🎯</span><div class="in"><span class="kicker">🌍 סימולציית עולם פתוח · כיתות ה׳–ט׳</span>
+  <h1>עולם התקציב</h1>
+  <p class="lead">עיר שלמה לחקור: מרוויחים, מוציאים, חוסכים ומקבלים החלטות — בדרך להגשים מטרה אחת גדולה.</p>
+  <div class="roles">
+    <div class="role r1" onclick="vPlay()"><span class="big">🧒</span><b>כניסת שחקנים</b><span class="d">בוחרים דמות ומטרה, ויוצאים לדרך: ${S.sets.weeks} שבועות, דמי כיס ${sh(S.sets.allowance)} לשבוע</span><span class="go">למשחק ←</span></div>
+    <div class="role r2" onclick="vTeacher()"><span class="big">👩‍🏫</span><b>מסך מורה</b><span class="d">הגדרות המשחק לכיתה, מעקב אחר תוצאות השחקנים, ייצוא והדפסה</span><span class="go">למסך המורה ←</span></div>
+  </div>
+  <div class="feats">
+    <span class="feat"><span class="fe">🗺️</span>עולם פתוח לחקירה</span>
+    <span class="feat"><span class="fe">⚖️</span>צרכים מול רצונות</span>
+    <span class="feat"><span class="fe">🐷</span>חיסכון עם ריבית</span>
+    <span class="feat"><span class="fe">💼</span>עבודה והכנסה</span>
+    <span class="feat"><span class="fe">🎁</span>אירועים מפתיעים</span>
+  </div>
+  <p class="landfoot">חלק ממערכת החינוך הפיננסי של <a href="/fin-ed/">גשר למורה</a> · משלים את <a href="/fin-ed/bank/">הבנק הכיתתי</a> (הבנק נשאר אחד!) · פועל בדפדפן, בלי הרשמה</p>
+  </div></div>`;
+}
+function vPlay(){
+  const act=S.players.filter(p=>p.game&&!p.game.ended);
+  const done=S.players.filter(p=>p.results&&p.results.length);
+  $('#app').innerHTML=`<div class="wrap"><h1 class="ptitle"><span class="ic">🧒</span>כניסת שחקנים</h1><p class="psub">מי משחק היום? אפשר להתחיל משחק חדש או להמשיך משחק שמור.</p>
+  <div class="card"><h2><span class="ic">✨</span>שחקן/ית חדש/ה</h2>
+    <div class="row"><label class="fl2">השם שלך<input id="np-name" maxlength="20" placeholder="כותבים את השם..."></label>
+    <div class="fl2">הדמות שלך<div class="avpick" id="np-av">${AV.map((a,i)=>`<button type="button" data-i="${i}" class="${i==0?'on':''}" onclick="pickAv(${i})">${a}</button>`).join('')}</div></div></div>
+    <div class="fl2" style="margin-top:12px">בחרו מטרה לחסוך אליה<div class="gpick" id="np-goal">${S.goals.map((g,i)=>`<button type="button" data-i="${i}" class="${i==0?'on':''}" onclick="pickGoal(${i})"><span>${g.e}</span>${g.n}<small>${sh(g.c)}</small></button>`).join('')}</div></div>
+    <div style="margin-top:16px"><button class="b big" onclick="startNew()">🚀 יוצאים לדרך!</button></div>
+  </div>
+  ${act.length?`<div class="card"><h2><span class="ic">💾</span>משחקים שמורים</h2>${act.map(p=>`<div class="shopit"><span class="si">${p.av}</span><div class="st"><b>${p.name}</b><small>יום ${p.game.day} · שבוע ${p.game.week} · ${sh(p.game.bal)} בכיס</small></div><button class="b" onclick="resumeGame('${p.id}')">להמשיך ←</button><button class="b d" onclick="delPlayer('${p.id}')">מחיקה</button></div>`).join('')}</div>`:''}
+  ${done.length?`<div class="card"><h2><span class="ic">🏆</span>שחקנים שסיימו</h2>${done.map(p=>`<div class="shopit"><span class="si">${p.av}</span><div class="st"><b>${p.name}</b><small>${p.results.length} משחקים · האחרון: ${p.results[0].stars}⭐</small></div></div>`).join('')}</div>`:''}
+  <button class="b s" onclick="land()">→ חזרה</button></div>`;
+}
+let PICK={av:0,goal:0};
+function pickAv(i){PICK.av=i;document.querySelectorAll('#np-av button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+function pickGoal(i){PICK.goal=i;document.querySelectorAll('#np-goal button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+function startNew(){
+  const n=$('#np-name').value.trim();
+  if(!n)return toast('כותבים קודם את השם 🙂');
+  let p=S.players.find(x=>x.name===n&&!x.game);
+  if(!p){p={id:Math.random().toString(36).slice(2,8),name:n,av:AV[PICK.av],results:[]};S.players.push(p)}
+  p.av=AV[PICK.av];
+  newGame(p.id,PICK.goal);p.game=G;save();vGame();party();
+}
+function resumeGame(pid){const p=S.players.find(x=>x.id===pid);if(!p||!p.game)return;G=p.game;vGame()}
+function delPlayer(pid){if(!confirm('למחוק את המשחק השמור?'))return;S.players=S.players.filter(x=>x.id!==pid);save();vPlay()}
+function persist(){if(G){const p=pl();if(p){p.game=G}}save()}
+/* ---------- game screen ---------- */
+const SUPER=[{e:'🥪',n:'כריך לערב',c:8},{e:'🍎',n:'שקית פירות',c:6},{e:'🥗',n:'סלט מוכן',c:12},{e:'🥛',n:'חלב ולחם',c:10}];
+const MALL=[{e:'🪁',n:'עפיפון',c:18},{e:'🧸',n:'דובי חדש',c:25},{e:'🎲',n:'משחק קופסה',c:30},{e:'👕',n:'חולצה מגניבה',c:45},{e:'🕶️',n:'משקפי שמש',c:60},{e:'🛹',n:'סקייטבורד',c:95}];
+function vGame(){
+  persist();
+  const g=goal();const tot=G.bal+G.pig;const pct=Math.min(100,Math.round(tot/g.c*100));
+  const dayInWeek=(G.day-1)%DAYS_PER_WEEK+1;
+  document.title=`${pl().name} · עולם התקציב`;
+  $('#app').innerHTML=`
+  <div class="hud noprint">
+    <span class="pill">📅 שבוע ${G.week}/${S.sets.weeks} · יום ${dayInWeek}</span>
+    <span class="pill money">💵 ${sh(G.bal)}</span>
+    <span class="pill pig">🐷 ${sh(G.pig)}</span>
+    <span class="pill ene">⚡ ${G.ene}</span>
+    <span class="pill">🥪 ${G.food}</span>
+    <span class="who"><span class="avt">${pl().av}</span>${pl().name}</span>
+  </div>
+  <div class="wrap">
+    <div class="goalbar"><span class="ge">${g.e}</span><div class="gt"><b>המטרה: ${g.n} · ${sh(g.c)}</b><small>יש לך ${sh(tot)} (כיס + חיסכון) · ${pct}%</small><div class="bar"><i style="width:${pct}%"></i></div></div><button class="b g" ${tot>=g.c?'':'disabled'} onclick="buyGoal()">קונים את המטרה! 🎉</button></div>
+    <div class="town">
+      <button class="loc" onclick="vSuper()"><span class="cost">-10 ⚡</span><span class="le">🛒</span><b>הסופר</b><small>אוכל לערב — זול ומשתלם</small></button>
+      <button class="loc" onclick="vMall()"><span class="cost">-10 ⚡</span><span class="le">🏬</span><b>הקניון</b><small>דברים שרוצים (לא חייבים!)</small></button>
+      <button class="loc" onclick="vFood()"><span class="cost">-5 ⚡</span><span class="le">🍕</span><b>המזנון</b><small>אוכל מיד — נוח אבל יקר</small></button>
+      <button class="loc" id="loc-work" onclick="doWork()"><span class="cost">-35 ⚡</span><span class="le">💼</span><b>העבודה</b><small>משמרת אחת ביום: +${sh(S.sets.workPay)}</small></button>
+      <button class="loc" onclick="vPig()"><span class="cost">0 ⚡</span><span class="le">🐷</span><b>קופת החיסכון</b><small>ריבית ${S.sets.interest}% בסוף שבוע</small></button>
+      <button class="loc" onclick="vPark()"><span class="cost">-10 ⚡</span><span class="le">🎡</span><b>הפארק</b><small>לטייל — מי יודע מה יקרה?</small></button>
+      <button class="loc" onclick="vGive()"><span class="cost">0 ⚡</span><span class="le">🎁</span><b>קיר הנתינה</b><small>לתרום למי שצריך</small></button>
+      <button class="loc" onclick="vBag()"><span class="cost">0 ⚡</span><span class="le">🎒</span><b>התיק שלי</b><small>מה קניתי ומה קרה</small></button>
+      <button class="loc" style="border-color:#a7f3d0;background:#ecfdf5" onclick="endDay()"><span class="le">🏠</span><b>הבית — לסיים יום</b><small>אוכלים ערב וישנים</small></button>
+    </div>
+    <div class="card" style="margin-top:18px"><h2><span class="ic">📜</span>מה קרה לאחרונה</h2><div class="evlog">${G.log.slice(0,8).map(x=>`<div class="el"><b>יום ${x.d}:</b> ${x.t}</div>`).join('')||'<div class="el">עוד לא קרה כלום...</div>'}</div></div>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="b s" onclick="quitToMenu()">💾 שמירה ויציאה</button></div>
+  </div>`;
+}
+function quitToMenu(){persist();toast('נשמר! אפשר להמשיך מתוך "כניסת שחקנים"');land()}
+function needEne(n){if(G.ene<n){toast('נגמרה האנרגיה ⚡ — הולכים הביתה לישון!');return true}return false}
+function vSuper(){
+  if(needEne(10))return;G.ene-=10;
+  modal(`<h3><span class="mi">🛒</span>הסופר</h3><p class="msub">אוכל לערב בבית. כל מנה מספיקה לערב אחד — הרבה יותר זול מהמזנון.</p>
+  ${SUPER.map((it,i)=>`<div class="shopit"><span class="si">${it.e}</span><div class="st"><b>${it.n}</b><small>מנה אחת</small></div><span class="pr">${sh(it.c)}</span><button class="b" ${G.bal<it.c?'disabled':''} onclick="buySuper(${i})">קנייה</button></div>`).join('')}
+  <div class="tip">💡 <span>מתכננים מראש: אוכל מהסופר עולה חצי מהמזנון. כדאי לקנות לכמה ימים קדימה!</span></div>
+  <div style="margin-top:14px;text-align:left"><button class="b s" onclick="closeModal()">סגירה</button></div>`);
+}
+function buySuper(i){const it=SUPER[i];if(G.bal<it.c)return;G.ene=Math.max(0,G.ene-0);spend(it.c,'needs','קנית בסופר '+it.e+' '+it.n);G.food++;persist();vSuper();vGame()}
+function vMall(){
+  if(needEne(10))return;G.ene-=10;
+  modal(`<h3><span class="mi">🏬</span>הקניון</h3><p class="msub">פיתויים בכל פינה! כל קנייה כאן היא "רצון" — לא חובה, אבל כיף. שווה לחשוב: כמה זה מרחיק מהמטרה?</p>
+  ${MALL.map((it,i)=>`<div class="shopit"><span class="si">${it.e}</span><div class="st"><b>${it.n}</b><small>רצון 🎈</small></div><span class="pr">${sh(it.c)}</span><button class="b" ${G.bal<it.c?'disabled':''} onclick="buyMall(${i})">קנייה</button></div>`).join('')}
+  <div class="tip">💡 <span>שאלת הזהב: "אני צריך את זה, או רוצה את זה?" רצונות מחכים — המטרה לא.</span></div>
+  <div style="margin-top:14px;text-align:left"><button class="b s" onclick="closeModal()">סגירה</button></div>`);
+}
+function buyMall(i){const it=MALL[i];if(G.bal<it.c)return;spend(it.c,'wants','קנית בקניון '+it.e+' '+it.n);G.inv.push(it.e+' '+it.n);persist();closeModal();vGame();toast(it.e+' '+it.n+' — שלך!')}
+function vFood(){
+  if(needEne(5))return;G.ene-=5;
+  modal(`<h3><span class="mi">🍕</span>המזנון</h3><p class="msub">אוכל מיד, בלי לתכנן — אבל ביוקר. מנה אחת = ערב אחד.</p>
+  <div class="shopit"><span class="si">🍕</span><div class="st"><b>פיצה ושתייה</b><small>מנה אחת</small></div><span class="pr">15 ₪</span><button class="b" ${G.bal<15?'disabled':''} onclick="buyFood(15,'🍕 פיצה ושתייה')">קנייה</button></div>
+  <div class="shopit"><span class="si">🍔</span><div class="st"><b>המבורגר</b><small>מנה אחת</small></div><span class="pr">18 ₪</span><button class="b" ${G.bal<18?'disabled':''} onclick="buyFood(18,'🍔 המבורגר')">קנייה</button></div>
+  <div class="tip">💡 <span>${sh(15)} כאן = שני כריכים בסופר. נוחות עולה כסף!</span></div>
+  <div style="margin-top:14px;text-align:left"><button class="b s" onclick="closeModal()">סגירה</button></div>`);
+}
+function buyFood(c,n){if(G.bal<c)return;spend(c,'needs','אכלת במזנון '+n);G.food++;persist();closeModal();vGame()}
+function doWork(){
+  if(needEne(35))return;
+  if(G.lastWork===G.day){toast('כבר עבדת היום! חוזרים מחר 💼');return}
+  modal(`<h3><span class="mi">💼</span>העבודה</h3><p class="msub">משמרת: מסדרים מדפים, מחלקים עלונים, עוזרים לסבתא עם השקיות. עבודה = הכנסה!</p>
+  <div class="cho"><button class="b g" onclick="workNow()">לעבוד את המשמרת · +${sh(S.sets.workPay)}<small>-35 אנרגיה ⚡</small></button>
+  <button class="b s" onclick="closeModal()">לא היום</button></div>
+  <div class="tip">💡 <span>כסף לא גדל על עצים — מרוויחים אותו בעבודה או חוסכים בחוכמה.</span></div>`);
+}
+function workNow(){G.ene-=35;G.lastWork=G.day;G.stats.worked++;earn(S.sets.workPay,'משמרת בעבודה 💼');closeModal();vGame();toast('כל הכבוד על העבודה! +'+sh(S.sets.workPay))}
+function vPig(){
+  modal(`<h3><span class="mi">🐷</span>קופת החיסכון</h3><p class="msub">כסף בקופה מקבל ריבית של ${S.sets.interest}% בסוף כל שבוע — הוא עובד בשבילך! בקופה עכשיו: <b>${sh(G.pig)}</b> · בכיס: <b>${sh(G.bal)}</b></p>
+  <div class="cho">
+  <button class="b" ${G.bal<10?'disabled':''} onclick="pigIn(10)">להפקיד 10 ₪</button>
+  <button class="b" ${G.bal<25?'disabled':''} onclick="pigIn(25)">להפקיד 25 ₪</button>
+  <button class="b" ${G.bal<=0?'disabled':''} onclick="pigIn(G.bal)">להפקיד הכל (${sh(G.bal)})</button>
+  <button class="b s" ${G.pig<=0?'disabled':''} onclick="pigOut()">למשוך הכל חזרה לכיס</button>
+  <button class="b s" onclick="closeModal()">סגירה</button></div>
+  <div class="tip">💡 <span>הריבית גורמת לחיסכון לגדול לבד. ככל שמפקידים מוקדם יותר — מרוויחים יותר!</span></div>`);
+}
+function pigIn(n){n=Math.min(n,G.bal);if(n<=0)return;G.bal-=n;G.pig+=n;addLog(`🐷 הפקדת לחיסכון ${sh(n)}`);persist();vPig();vGame()}
+function pigOut(){if(G.pig<=0)return;addLog(`🐷 משכת מהחיסכון ${sh(G.pig)}`);G.bal+=G.pig;G.pig=0;persist();closeModal();vGame()}
+function vGive(){
+  modal(`<h3><span class="mi">🎁</span>קיר הנתינה</h3><p class="msub">על הקיר תלויות שוברים למשפחות שצריכות עזרה באוכל. נתינה גם מרגישה טוב וגם חשובה!</p>
+  <div class="cho">
+  ${[5,10,20].map(a=>`<button class="b g" ${G.bal<a?'disabled':''} onclick="give(${a})">לתרום ${sh(a)}</button>`).join('')}
+  <button class="b s" onclick="closeModal()">סגירה</button></div>
+  <div class="tip">💡 <span>בתקציב חכם משאירים מקום גם לנתינה — אפילו סכום קטן עושה שינוי.</span></div>`);
+}
+function give(a){if(G.bal<a)return;spend(a,'donated','תרמת בקיר הנתינה 🎁');persist();closeModal();vGame();toast('תודה על הנתינה! ❤️')}
+function vBag(){
+  modal(`<h3><span class="mi">🎒</span>התיק שלי</h3><p class="msub">${pl().av} ${pl().name} · יום ${G.day}</p>
+  <div class="sumgrid">
+    <div class="sg"><b>${sh(G.stats.earned)}</b><span>הרווחתי</span></div>
+    <div class="sg"><b>${sh(G.stats.needs)}</b><span>הוצאתי על צרכים</span></div>
+    <div class="sg"><b>${sh(G.stats.wants)}</b><span>הוצאתי על רצונות</span></div>
+    <div class="sg"><b>${sh(G.stats.donated)}</b><span>תרמתי</span></div>
+  </div>
+  <p style="font-weight:800;margin:6px 0">הדברים שקניתי:</p>
+  <p>${G.inv.length?G.inv.join(' · '):'עוד לא קניתי כלום — כל הכסף שמור למטרה! 💪'}</p>
+  <div style="margin-top:14px;text-align:left"><button class="b s" onclick="closeModal()">סגירה</button></div>`);
+}
+/* ---------- events (the park) ---------- */
+const EVENTS=[
+ {t:'חבר מציע גלידה ביחד 🍦',a:[['מצטרף — כיף לפעמים!',-12,'wants','קנית גלידה עם חבר 🍦'],['מפספס הפעם — חוסך למטרה',0,null,'ויתרת על גלידה']],tip:'גם כיף נכנס לתקציב — השאלה היא מתי וכמה.'},
+ {t:'מכונת מסטיקים מפתה בכניסה לפארק 🍬',a:[['קונה מסטיק',-4,'wants','קנית מסטיק 🍬'],['עובר ליד בלי לקנות',0,null,'עמדת בפיתוי!']],tip:'הוצאות קטנות מצטברות: 4 ₪ ביום = יותר מ-100 ₪ בחודש!'},
+ {t:'מצאת שטר על המדרכה! 🍀',gain:15,txt:'מצאת כסף ברחוב'},
+ {t:'הכיס של המכנס קרוע ואיבדת קצת כסף 😱',gain:-10,txt:'איבדת כסף דרך חור בכיס'},
+ {t:'באח יקר: פארק המים פתוח היום! 🎫',a:[['נכנס לפארק המים',-40,'wants','יום כיף בפארק המים 🎫'],['נהנה בפארק החינם',0,null,'בחרת בפארק החינם 🌳']],tip:'לפעמים שווה את זה — אם תכננת לזה מראש.'},
+ {t:'מבצע בחנות המשחקים: 1+1 על משחקי קופסה 🎲',a:[['ניצלת את המבצע',-30,'wants','קנית במבצע 1+1 🎲'],['לא צריך — חוסך',0,null,'לא נגררת למבצע']],tip:'מבצע הוא דיל טוב רק אם תכננת לקנות בכלל.'},
+ {t:'סבתא מציעה: עזרה בקניות תמורת תשלום 🧺',a:[['עוזר לסבתא ומרוויח',20,null,'עזרת לסבתא בקניות'],['מסרב — יום פנוי',0,null,'לא עזרת לסבתא']],gainIsEarn:true,tip:'עזרה לאחרים יכולה גם להכניס.'},
+ {t:'האופניים של חבר פנצ׳ר — הוא מבקש כסף לתיקון 🚲',a:[['מלווה לחבר (יחזיר מחר)',-15,null,'הלוית לחבר לתיקון פנצ׳ר'],['לא מלווה',0,null,'סירבת להלוות']],loanBack:15,tip:'מלווים רק סכום שאפשר להסתדר בלעדיו.'},
+ {t:'מוכר ספרים בשוק: ספר בשקל! 📚',a:[['קונה ספר',-1,'wants','קנית ספר בשקל 📚'],['לא הפעם',0,null,'ויתרת על ספר']],tip:'גם קנייה קטנה היא החלטה.'},
+ {t:'מחזירים בקבוקים במכונה ♻️',gain:6,txt:'החזרת בקבוקים וקיבלת פיקדון'},
+ {t:'החבר הכי טוב חוגג יומולדת השבוע 🎂',a:[['קונה מתנה יפה',-25,'wants','קנית מתנה לחבר 🎂'],['מכין כרטיס ברכה בעצמך',0,null,'הכנת כרטיס ברכה בעצמך 🎂']],tip:'מתנה מהלב לא חייבת לעלות הרבה.'},
+ {t:'סדנת ג׳אגלינג בחינם בפארק! 🤹',gain:0,txt:'נהנית בסדנת ג׳אגלינג בחינם',tip:'כיף לא חייב לעלות כסף בכלל.'},
+ {t:'קניית חטיף מהאוטומט בדרך הביתה 🍫',a:[['קונה חטיף',-6,'wants','קנית חטיף 🍫'],['שותה מים וממשיך',0,null,'ויתרת על חטיף']],tip:'אוטומט = נוחות יקרה. חטיף מהבית עולה פחות.'},
+ {t:'יום רע: מכנסיים נקרעו וצריך חדשים 👖',a:[['קונה מכנסיים חדשים',-45,'needs','קנית מכנסיים חדשים 👖'],['מתקן עם אמא בבית (חינם)',0,null,'תפרת את המכנסיים בבית']],tip:'הוצאות פתאום קורות — בשביל זה יש חיסכון!'},
+ {t:'חברים מארגנים מסיבת קולנוע ביתית 🍿',a:[['מביא פופקורן לכולם',-14,'wants','הבאת פופקורן 🍿'],['מביא חטיפים מהבית',0,null,'הבאת חטיפים מהבית 🍿']],tip:'אפשר לקחת חלק גם בלי להוציא הרבה.'},
+ {t:'המורה מחלקת פרס על התמדה! 🏅',gain:12,txt:'קיבלת פרס על התמדה'},
+ {t:'תערוכת חיות מחמד מחפשת מתנדבים 🐕',a:[['מתנדב — מרוויח קצת ועוזר',18,null,'התנדבת בתערוכת חיות 🐕'],['לא מסתדר היום',0,null,'לא התנדבת']],gainIsEarn:true,tip:'התנדבות נותנת ניסיון, קשרים — ולפעמים גם הכנסה.'},
+ {t:'יריד שוק יד שנייה בכיכר 🧺',a:[['קונה משחק יד שנייה במחצית המחיר',-15,'wants','קנית משחק יד שנייה 🧺'],['מסתכל בלבד',0,null,'הסתכלת ולא קנית']],tip:'יד שנייה: אותו דבר, חצי מחיר.'},
+ {t:'גשם פתאומי — צריך מטרייה ☔',a:[['קונה מטרייה',-20,'needs','קנית מטרייה ☔'],['מחכה שהגשם יעבור',0,null,'חיכית שהגשם יעבור ☔']],tip:'הוצאות לא מתוכננות הן חלק מהחיים.'},
+ {t:'דוכן לימונדה של ילדים מחפש שותף 🍋',a:[['משקיע 20 ₪ בדוכן',-20,null,'השקעת בדוכן לימונדה 🍋'],['לא מסתכן',0,null,'לא השקעת בדוכן']],invest:40,tip:'השקעה יכולה להרוויח — וגם להפסיד.'},
+];
+function vPark(){
+  if(needEne(10))return;G.ene-=10;
+  const used=G.usedEv||(G.usedEv=[]);
+  let pool=EVENTS.map((e,i)=>i).filter(i=>!used.includes(i));
+  if(!pool.length){G.usedEv=[];pool=EVENTS.map((e,i)=>i)}
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  used.push(idx);
+  const ev=EVENTS[idx];
+  persist();
+  if(ev.a){
+    modal(`<h3><span class="mi">🎡</span>הפארק</h3><p class="msub">${ev.t}</p>
+    <div class="cho">${ev.a.map((o,i)=>`<button class="b" ${(o[1]<0&&G.bal<-o[1])?'disabled':''} onclick="evChoice(${idx},${i})">${o[0]}${o[1]!==0?`<small>${o[1]>0?'+'+sh(o[1]):sh(o[1])}</small>`:''}</button>`).join('')}</div>`);
+  }else{
+    evResolve(idx,null);
+  }
+}
+function evChoice(idx,i){
+  const ev=EVENTS[idx],o=ev.a[i];
+  evApply(ev,o[1],o[2],o[3],ev.tip);
+}
+function evResolve(idx){
+  const ev=EVENTS[idx];
+  evApply(ev,ev.gain||0,null,ev.txt,ev.tip);
+}
+function evApply(ev,delta,kind,log,tip){
+  let extra='';
+  if(ev.loanBack){extra=` מחר החבר יחזיר לך ${sh(ev.loanBack)}!`;G.loans=G.loans||[];G.loans.push({day:G.day+1,amt:ev.loanBack})}
+  if(ev.invest){extra=` התוצאה תתברר מחר...`;G.loans=G.loans||[];G.loans.push({day:G.day+1,amt:ev.invest,inv:true})}
+  if(delta<0){spend(-delta,kind||'wants',log)}
+  else if(delta>0){
+    if(ev.gainIsEarn||!kind){earn(delta,log)}
+    else{earn(delta,log)}
+  }else{addLog('🎡 '+log)}
+  persist();
+  modal(`<h3><span class="mi">🎡</span>הפארק</h3><p class="msub">${log}.${extra}</p>
+  <p style="font-size:24px;margin:4px 0 14px">${delta>0?'💰 +'+sh(delta):delta<0?'💸 '+sh(delta):'😊 בלי הוצאות'}</p>
+  <div class="cho"><button class="b p" onclick="closeModal();vGame()">חזרה לעיירה</button></div>
+  ${tip?`<div class="tip">💡 <span>${tip}</span></div>`:''}`);
+}
+/* ---------- end of day / week ---------- */
+function endDay(){
+  const dinner=[];
+  let fed=false;
+  if(G.food>0){
+    G.food--;G.stats.foodUsed++;fed=true;dinner.push('אכלת ארוחת ערב מהסופר 🥪');
+  }else{
+    const m=SUPER[0].p;
+    if(G.bal>=m){spend(m,'needs','קנית ארוחת ערב במזנון');dinner.push(`לא היה אוכל בבית — ארוחת ערב במזנון עלתה ${sh(m)} 🍕`);fed=true}
+    else{dinner.push('לא היה כסף לאוכל בכלל... יום קשה 😟');G.stats.hungry=(G.stats.hungry||0)+1}
+  }
+  // loans due
+  (G.loans||[]).filter(l=>l.day<=G.day).forEach(l=>{
+    if(l.inv){earn(l.amt,'הדוכן הצליח! ההשקעה החזירה רווח 🍋');dinner.push(`🍋 דוכן הלימונדה הצליח — קיבלת ${sh(l.amt)}!`)}
+    else{earn(l.amt,'החבר החזיר את ההלוואה');dinner.push(`🚲 החבר החזיר לך ${sh(l.amt)}`)}
+  });
+  G.loans=(G.loans||[]).filter(l=>l.day>G.day);
+  G.day++;
+  G.ene=100;
+  G.lastWork=0;
+  const isWeekEnd=((G.day-1)%DAYS_PER_WEEK)===0;
+  if(isWeekEnd){
+    // new week: allowance + interest
+    const wk=Math.ceil(G.day/DAYS_PER_WEEK);
+    const intr=Math.round(G.pig*S.sets.interest/100);
+    if(intr>0){earn(intr,'ריבית על החיסכון בסוף שבוע '+(wk-1)+' 🐷')}
+    if(wk<=S.sets.weeks){earn(S.sets.allowance,'דמי כיס לשבוע '+wk)}
+    persist();
+    if(wk>S.sets.weeks){finishGame();return}
+    modal(`<h3><span class="mi">📅</span>סוף שבוע ${wk-1}</h3><p class="msub">שבוע חדש מתחיל! קיבלת דמי כיס: <b>${sh(S.sets.allowance)}</b>${intr>0?` · ריבית על החיסכון: <b>+${sh(intr)}</b> 🐷`:''}</p>
+    <div class="tip">💡 <span>${dinner.join('. ')}</span></div>
+    <div class="cho"><button class="b p" onclick="closeModal();vGame()">קדימה, שבוע ${wk}!</button></div>`);
+  }else{
+    persist();
+    modal(`<h3><span class="mi">🏠</span>יום ${G.day-1} הסתיים</h3><p class="msub">${dinner.join('. ')}</p>
+    <p>האנרגיה התמלאה מחדש ⚡ · מחר יום ${G.day}.</p>
+    <div class="cho"><button class="b p" onclick="closeModal();vGame()">בוקר טוב!</button></div>`);
+  }
+  vGame();
+}
+/* ---------- goal + finish ---------- */
+function buyGoal(){
+  const cost=goal().c;
+  if(G.bal<cost)return;
+  modal(`<h3><span class="mi">🎯</span>רגע האמת!</h3><p class="msub">לקנות את ${goal().e} ${goal().n} ב-${sh(cost)}? חסכת בשביל זה ${S.sets.weeks} שבועות שלמים!</p>
+  <div class="cho"><button class="b g" onclick="confirmBuy()">כן! קונה! 🎉</button><button class="b s" onclick="closeModal()">רגע, עוד לא</button></div>`);
+}
+function confirmBuy(){
+  const cost=goal().c;
+  if(G.bal<cost){
+    const need=cost-G.bal;
+    if(G.pig<need){toast('חסר כסף');return}
+    G.pig-=need;G.bal+=need;addLog(`🐷 משכת מהחיסכון ${sh(need)} לקניית המטרה`);
+  }
+  spend(cost,'goal','קנית את המטרה! '+goal().e+' '+goal().n);
+  G.won=true;G.wonAt=G.day;persist();
+  finishGame();
+}
+function finishGame(){
+  const total=G.stats.earned,saved=G.pig+(G.won?goal().c:0);
+  const daysPlayed=G.day-1,totalDays=S.sets.weeks*DAYS_PER_WEEK;
+  // stars
+  let stars=1;
+  if(G.won)stars++;
+  if(G.pig>0||G.stats.donated>0)stars++;
+  const saveRate=total>0?Math.round(100*(G.pig+(G.won?goal().c:0))/total):0;
+  const tips=[];
+  if(!G.won)tips.push('לא הספקת לקנות את המטרה הפעם — נסה לחסוך יותר מוקדם יותר.');
+  if(G.stats.hungry)tips.push('היו ימים בלי אוכל — קנה אוכל מראש בסופר, זה גם זול יותר!');
+  if(G.stats.wants>G.stats.needs&&G.stats.wants>0)tips.push('הוצאת על רצונות יותר מאשר על צרכים — שווה לאזן.');
+  if(G.pig===0&&S.sets.interest>0)tips.push('לא ניצלת את קופת החיסכון — ריבית היא כסף בחינם!');
+  if(G.stats.donated>0)tips.push('כל הכבוד על הנתינה! ❤️');
+  if(G.stats.worked>=4)tips.push('עובד חרוץ! ההכנסה מהעבודה עזרה מאוד.');
+  if(!tips.length)tips.push('תקציב מושלם — כל הכבוד! 🌟');
+  const p=pl();
+  p.results=p.results||[];
+  const res={date:new Date().toLocaleDateString('he-IL'),days:daysPlayed,won:G.won,stars,earned:G.stats.earned,needs:G.stats.needs,wants:G.stats.wants,donated:G.stats.donated,saved:G.pig,worked:G.stats.worked,goal:{e:goal().e,n:goal().n,c:goal().c}};
+  p.results.push(res);
+  const keepPlaying=G.won&&G.day<=totalDays;
+  if(!keepPlaying){G.finished=true}
+  persist();
+  const starStr='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  modal(`<h3><span class="mi">${G.won?'🏆':'🏁'}</span>${G.won?'השגת את המטרה!':'הסימולציה הסתיימה'}</h3>
+  <p class="msub">${p.av} ${p.name} · ${daysPlayed} ימים · ${G.won?'קנית את '+goal().e+' '+goal().n+'! 🎉':'המטרה הפעם: '+goal().e+' '+goal().n}</p>
+  <p style="font-size:34px;letter-spacing:4px;margin:6px 0">${starStr}</p>
+  <div class="sumgrid">
+    <div class="sg"><b>${sh(G.stats.earned)}</b><span>הכנסות</span></div>
+    <div class="sg"><b>${sh(G.stats.needs)}</b><span>צרכים</span></div>
+    <div class="sg"><b>${sh(G.stats.wants)}</b><span>רצונות</span></div>
+    <div class="sg"><b>${sh(G.stats.donated)}</b><span>נתינה</span></div>
+    <div class="sg"><b>${sh(G.pig)}</b><span>בחיסכון</span></div>
+    <div class="sg"><b>${G.stats.worked}</b><span>משמרות עבודה</span></div>
+  </div>
+  <div class="tip">💡 <span>${tips.join('<br>')}</span></div>
+  <div class="cho">
+    ${keepPlaying?'<button class="b g" onclick="closeModal();vGame()">ממשיך לשחק עד סוף התקופה 🎮</button>':''}
+    <button class="b p" onclick="closeModal();land()">חזרה למסך הראשי</button>
+  </div>`);
+  vGame();
+}
+/* ---------- teacher dashboard ---------- */
+function vTeacher(){
+  const s=S.sets;
+  const allRes=[];
+  S.players.forEach(p=>(p.results||[]).forEach(r=>allRes.push({name:p.name,av:p.av,...r})));
+  document.getElementById('app').innerHTML=`<div class="wrap">
+  <div class="tbar noprint"><h2>👩‍🏫 מסך מורה — עולם התקציב</h2>
+    <div class="tact">
+      <button class="b s" onclick="land()">🏠 למסך הראשי</button>
+      <button class="b s" onclick="exportCSV()">⬇️ ייצוא CSV</button>
+      <button class="b s" onclick="window.print()">🖨️ הדפסה</button>
+      <button class="b d" onclick="resetAll()">🗑️ איפוס הכל</button>
+    </div></div>
+  <div class="tgrid">
+  <div class="tcard noprint"><h3>⚙️ הגדרות המשחק</h3>
+    <div class="frow"><label>דמי כיס שבועיים (₪)</label><input type="number" id="fAllow" value="${s.allowance}" min="0"></div>
+    <div class="frow"><label>סכום פתיחה (₪)</label><input type="number" id="fStart" value="${s.start}" min="0"></div>
+    <div class="frow"><label>מספר שבועות</label><input type="number" id="fWeeks" value="${s.weeks}" min="1" max="12"></div>
+    <div class="frow"><label>ריבית שבועית על חיסכון (%)</label><input type="number" id="fInt" value="${s.interest}" min="0" max="50"></div>
+    <div class="frow"><label>שכר משמרת (₪)</label><input type="number" id="fPay" value="${s.workPay}" min="0"></div>
+    <button class="b p" onclick="saveSets()">💾 שמירת הגדרות</button>
+    <p style="font-size:13px;color:#5a6172;margin-top:8px">ההגדרות יחולו על משחקים חדשים ועל דמי הכיס של השבוע הבא במשחקים פעילים.</p>
+  </div>
+  <div class="tcard noprint"><h3>🎯 מטרות לחיסכון</h3>
+    <div id="goalList">${S.goals.map((g,i)=>`<div class="shopit"><span class="si">${g.e}</span><div class="st"><b>${g.n}</b></div><span class="pr">${sh(g.c)}</span><button class="b d" onclick="delGoal(${i})">✕</button></div>`).join('')}</div>
+    <div class="frow" style="margin-top:10px"><input id="gE" placeholder="אימוג׳י" style="max-width:70px"><input id="gN" placeholder="שם המטרה"><input id="gC" type="number" placeholder="מחיר" style="max-width:90px"></div>
+    <button class="b s" onclick="addGoal()">➕ הוספת מטרה</button>
+  </div>
+  </div>
+  <div class="tcard" style="margin-top:14px"><h3>📊 תוצאות התלמידים (${allRes.length})</h3>
+    ${allRes.length?`<table class="rtab"><thead><tr><th>תלמיד/ה</th><th>תאריך</th><th>ימים</th><th>מטרה</th><th>הצליח</th><th>⭐</th><th>הכנסות</th><th>צרכים</th><th>רצונות</th><th>נתינה</th><th>חיסכון</th><th>משמרות</th></tr></thead><tbody>
+    ${allRes.map(r=>`<tr><td>${r.av} ${r.name}</td><td>${r.date}</td><td>${r.days}</td><td>${goalOf(r.goal).e} ${goalOf(r.goal).n}</td><td>${r.won?'✅':'❌'}</td><td>${'⭐'.repeat(r.stars)}</td><td>${sh(r.earned)}</td><td>${sh(r.needs)}</td><td>${sh(r.wants)}</td><td>${sh(r.donated)}</td><td>${sh(r.saved)}</td><td>${r.worked}</td></tr>`).join('')}
+    </tbody></table>`:'<p style="color:#5a6172">עוד אין תוצאות — כשתלמידים יסיימו משחק, התוצאות יופיעו כאן אוטומטית (באותו מחשב/דפדפן).</p>'}
+  </div>
+  <div class="tcard noprint" style="margin-top:14px"><h3>ℹ️ איך משתמשים בכיתה</h3>
+    <p>התלמידים נכנסים דרך "כניסת שחקנים", בוחרים שם, דמות ומטרת חיסכון — ומשחקים. ההתקדמות נשמרת אוטומטית בדפדפן של אותו מחשב (localStorage), בדיוק כמו הבנק הכיתתי. לכיתה משותפת: כל תלמיד משחק במחשב/טאבלט שלו, והמורה רואה את התוצאות באותו דפדפן. כיתות ה׳–ט׳ · 6 ימי משחק בשבוע · ${s.weeks} שבועות.</p>
+  </div>
+  </div>`;
+  window.scrollTo(0,0);
+}
+function goalOf(g){if(g&&typeof g==='object')return g;return S.goals[g]||S.goals[0]}
+function saveSets(){
+  const v=id=>Math.max(0,parseInt(document.getElementById(id).value)||0);
+  S.sets.allowance=v('fAllow');S.sets.start=v('fStart');
+  S.sets.weeks=Math.min(12,Math.max(1,v('fWeeks')));S.sets.interest=Math.min(50,v('fInt'));S.sets.workPay=v('fPay');
+  persist();toast('ההגדרות נשמרו ✅');vTeacher();
+}
+function addGoal(){
+  const e=document.getElementById('gE').value.trim()||'🎯';
+  const n=document.getElementById('gN').value.trim();
+  const c=parseInt(document.getElementById('gC').value)||0;
+  if(!n||c<=0){toast('חסר שם או מחיר');return}
+  S.goals.push({e,n,c});persist();vTeacher();
+}
+function delGoal(i){
+  if(S.goals.length<=1){toast('חייבת להישאר לפחות מטרה אחת');return}
+  S.goals.splice(i,1);persist();vTeacher();
+}
+function exportCSV(){
+  const rows=[['name','date','days','goal','won','stars','earned','needs','wants','donated','saved','worked']];
+  S.players.forEach(p=>(p.results||[]).forEach(r=>rows.push([p.name,r.date,r.days,goalOf(r.goal).n,r.won?'yes':'no',r.stars,r.earned,r.needs,r.wants,r.donated,r.saved,r.worked])));
+  const csv='﻿'+rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='budget-world-results.csv';a.click();
+}
+function resetAll(){
+  modal(`<h3><span class="mi">🗑️</span>איפוס כל הנתונים?</h3><p class="msub">כל השחקנים, המשחקים והתוצאות יימחקו לצמיתות. ההגדרות יחזרו לברירת המחדל. אין דרך חזרה!</p>
+  <div class="cho"><button class="b d" onclick="doReset()">כן, לאפס הכל</button><button class="b s" onclick="closeModal()">ביטול</button></div>`);
+}
+function doReset(){localStorage.removeItem(K);location.reload()}
+land();
+</script>
+<div id="sitefoot">גשר למורה · חינוך פיננסי · עולם התקציב — סימולציית תקציב לכיתות ה׳–ט׳ · ההתקדמות נשמרת בדפדפן זה בלבד · <a href="/fin-ed/games/" style="color:inherit">חזרה למשחקים</a></div>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex">
 <style>
 :root{--navy:#1F3C70;--gold:#F2B33D;--bg:#EEF2F7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Heebo,'Noto Sans Hebrew',Arial,sans-serif;color:#1b2a41}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Heebo,'Noto Sans Hebrew',Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";color:#1b2a41}
 header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}
 header img{height:36px;background:#fff;border-radius:8px;padding:3px}header h1{font-size:19px;margin:0}header small{opacity:.85;display:block;font-size:13px}
 main{max-width:760px;margin:0 auto;padding:12px}
@@ -43,4 +43,31 @@ document.getElementById('tabs').addEventListener('click',function(e){var b=e.tar
 document.getElementById('reset').onclick=function(){build();pal()};
 document.getElementById('solve').onclick=function(){document.querySelectorAll('#svg polygon').forEach(function(p){fill(p)});upd()};
 tabs();pal();build();
-</script></body></html>
+</script><script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body></html>

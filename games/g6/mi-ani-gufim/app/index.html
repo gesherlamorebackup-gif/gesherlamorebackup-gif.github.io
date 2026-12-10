@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מי אני? גופים ופאונים | גשר למורה</title>
+<style>
+:root{
+  --bg:#f0f6fb; --card:#ffffff; --ink:#12303f; --muted:#5b7a8c;
+  --brand:#0e7490; --brand-dark:#155e75; --accent:#f59e0b; --good:#16a34a; --bad:#dc2626;
+  --prism:#0e7490; --prism-l:#a5f3fc; --pyr:#b45309; --pyr-l:#fde68a; --round:#6d28d9; --round-l:#ddd6fe;
+  --fs:1rem; --radius:18px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{font-size:16px}
+body{
+  font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  background:var(--bg); color:var(--ink); font-size:var(--fs);
+  min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  line-height:1.55;
+}
+body.big{font-size:1.15rem}
+body.contrast{--bg:#ffffff; --ink:#000000; --muted:#222222; --brand:#004c5f; --card:#ffffff}
+header{
+  width:100%; background:linear-gradient(135deg,#155e75,#0e7490);
+  color:#fff; padding:14px 16px; text-align:center; position:relative;
+}
+header h1{font-size:1.45rem; letter-spacing:.5px}
+header p{font-size:.85rem; opacity:.9}
+.tools{position:absolute; top:10px; inset-inline-start:10px; display:flex; gap:6px}
+.tools button{
+  background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.4);
+  border-radius:10px; padding:4px 9px; font-size:.8rem; cursor:pointer;
+}
+.tools button:hover{background:rgba(255,255,255,.3)}
+main{width:100%; max-width:760px; padding:16px 14px 30px; flex:1}
+.screen{display:none}
+.screen.on{display:block}
+.panel{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 2px 10px rgba(18,48,63,.08); margin-bottom:14px}
+h2{font-size:1.15rem; margin-bottom:8px; color:var(--brand-dark)}
+.sub{color:var(--muted); font-size:.9rem; margin-bottom:14px}
+fieldset{border:none; margin-bottom:14px}
+legend{font-weight:700; margin-bottom:6px; font-size:.95rem}
+.choices{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  border:2px solid var(--brand); background:#fff; color:var(--brand-dark);
+  border-radius:999px; padding:7px 16px; font-size:.95rem; cursor:pointer; font-family:inherit;
+}
+.chip small{display:block; font-size:.72rem; color:var(--muted); font-weight:400}
+.chip[aria-pressed="true"]{background:var(--brand); color:#fff}
+.chip[aria-pressed="true"] small{color:#e0f2fe}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+input[type=text]{
+  font-family:inherit; font-size:1rem; padding:8px 12px; border-radius:12px;
+  border:2px solid #cbd5e1; width:100%; max-width:260px; margin:4px 0;
+}
+input[type=text]:focus{border-color:var(--brand); outline:none}
+.pname{display:none}
+.pname.show{display:block}
+.cta{
+  display:block; width:100%; border:none; border-radius:14px; cursor:pointer;
+  background:var(--accent); color:#3b2503; font-weight:800; font-size:1.1rem;
+  padding:13px; margin-top:6px; font-family:inherit; box-shadow:0 3px 0 #b45309;
+}
+.cta:active{transform:translateY(2px); box-shadow:none}
+.ghost{
+  background:none; border:2px solid var(--brand); color:var(--brand-dark);
+  border-radius:12px; padding:9px 16px; font-size:.95rem; cursor:pointer; font-family:inherit;
+}
+.linkbtn{background:none;border:none;color:var(--brand-dark);text-decoration:underline;cursor:pointer;font-size:.9rem;font-family:inherit}
+.howto li{margin-bottom:6px}
+.howto{padding-inline-start:20px; margin-bottom:10px}
+.minicard{display:inline-block; width:.78em; height:1.05em; border:2.5px solid var(--brand-dark);
+  border-radius:3px; background:linear-gradient(135deg,#fff 60%,#bae6fd); vertical-align:-2px; margin-inline-end:2px}
+.player .cards{letter-spacing:0}
+
+</style>
+<style>
+/* scoreboard + progress */
+.scoreboard{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+.player{
+  flex:1; min-width:100px; background:var(--card); border-radius:14px; padding:8px 10px;
+  text-align:center; box-shadow:0 1px 5px rgba(18,48,63,.08); border:3px solid transparent;
+}
+.player.turn{border-color:var(--accent); box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.player .nm{font-weight:800; font-size:.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.player .cards{font-size:1.15rem; letter-spacing:2px; min-height:1.6em}
+.progress{height:10px; background:#dbe7ef; border-radius:99px; overflow:hidden; margin-bottom:4px}
+.progress>div{height:100%; background:var(--brand); width:0; transition:width .3s}
+.ptext{font-size:.8rem; color:var(--muted); text-align:center; margin-bottom:12px}
+/* riddle */
+.riddle{
+  background:linear-gradient(135deg,#ecfeff,#f0f9ff); border:2px dashed var(--brand);
+  border-radius:var(--radius); padding:16px; text-align:center; margin-bottom:14px;
+}
+.riddle .q{font-size:1.12rem; font-weight:700; margin-bottom:10px}
+.riddle .hint{display:none; font-size:.9rem; color:var(--brand-dark); background:#fff;
+  border-radius:10px; padding:6px 10px; margin-top:8px}
+.riddle .hint.show{display:block}
+.iconbtn{
+  border:2px solid var(--brand); background:#fff; border-radius:50%; width:42px; height:42px;
+  font-size:1.1rem; cursor:pointer; margin:0 4px;
+}
+.iconbtn:hover{background:#e0f2fe}
+.iconbtn{color:var(--brand-dark)}
+.iconbtn svg{vertical-align:middle}
+.tools button svg{vertical-align:middle}
+.howto svg{width:16px;height:16px;vertical-align:-3px}
+.steplabel{text-align:center; font-weight:800; color:var(--brand-dark); margin-bottom:10px; font-size:1.02rem}
+/* options */
+.opgrid{display:grid; gap:10px; margin-bottom:8px}
+.opgrid.p3{grid-template-columns:repeat(3,1fr)}
+.opgrid.p6{grid-template-columns:repeat(3,1fr)}
+.opgrid.p14{grid-template-columns:repeat(4,1fr)}
+.opgrid.names{grid-template-columns:repeat(2,1fr)}
+.opgrid.names.n3{grid-template-columns:repeat(3,1fr)}
+.op{
+  border:2px solid #cbd5e1; background:#fff; border-radius:14px; cursor:pointer;
+  padding:10px 6px; text-align:center; font-family:inherit; font-size:.92rem; font-weight:700;
+  color:var(--ink); transition:transform .12s;
+}
+.op:hover:not(:disabled){transform:scale(1.04); border-color:var(--brand)}
+.op:disabled{cursor:default}
+.op svg{width:100%; height:auto; max-height:86px}
+.op.right{border-color:var(--good); background:#dcfce7; animation:pop .35s}
+.op.wrong{border-color:var(--bad); background:#fee2e2; animation:shake .3s; opacity:.55}
+.op.dim{opacity:.45}
+@keyframes pop{50%{transform:scale(1.1)}}
+@keyframes shake{25%{transform:translateX(5px)} 75%{transform:translateX(-5px)}}
+/* feedback */
+.feedback{display:none; text-align:center; padding:14px; border-radius:var(--radius); margin-bottom:12px}
+.feedback.show{display:block}
+.feedback.good{background:#dcfce7; border:2px solid var(--good)}
+.feedback.mid{background:#fef9c3; border:2px solid #ca8a04}
+.feedback .big{font-size:1.25rem; font-weight:800; margin-bottom:4px}
+.feedback .cardgain{font-size:1.6rem; animation:pop .5s}
+/* learn */
+.fam{font-weight:800; color:var(--brand-dark); margin:14px 0 4px; font-size:1.02rem}
+.famnote{color:var(--muted); font-size:.85rem; margin-bottom:10px}
+.learngrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.lcard{
+  background:var(--card); border-radius:14px; padding:10px; text-align:center;
+  box-shadow:0 1px 5px rgba(18,48,63,.08); border:2px solid transparent;
+}
+.lcard svg{width:100%; height:auto; max-height:96px}
+.lcard .n{font-weight:800; margin-top:4px}
+.lcard .f{font-size:.78rem; color:var(--muted)}
+/* end */
+.podium{text-align:center}
+.podium .trophy{font-size:3rem}
+.endrow{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0}
+.endcard{background:var(--card); border-radius:14px; padding:12px 18px; min-width:110px; box-shadow:0 1px 5px rgba(18,48,63,.08)}
+.endcard .c{font-size:1.5rem}
+footer{width:100%; text-align:center; padding:14px; color:var(--muted); font-size:.8rem}
+footer a{color:var(--brand-dark)}
+@media (max-width:560px){
+  header h1{font-size:1.2rem}
+  .opgrid.p14{grid-template-columns:repeat(3,1fr)}
+  .opgrid.names,.opgrid.names.n3{grid-template-columns:repeat(2,1fr)}
+  .op svg{max-height:70px}
+  .riddle .q{font-size:1.02rem}
+  .choices{gap:6px}
+  .chip{padding:6px 12px; font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="tools">
+    <button id="tFont" title="הגדלת טקסט">א+</button>
+    <button id="tContrast" title="ניגודיות גבוהה" aria-label="ניגודיות גבוהה"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2a10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <h1>מי אני? גופים ופאונים</h1>
+  <p>משחק חידות בגאומטריה · כיתה ו׳ · גשר למורה</p>
+</header>
+<main>
+
+<section id="sSetup" class="screen on">
+  <div class="panel">
+    <h2>הכנה למשחק</h2>
+    <p class="sub">קוראים חידה, מוצאים את הגוף ואת שמו, ואוספים קלפים. מי שאסף הכי הרבה קלפים – מנצח.</p>
+    <fieldset>
+      <legend>מי משחק?</legend>
+      <div class="choices" id="cPlayers">
+        <button class="chip" data-v="1" aria-pressed="true">לבד</button>
+        <button class="chip" data-v="2" aria-pressed="false">בזוג</button>
+        <button class="chip" data-v="3" aria-pressed="false">בשלישייה</button>
+      </div>
+      <div style="margin-top:8px">
+        <input type="text" class="pname show" id="nm0" maxlength="12" placeholder="שם שחקן 1">
+        <input type="text" class="pname" id="nm1" maxlength="12" placeholder="שם שחקן 2">
+        <input type="text" class="pname" id="nm2" maxlength="12" placeholder="שם שחקן 3">
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>רמת קושי</legend>
+      <div class="choices" id="cDiff">
+        <button class="chip" data-v="3" aria-pressed="true">קלה<small>3 ציורים לבחירה</small></button>
+        <button class="chip" data-v="6" aria-pressed="false">בינונית<small>6 ציורים לבחירה</small></button>
+        <button class="chip" data-v="14" aria-pressed="false">אלופים<small>כל 14 הגופים</small></button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>אורך המשחק</legend>
+      <div class="choices" id="cLen">
+        <button class="chip" data-v="8" aria-pressed="false">קצר<small>8 חידות</small></button>
+        <button class="chip" data-v="16" aria-pressed="true">מלא<small>16 חידות</small></button>
+      </div>
+    </fieldset>
+    <button class="cta" id="btnStart">מתחילים לשחק!</button>
+  </div>
+  <div class="panel">
+    <h2>איך משחקים?</h2>
+    <ol class="howto">
+      <li>קוראים את החידה. אפשר גם להקשיב לה (<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.6a4.4 4.4 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>) ולבקש רמז (<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.3 2.2h4.6c.2-.8.6-1.6 1.3-2.2A6 6 0 0 0 12 3z"/><path d="M9.6 18.2h4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M10.6 21h2.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>).</li>
+      <li>בוחרים את הגוף המתאים מבין הציורים.</li>
+      <li>בוחרים את שם הגוף.</li>
+    </ol>
+    <p class="sub">תשובה נכונה בניסיון הראשון (ציור וגם שם) מזכה בקלף</p>
+    <button class="ghost" id="btnLearn">הכירו את 14 הגופים</button>
+  </div>
+</section>
+
+<section id="sLearn" class="screen">
+  <div class="panel">
+    <h2>הכירו את הגופים</h2>
+    <p class="sub">לכל גוף רשומים מספר הקודקודים, המקצועות והפאות. טיפ: בפאון, קודקודים − מקצועות + פאות = 2 תמיד!</p>
+    <div id="learnList"></div>
+    <button class="ghost" id="btnBackHome" style="margin-top:14px">חזרה למסך הפתיחה</button>
+  </div>
+</section>
+
+<section id="sGame" class="screen">
+  <div class="scoreboard" id="scoreboard"></div>
+  <div class="progress"><div id="pbar"></div></div>
+  <p class="ptext" id="ptext"></p>
+  <div class="riddle">
+    <p class="q" id="riddleText"></p>
+    <button class="iconbtn" id="btnHear" title="הקשיבו לחידה" aria-label="הקשיבו לחידה"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.6a4.4 4.4 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.2 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="iconbtn" id="btnHint" title="רמז" aria-label="רמז"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.3 2.2h4.6c.2-.8.6-1.6 1.3-2.2A6 6 0 0 0 12 3z"/><path d="M9.6 18.2h4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M10.6 21h2.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></button>
+    <p class="hint" id="hintText"></p>
+  </div>
+  <p class="steplabel" id="stepLabel"></p>
+  <div class="opgrid" id="opGrid"></div>
+  <div class="feedback" id="feedback"></div>
+</section>
+
+<section id="sEnd" class="screen">
+  <div class="panel podium">
+    <div class="trophy"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/><path d="M7 5H4a3 3 0 0 0 3 5" fill="none" stroke="#b45309" stroke-width="1.6"/><path d="M17 5h3a3 3 0 0 1-3 5" fill="none" stroke="#b45309" stroke-width="1.6"/><path d="M12 14v3" stroke="#b45309" stroke-width="1.6"/><path d="M8.5 20h7l-1-3h-5z" fill="#fbbf24" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <h2 id="endTitle"></h2>
+    <p class="sub" id="endSub"></p>
+    <div class="endrow" id="endRow"></div>
+    <button class="cta" id="btnAgain">עוד משחק!</button>
+    <button class="ghost" id="btnHome" style="margin-top:10px">למסך הפתיחה</button>
+  </div>
+</section>
+
+</main>
+<footer>
+  משחק מקורי של <a href="https://gesherlamorebackup-gif.github.io/">גשר למורה</a> · חינם, בלי הרשמה ובלי איסוף מידע · עובד גם בטלפון
+</footer>
+<script>
+"use strict";
+/* ===== נתוני הגופים ===== */
+const FAM = {prism:"מנסרות", pyramid:"פירמידות", round:"גופים עגולים"};
+const FAMNOTE = {
+  prism:"שני בסיסים זהים משני הצדדים, ופאות מלבניות ביניהם.",
+  pyramid:"בסיס אחד, ופאות משולשות שנפגשות בקודקוד אחד למעלה.",
+  round:"יש להם מעטפת מעוגלת, ולכן הם אינם פאונים."
+};
+const SOLIDS = [
+ {id:"triprism", name:"מנסרה משולשת", fam:"prism", n:3, facts:"6 קודקודים · 9 מקצועות · 5 פאות",
+  hint:"לשני הבסיסים שלה צורת משולש, וביניהם 3 פאות מלבניות.",
+  riddles:[
+   "שני המשולשים שלי עומדים זה מול זה, ושלושה מלבנים מחברים ביניהם. אוהל שטח נראה בדיוק כמוני. מי אני?",
+   "יש לי 5 פאות, 9 מקצועות ו-6 קודקודים. אם תחתכו אותי במאונך לבסיסים – תקבלו מלבן. מי אני?"]},
+ {id:"cube", name:"קובייה", fam:"prism", n:4, cube:true, facts:"8 קודקודים · 12 מקצועות · 6 פאות",
+  hint:"כל 6 הפאות שלה ריבועים שווים בדיוק.",
+  riddles:[
+   "כל שש הפאות שלי ריבועים זהים, וכל המקצועות שלי שווים באורכם. קוביית המשחק היא האחות התאומה שלי. מי אני?",
+   "יש לי 8 קודקודים ו-12 מקצועות שווים. קוביית סוכר היא דוגמה מושלמת אליי. מי אני?"]},
+ {id:"cuboid", name:"תיבה", fam:"prism", n:4, facts:"8 קודקודים · 12 מקצועות · 6 פאות",
+  hint:"כמו קובייה, אבל הפאות שלה מלבנים – לא כולן שוות.",
+  riddles:[
+   "יש לי 6 פאות מלבניות, אבל לא כולן שוות. קופסת הגפרורים וקופסת הנעליים הן מהמשפחה שלי. מי אני?",
+   "כמו קובייה נמתחתי מעט: עדיין 8 קודקודים ו-12 מקצועות, אבל האורך, הרוחב והגובה שלי שונים. מי אני?"]},
+ {id:"pentprism", name:"מנסרה מחומשת", fam:"prism", n:5, facts:"10 קודקודים · 15 מקצועות · 7 פאות",
+  hint:"הבסיסים שלה מחומשים – מצולעים עם 5 צלעות.",
+  riddles:[
+   "הבסיסים שלי הם מצולעים עם חמש צלעות, וביניהם חמישה מלבנים. סך הכול יש לי 7 פאות. מי אני?",
+   "ספרו אותי: 10 קודקודים, 15 מקצועות ו-7 פאות. שני הבסיסים שלי זהים ובעלי 5 קודקודים. מי אני?"]},
+ {id:"hexprism", name:"מנסרה משושה", fam:"prism", n:6, facts:"12 קודקודים · 18 מקצועות · 8 פאות",
+  hint:"הבסיסים שלה משושים – כמו תא בכוורת דבורים.",
+  riddles:[
+   "הבסיסים שלי בצורת משושה, בדיוק כמו התאים בכוורת של הדבורים. יש לי 8 פאות בסך הכול. מי אני?",
+   "12 קודקודים, 18 מקצועות ו-8 פאות. שני בסיסים משושים זהים ושישה מלבנים מסביב. מי אני?"]},
+ {id:"octprism", name:"מנסרה מתומנת", fam:"prism", n:8, facts:"16 קודקודים · 24 מקצועות · 10 פאות",
+  hint:"הבסיסים שלה מתומנים – 8 צלעות, כמו תמרור ״עצור״.",
+  riddles:[
+   "תמרור העצור האדום בצומת הוא בדיוק בצורת הבסיס שלי – מצולע עם 8 צלעות. מי אני?",
+   "יש לי 16 קודקודים, 24 מקצועות ו-10 פאות. שמונה מלבנים מקיפים אותי מסביב. מי אני?"]},
+ {id:"tripyr", name:"פירמידה משולשת", fam:"pyramid", n:3, facts:"4 קודקודים · 6 מקצועות · 4 פאות",
+  hint:"הפאון הקטן ביותר: כל 4 הפאות שלה משולשים.",
+  riddles:[
+   "אני הפאון הקטן ביותר שיש: רק 4 פאות, וכולן משולשים. 4 קודקודים ו-6 מקצועות בלבד. מי אני?",
+   "הבסיס שלי משולש, וגם שלוש הפאות שמסביב משולשות. בגלל שאין לי פאה מלבנית אחת – אני לא מנסרה. מי אני?"]},
+ {id:"sqpyr", name:"פירמידה מרובעת", fam:"pyramid", n:4, facts:"5 קודקודים · 8 מקצועות · 5 פאות",
+  hint:"הבסיס שלה ריבוע, ו-4 פאות משולשות עולות לקודקוד אחד. הפירמידות במצרים!",
+  riddles:[
+   "הפירמידות הגדולות של גיזה במצרים נראות בדיוק כמוני: בסיס ריבועי וארבע פאות משולשות. מי אני?",
+   "יש לי 5 קודקודים: ארבעה בבסיס הריבועי ועוד אחד בראש, ו-8 מקצועות בסך הכול. מי אני?"]},
+ {id:"pentpyr", name:"פירמידה מחומשת", fam:"pyramid", n:5, facts:"6 קודקודים · 10 מקצועות · 6 פאות",
+  hint:"הבסיס שלה מחומש, ו-5 פאות משולשות נפגשות בקודקוד.",
+  riddles:[
+   "הבסיס שלי הוא מצולע עם 5 צלעות, וחמש פאות משולשות מטפסות ממנו אל הקודקוד. מי אני?",
+   "6 קודקודים, 10 מקצועות ו-6 פאות: בסיס מחומש אחד וחמשה משולשים. מי אני?"]},
+ {id:"hexpyr", name:"פירמידה משושה", fam:"pyramid", n:6, facts:"7 קודקודים · 12 מקצועות · 7 פאות",
+  hint:"הבסיס שלה משוש, ו-6 פאות משולשות נפגשות בקודקוד.",
+  riddles:[
+   "על בסיס בצורת משושה אני עומדת, ושש פאות משולשות נפגשות בראש שלי. מי אני?",
+   "7 קודקודים ו-12 מקצועות: שישה קודקודים בבסיס המשושה ועוד קודקוד אחד בפסגה. מי אני?"]},
+ {id:"octpyr", name:"פירמידה מתומנת", fam:"pyramid", n:8, facts:"9 קודקודים · 16 מקצועות · 9 פאות",
+  hint:"הבסיס שלה מתומן – 8 צלעות, ו-8 פאות משולשות.",
+  riddles:[
+   "הבסיס שלי הוא מצולע עם 8 צלעות, ושמונה פאות משולשות יורדות מהקודקוד שלי אליו. מי אני?",
+   "9 קודקודים ו-16 מקצועות: שמונה פאות משולשות ועוד בסיס מתומן אחד. מי אני?"]},
+ {id:"cyl", name:"גליל", fam:"round", n:0, facts:"שני בסיסים עגולים · אין קודקודים",
+  hint:"שני עיגולים זהים מלמעלה ומלמטה, ומעטפת מעוגלת. קופסת שימורים!",
+  riddles:[
+   "שני העיגולים שלי זהים ומקבילים, ואין לי אף קודקוד. קופסת השימורים וגליל הנייר הם חברים שלי. מי אני?",
+   "אני יכול להתגלגל, אבל רק לשני כיוונים. אם תפתחו את המעטפת שלי תקבלו מלבן. מי אני?"]},
+ {id:"cone", name:"חרוט", fam:"round", n:0, facts:"בסיס עגול אחד · קודקוד אחד",
+  hint:"בסיס עגול וקודקוד חד אחד למעלה. גביע גלידה!",
+  riddles:[
+   "גביע הגלידה והכובע של הפקעת יום ההולדת נראים כמוני: עיגול אחד למטה וקודקוד חד למעלה. מי אני?",
+   "יש לי בסיס עגול אחד וקודקוד אחד בלבד. אם תהפכו אותי על הצד – אתגלגל במעגלים. מי אני?"]},
+ {id:"sphere", name:"כדור", fam:"round", n:0, facts:"בלי בסיסים · בלי קודקודים · בלי מקצועות",
+  hint:"עגול לחלוטין מכל כיוון, בלי שום פאה שטוחה.",
+  riddles:[
+   "אין לי פאות, אין לי קודקודים ואין לי מקצועות – ואני מתגלגל לכל כיוון. כדור הכדורגל הוא אח שלי. מי אני?",
+   "מכל נקודה עליי המרחק למרכז שלי שווה. כדור הארץ והתפוז הם כמעט בצורתי. מי אני?"]},
+];
+const byId = {}; SOLIDS.forEach(s=>byId[s.id]=s);
+/* ===== ציורי SVG של הגופים ===== */
+function polyPts(n,cx,cy,r,startDeg){
+  const pts=[];
+  for(let i=0;i<n;i++){
+    const a=(startDeg+i*360/n)*Math.PI/180;
+    pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]);
+  }
+  return pts;
+}
+function ptsStr(pts){return pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");}
+function solidSVG(s){
+  const C={prism:["#0e7490","#a5f3fc","#155e75"],pyramid:["#b45309","#fde68a","#92400e"],round:["#6d28d9","#ddd6fe","#4c1d95"]}[s.fam];
+  const [main,light,dark]=C;
+  let inner="";
+  if(s.fam==="prism"){
+    const n=s.n, r=n===4?27:26;
+    const cx=42, cy=58, ox=16, oy=-17;
+    const front=s.id==="cuboid"? [[20,76],[58,76],[58,48],[20,48]] : polyPts(n,cx,cy,r,-90+180/n);
+    const back=front.map(p=>[p[0]+ox,p[1]+oy]);
+    inner+=`<polygon points="${ptsStr(back)}" fill="${light}" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>`;
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      inner+=`<polygon points="${front[i][0].toFixed(1)},${front[i][1].toFixed(1)} ${front[j][0].toFixed(1)},${front[j][1].toFixed(1)} ${back[j][0].toFixed(1)},${back[j][1].toFixed(1)} ${back[i][0].toFixed(1)},${back[i][1].toFixed(1)}" fill="${i%2? main: dark}" opacity="${i%2? .85:.6}" stroke="${dark}" stroke-width="1.4" stroke-linejoin="round"/>`;
+    }
+    inner+=`<polygon points="${ptsStr(front)}" fill="${main}" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>`;
+  } else if(s.fam==="pyramid"){
+    const n=s.n, r=27, cx=50, cy=64, ax=50, ay=15;
+    const base=polyPts(n,cx,cy,r,-90+180/n);
+    inner+=`<polygon points="${ptsStr(base)}" fill="${light}" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>`;
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      const midY=(base[i][1]+base[j][1])/2;
+      if(midY<=cy+1){
+        inner+=`<polygon points="${ax},${ay} ${base[i][0].toFixed(1)},${base[i][1].toFixed(1)} ${base[j][0].toFixed(1)},${base[j][1].toFixed(1)}" fill="${i%2? main: dark}" opacity="${i%2? .9:.65}" stroke="${dark}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      } else {
+        inner+=`<line x1="${ax}" y1="${ay}" x2="${base[i][0].toFixed(1)}" y2="${base[i][1].toFixed(1)}" stroke="${dark}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      }
+    }
+  } else if(s.id==="cyl"){
+    inner=`<path d="M22 34 v34 a28 10 0 0 0 56 0 v-34" fill="${main}" opacity=".85" stroke="${dark}" stroke-width="2"/>
+      <ellipse cx="50" cy="68" rx="28" ry="10" fill="${dark}" opacity=".55"/>
+      <ellipse cx="50" cy="34" rx="28" ry="10" fill="${light}" stroke="${dark}" stroke-width="2"/>
+      <ellipse cx="50" cy="34" rx="18" ry="6" fill="#fff" opacity=".45"/>`;
+  } else if(s.id==="cone"){
+    inner=`<polygon points="50,14 22,68 78,68" fill="${main}" opacity=".9" stroke="${dark}" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="50,14 50,68 78,68" fill="${dark}" opacity=".35"/>
+      <ellipse cx="50" cy="68" rx="28" ry="10" fill="${light}" stroke="${dark}" stroke-width="2"/>`;
+  } else { /* sphere */
+    inner=`<circle cx="50" cy="50" r="30" fill="${main}" opacity=".9" stroke="${dark}" stroke-width="2"/>
+      <ellipse cx="50" cy="50" rx="30" ry="11" fill="none" stroke="${light}" stroke-width="2.5"/>
+      <ellipse cx="42" cy="40" rx="13" ry="8" fill="#fff" opacity=".4" transform="rotate(-25 42 40)"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${s.name}">${inner}</svg>`;
+}
+/* ===== כלים ===== */
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sample(a,k){return shuffle(a.slice()).slice(0,k);}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0);}
+function speak(t){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t); u.lang="he-IL"; u.rate=.95;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* סרגל נגישות */
+$("tFont").onclick=()=>document.body.classList.toggle("big");
+$("tContrast").onclick=()=>document.body.classList.toggle("contrast");
+/* בחירת אפשרויות במסך הפתיחה */
+function chipGroup(id,def){
+  let val=def;
+  const box=$(id);
+  box.querySelectorAll(".chip").forEach(b=>{
+    b.onclick=()=>{
+      box.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true"); val=+b.dataset.v;
+      if(id==="cPlayers"){for(let i=0;i<3;i++)$("nm"+i).classList.toggle("show",i<val);}
+    };
+  });
+  return ()=>val;
+}
+const getPlayers=chipGroup("cPlayers",1), getDiff=chipGroup("cDiff",3), getLen=chipGroup("cLen",16);
+/* מסך ההיכרות */
+(function buildLearn(){
+  const host=$("learnList");
+  ["prism","pyramid","round"].forEach(f=>{
+    host.insertAdjacentHTML("beforeend",`<p class="fam">${FAM[f]}</p><p class="famnote">${FAMNOTE[f]}</p>`);
+    const g=document.createElement("div"); g.className="learngrid";
+    SOLIDS.filter(s=>s.fam===f).forEach(s=>{
+      g.insertAdjacentHTML("beforeend",
+        `<div class="lcard">${solidSVG(s)}<p class="n">${s.name}</p><p class="f">${s.facts}</p></div>`);
+    });
+    host.appendChild(g);
+  });
+})();
+$("btnLearn").onclick=()=>show("sLearn");
+$("btnBackHome").onclick=()=>show("sSetup");
+/* ===== מצב המשחק ===== */
+let G=null;
+$("btnStart").onclick=()=>{
+  const np=getPlayers();
+  const names=[];
+  for(let i=0;i<np;i++){const v=$("nm"+i).value.trim(); names.push(v||("שחקן "+(i+1)));}
+  const total=getLen(), diff=getDiff();
+  /* בונים חבילת חידות: קודם כל הגופים, אחר כך השלמה אקראית */
+  let deck=shuffle(SOLIDS.slice());
+  if(total<=SOLIDS.length){deck=deck.slice(0,total);}
+  else{deck=deck.concat(sample(SOLIDS,total-SOLIDS.length));}
+  deck=deck.map(s=>({solid:s, riddle:s.riddles[Math.floor(Math.random()*s.riddles.length)]}));
+  G={players:names.map(n=>({name:n,cards:0})), turn:0, i:0, total, diff, deck,
+     firstTry:true, step:1, cur:null, picOpts:[], nameOpts:[]};
+  buildScoreboard(); nextRound(); show("sGame");
+};
+function buildScoreboard(){
+  const sb=$("scoreboard"); sb.innerHTML="";
+  G.players.forEach((p,idx)=>{
+    sb.insertAdjacentHTML("beforeend",
+      `<div class="player" id="pl${idx}"><p class="nm">${p.name}</p><p class="cards" id="pc${idx}"></p></div>`);
+  });
+  updateScore();
+}
+function updateScore(){
+  G.players.forEach((p,idx)=>{
+    $("pc"+idx).innerHTML=p.cards? '<span class="minicard"></span>'.repeat(Math.min(p.cards,10))+(p.cards>10?" +"+(p.cards-10):"") : "—";
+    $("pl"+idx).classList.toggle("turn",idx===G.turn);
+  });
+  $("pbar").style.width=(G.i/G.total*100)+"%";
+  $("ptext").textContent=`חידה ${Math.min(G.i+1,G.total)} מתוך ${G.total} · התור של ${G.players[G.turn].name}`;
+}
+/* ===== זרימת סבב ===== */
+function nextRound(){
+  G.cur=G.deck[G.i]; G.step=1; G.firstTry=true;
+  $("feedback").className="feedback"; $("feedback").innerHTML="";
+  $("hintText").className="hint"; $("hintText").textContent=G.cur.solid.hint;
+  $("riddleText").textContent=G.cur.riddle;
+  updateScore(); renderPicStep();
+}
+/* מועמדים: קודם מאותה משפחה, אחר כך מאחרות */
+function pickDistractors(correct,k){
+  const same=SOLIDS.filter(s=>s.id!==correct.id&&s.fam===correct.fam);
+  const other=SOLIDS.filter(s=>s.id!==correct.id&&s.fam!==correct.fam);
+  return shuffle(same).concat(shuffle(other)).slice(0,k-1);
+}
+function renderPicStep(){
+  G.step=1;
+  $("stepLabel").textContent="שלב 1 · איזה גוף מסתתר בחידה? בחרו את הציור";
+  const k=Math.min(G.diff, SOLIDS.length);
+  G.picOpts=shuffle([G.cur.solid].concat(pickDistractors(G.cur.solid,k)));
+  const grid=$("opGrid");
+  grid.className="opgrid p"+(k>=14?14:(k>=6?6:3));
+  grid.innerHTML="";
+  G.picOpts.forEach(s=>{
+    const b=document.createElement("button");
+    b.className="op"; b.innerHTML=solidSVG(s); b.setAttribute("aria-label","אפשרות ציור");
+    b.onclick=()=>{
+      if(s.id===G.cur.solid.id){
+        b.classList.add("right");
+        grid.querySelectorAll(".op").forEach(o=>{if(o!==b){o.classList.add("dim");o.disabled=true;}});
+        setTimeout(renderNameStep,600);
+      } else {
+        b.classList.add("wrong"); b.disabled=true; G.firstTry=false;
+        speak("לא בדיוק. נסו שוב");
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+function renderNameStep(){
+  G.step=2;
+  $("stepLabel").textContent="שלב 2 · נכון! עכשיו בחרו את שם הגוף";
+  const k=Math.min(G.diff, SOLIDS.length);
+  const grid=$("opGrid");
+  grid.className="opgrid names"+(k===3?" n3":"");
+  grid.innerHTML="";
+  G.picOpts.forEach(s=>{
+    const b=document.createElement("button");
+    b.className="op"; b.textContent=s.name;
+    b.onclick=()=>{
+      if(s.id===G.cur.solid.id){
+        b.classList.add("right"); endRound(true);
+      } else {
+        b.classList.add("wrong"); b.disabled=true; G.firstTry=false;
+        speak("עוד לא. נסו שוב");
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+function endRound(){
+  const fb=$("feedback"), p=G.players[G.turn];
+  const gained=G.firstTry;
+  if(gained){p.cards++;}
+  fb.className="feedback show "+(gained?"good":"mid");
+  fb.innerHTML=gained
+    ? `<p class="big">כל הכבוד, ${p.name}! <svg viewBox="0 0 24 24" width="20" height="20" fill="#d97706" aria-hidden="true" style="vertical-align:-4px"><path d="M12 2l2.4 5.9 6.3.5-4.8 4.1 1.5 6.2L12 15.4 6.6 18.7l1.5-6.2L3.3 8.4l6.3-.5z"/></svg></p><p class="cardgain">+1 <span class="minicard" style="width:1.1em;height:1.5em"></span></p><p>נכון! התשובה היא: ${G.cur.solid.name} – וזה בניסיון הראשון!</p>`
+    : `<p class="big">יפה! התשובה הנכונה: ${G.cur.solid.name}</p><p>הפעם בלי קלף – בחידה הבאה נסו בניסיון הראשון.</p>`;
+  fb.insertAdjacentHTML("beforeend",
+    `<p style="margin-top:6px"><button class="cta" id="btnNext" style="max-width:280px;margin:8px auto 0">${G.i+1<G.total?"לחידה הבאה ←":"לתוצאות ←"}</button></p>`);
+  speak(gained? "כל הכבוד! קלף נוסף" : "זוהי "+G.cur.solid.name);
+  updateScore();
+  $("opGrid").querySelectorAll(".op").forEach(o=>o.disabled=true);
+  $("btnNext").onclick=()=>{
+    G.i++; G.turn=(G.turn+1)%G.players.length;
+    if(G.i>=G.total){showEnd();} else {nextRound();}
+  };
+  $("btnNext").focus();
+}
+$("btnHear").onclick=()=>speak(G.cur.riddle);
+$("btnHint").onclick=()=>$("hintText").classList.add("show");
+/* ===== סיום ===== */
+function showEnd(){
+  const max=Math.max(...G.players.map(p=>p.cards));
+  const winners=G.players.filter(p=>p.cards===max);
+  $("endTitle").textContent = winners.length===1 ? `המנצח: ${winners[0].name}!` : "תיקו! כולם אלופים!";
+  $("endSub").textContent = max===0 ? "הפעם בלי קלפים – שווה לנסות שוב ולהתאמן במסך ההיכרות." :
+    winners.length===1 ? `עם ${max} קלפים בזיהוי גופים ופאונים` : `לכל אחד מהמנצחים ${max} קלפים`;
+  $("endRow").innerHTML = G.players.map(p=>
+    `<div class="endcard"><p class="nm"><b>${p.name}</b></p><p class="c">${'<span class="minicard"></span>'.repeat(Math.min(p.cards,8))||"—"}</p><p>${p.cards} קלפים</p></div>`).join("");
+  $("pbar").style.width="100%";
+  show("sEnd");
+  speak($("endTitle").textContent);
+}
+$("btnAgain").onclick=()=>{speechSynthesis.cancel();$("btnStart").click();};
+$("btnHome").onclick=()=>{speechSynthesis.cancel();show("sSetup");};
+</script>
+<script>
+/* Download intent analytics. Leaves links and browser download behavior unchanged. */
+;(function(){
+ if(window.__gsDownloadTracking)return;window.__gsDownloadTracking=1;
+ if(location.hostname!=='gesherlamorebackup-gif.github.io')return;
+ function track(e){
+  try{
+   if(!e.isTrusted||e.defaultPrevented||(e.type==='auxclick'&&e.button!==1)||(e.type==='click'&&e.button!==0))return;
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;
+   var u=new URL(a.href,location.href);
+   if(!/^https?:$/.test(u.protocol)||!(/\.(?:pdf|docx?|pptx?|ppsx?|xlsx?|zip|mp4|mp3)$/i.test(u.pathname)||a.hasAttribute('download')))return;
+   var f=document.createElement('iframe');
+   var nonce=Math.random().toString(36).slice(2),done=false,timer;
+   var defer=e.type==='click'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==='_self');
+   function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',ack);if(defer)a.click();}
+   function ack(m){if(m.origin===location.origin&&m.source===f.contentWindow&&m.data&&m.data.type==='gs-download-sent'&&m.data.nonce===nonce)finish();}
+   if(defer){e.preventDefault();window.addEventListener('message',ack);timer=setTimeout(finish,1500);}
+   f.hidden=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='';
+   f.style.cssText='display:none!important;width:0;height:0;border:0';
+   f.src='/d/count.html?u='+encodeURIComponent(u.hostname+u.pathname)+'&nonce='+encodeURIComponent(nonce);
+   (document.body||document.documentElement).appendChild(f);
+   setTimeout(function(){f.remove();},30000);
+  }catch(ignore){}
+ }
+ document.addEventListener('click',track,false);
+ document.addEventListener('auxclick',track,false);
+})();
+</script><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f8f41f8eda314a78982a5f527021afef"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
